@@ -13,7 +13,7 @@ backend/     prüft die Daten, holt GitHub-Zahlen, erzeugt die API
 shared/      Vertrag zwischen Backend und Frontend: Schemas, Typen, Adressen
 frontend/    die Webseite; bekommt Daten nur über die API
 tests/       Unit-, Architektur- und Browser-Tests, Messung
-tools/       Textliste, Kartendaten
+tools/       Textliste, Vorschaubild, Kartendaten
 docs/        Architektur, Konzept, Textliste
 ```
 
@@ -40,6 +40,7 @@ Nützliche Adressen: `?lang=en`, `?theme=dark`, `?firma=Musterfirma`, `#lebensla
 | `npm run measure` | Ladegewicht und Rechenlast messen |
 | `npm run screenshots` | Bilder aller Ansichten nach `shots/` |
 | `npm run texts` | `docs/texte.md` neu schreiben und Doppelungen melden |
+| `npm run preview-image` | Vorschaubild für geteilte Links erzeugen |
 | `npm run format` | alles einheitlich formatieren |
 
 ## Inhalte pflegen
