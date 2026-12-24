@@ -1,8 +1,4 @@
-// Lebenslauf-Inhalte auf Deutsch (Grundlage für alle Sprachen).
-// Bearbeiten am bequemsten über admin.html – die Seite erzeugt diese Datei neu.
-// Englische Fassung: data/resume.en.js (fehlende Felder werden von hier übernommen).
-window.RESUME = window.RESUME || {};
-window.RESUME.de = {
+{
     "name": "Abdul Kader Sabouni",
     "firstName": "Abdul",
     "contactName": "Abdul Kader",
@@ -20,7 +16,6 @@ window.RESUME.de = {
         "github": "https://github.com/Abdul7Kader",
         "form": ""
     },
-    "intro": "Willkommen in meiner Welt! Laufen Sie mit WASD/Pfeiltasten oder per Klick. Jedes Gebäude ist eine Station meines Lebenslaufs.",
     "strengths": [
         {
             "icon": "cpu",
@@ -246,7 +241,10 @@ window.RESUME.de = {
     ],
     "education": [
         {
-            "date": "09.2021 - Aktuell",
+            "period": {
+                "start": "2021-09",
+                "end": null
+            },
             "title": "Bachelor of Science Praktische Informatik",
             "detail": "Fachhochschule Dortmund · voraussichtlicher Abschluss: 08/2027",
             "bullets": [
@@ -255,93 +253,164 @@ window.RESUME.de = {
             ]
         },
         {
-            "date": "08.2016 - 12.2019",
+            "period": {
+                "start": "2016-08",
+                "end": "2019-12"
+            },
             "title": "Allgemeine Hochschulreife",
             "detail": "Westfalen-Kolleg Dortmund"
         },
         {
-            "date": "03.2015 - 04.2016",
+            "period": {
+                "start": "2015-03",
+                "end": "2016-04"
+            },
             "title": "Integrations- und Sprachkurse bis B1",
-            "detail": "VHS Marburg-Biedenkopf · Auslandsgesellschaft Dortmund"
+            "detail": "VHS Marburg-Biedenkopf · Auslandsgesellschaft Dortmund",
+            "languageCourse": true
         }
     ],
-    "travels": [
-        {
-            "date": "Heimat",
-            "country": "Syrien & Deutschland"
-        },
-        {
+    "travels": {
+        "home": [
+            "Syrien",
+            "Deutschland"
+        ],
+        "homeLabel": "Syrien & Deutschland",
+        "arrival": {
             "date": "10.2014",
-            "country": "Einreise nach Deutschland"
+            "label": "Einreise nach Deutschland"
         },
-        {
-            "date": "Besucht",
-            "country": "Spanien, Griechenland, Italien, Algerien, Marokko, Kroatien"
-        },
-        {
-            "date": "Besucht",
-            "country": "Dänemark, Belgien, Holland, Österreich, Schweiz, Luxemburg, Liechtenstein"
-        },
-        {
-            "date": "Besucht",
-            "country": "Polen, Schweden, Tschechien, Ungarn, Türkei, Libanon"
-        }
-    ],
+        "visited": [
+            "Spanien",
+            "Griechenland",
+            "Italien",
+            "Algerien",
+            "Marokko",
+            "Kroatien",
+            "Dänemark",
+            "Belgien",
+            "Holland",
+            "Österreich",
+            "Schweiz",
+            "Luxemburg",
+            "Liechtenstein",
+            "Polen",
+            "Schweden",
+            "Tschechien",
+            "Ungarn",
+            "Türkei",
+            "Libanon"
+        ]
+    },
     "skills": [
         {
             "name": "Programmierung",
-            "level": "Java, C, C++, JavaScript, R",
+            "items": [
+                "Java",
+                "C",
+                "C++",
+                "JavaScript",
+                "R"
+            ],
+            "strongest": [
+                "Java"
+            ],
             "note": "Java sehr gut · C, C++, JavaScript gut · R Grundkenntnisse"
         },
         {
             "name": "Datenbanken",
-            "level": "SQL, Microsoft SQL Server, SQLite",
+            "items": [
+                "SQL",
+                "Microsoft SQL Server",
+                "SQLite"
+            ],
+            "strongest": [
+                "SQL",
+                "Microsoft SQL Server"
+            ],
             "note": "SQL, Microsoft SQL Server sehr gut · SQLite gut"
         },
         {
             "name": "Web",
-            "level": "HTML, CSS, React, Node.js, Express.js",
+            "items": [
+                "HTML",
+                "CSS",
+                "React",
+                "Node.js",
+                "Express.js"
+            ],
+            "strongest": [],
             "note": "gut"
         },
         {
             "name": "Tools",
-            "level": "Git, GitLab, GitHub, Jira",
+            "items": [
+                "Git",
+                "GitLab",
+                "GitHub",
+                "Jira"
+            ],
+            "strongest": [
+                "Git",
+                "GitLab",
+                "GitHub",
+                "Jira"
+            ],
             "note": "sehr gut"
         },
         {
             "name": "Betriebssysteme",
-            "level": "Windows, Linux",
+            "items": [
+                "Windows",
+                "Linux"
+            ],
+            "strongest": [
+                "Windows"
+            ],
             "note": "Windows sehr gut · Linux gut"
         },
         {
             "name": "ITSM",
-            "level": "BMC Helix ITSM, ITIL",
+            "items": [
+                "BMC Helix ITSM",
+                "ITIL"
+            ],
+            "strongest": [],
             "note": "BMC Helix ITSM gut · ITIL Grundkenntnisse"
         }
     ],
     "languages": [
         {
             "name": "Deutsch",
-            "level": "C2 – höchste Stufe des GER"
+            "level": "C2 – höchste Stufe des GER",
+            "cefr": "C2"
         },
         {
             "name": "Arabisch",
-            "level": "Muttersprache"
+            "level": "Muttersprache",
+            "cefr": "native"
         },
         {
             "name": "Englisch",
-            "level": "gute Kenntnisse (B2)"
+            "level": "gute Kenntnisse (B2)",
+            "cefr": "B2"
         },
         {
             "name": "Französisch",
-            "level": "Grundkenntnisse (A2)"
+            "level": "Grundkenntnisse (A2)",
+            "cefr": "A2"
         }
     ],
     "experience": [
         {
-            "date": "2026 - Aktuell",
+            "period": {
+                "start": "2026",
+                "end": null
+            },
             "role": "Mitgründer eines eigenen Unternehmens – Softwareentwicklung",
             "company": "Eigenes Unternehmen, Dortmund (nebenberuflich)",
+            "founder": true,
+            "development": true,
             "bullets": [
                 "Konzeption und Entwicklung eigener Softwarelösungen – von der Anforderung über Prompt Engineering, UI/UX-Design und Programmentwicklung bis zu Qualitätssicherung, Deployment und Support; KI-Agenten (Claude Code, OpenAI Codex) unterstützen dabei.",
                 "Schrittweise Optimierung von Prompts und Projektanweisungen, damit die KI-Agenten verlässlich und nachvollziehbar unterstützen.",
@@ -350,10 +419,13 @@ window.RESUME.de = {
             ]
         },
         {
-            "date": "11.2023 - Aktuell",
+            "period": {
+                "start": "2023-11",
+                "end": null
+            },
             "role": "Werkstudent Softwareentwicklung",
             "company": "PSI SE, Dortmund",
-            "primary": true,
+            "development": true,
             "bullets": [
                 "Wartung und kundenspezifische Weiterentwicklung des PSI Logistics Warehouse Management Systems (WMS) auf Basis von Jira-Tickets.",
                 "Umsetzung funktionaler Erweiterungen: Benutzeroberflächen, Geschäftslogik in Java und SQL-Abfragen auf Microsoft SQL Server.",
@@ -363,7 +435,10 @@ window.RESUME.de = {
             "badge": "100 % ohne KI-Werkzeuge"
         },
         {
-            "date": "01.2021 - 12.2021",
+            "period": {
+                "start": "2021-01",
+                "end": "2021-12"
+            },
             "role": "Kundenservice und Vertrieb – Telekom-Auftrag (Vollzeit)",
             "company": "Amevida, Dortmund",
             "bullets": [
@@ -371,7 +446,10 @@ window.RESUME.de = {
             ]
         },
         {
-            "date": "01.2020 - 12.2020",
+            "period": {
+                "start": "2020-01",
+                "end": "2020-12"
+            },
             "role": "Kundenservice und technische Beratung – Samsung-Auftrag",
             "company": "TELUS Digital, Dortmund",
             "bullets": [
@@ -380,7 +458,10 @@ window.RESUME.de = {
             ]
         },
         {
-            "date": "05.2017 - 04.2019",
+            "period": {
+                "start": "2017-05",
+                "end": "2019-04"
+            },
             "role": "Mitarbeit Reisekostenabrechnung",
             "company": "adesso SE, Dortmund",
             "bullets": [
@@ -489,6 +570,5 @@ window.RESUME.de = {
         "Eigeninitiative"
     ],
     "profileImage": "assets/img/profilbild.jpg",
-    "congratsImage": "assets/img/jubelbild.jpg",
     "finaleImage": "assets/img/jubelbild-nah.jpg"
-};
+}
