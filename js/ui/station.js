@@ -1,4 +1,5 @@
-// Stations-Dialog: Erzähltext → Minispiel (optional) → Fakten. Das Finale hat einen eigenen Inhalt (finale.js).
+// Stations-Dialog: Erzähltext → Rätselfrage → Minispiel (optional) → Fakten samt Nutzen fürs Team und Ausblick.
+// Warum die Reihenfolge: Wer erst rät, will die Antwort wissen und merkt sie sich besser (docs/PSYCHOLOGIE.md). Das Finale hat einen eigenen Inhalt (finale.js).
 import { $, $$, esc, focusLater } from '../core/dom.js';
 import { icon } from '../core/icons.js';
 import { t } from '../core/i18n.js';
@@ -16,12 +17,15 @@ import { showOverlay, hideOverlay } from './overlays.js';
 import { CONTENT, mountExtras } from './station-content.js';
 import { renderFinale } from './finale.js';
 
+const QUIZ_FOCUS_MS = 900;   // erst die Auflösung lesen lassen, dann den Spiel-Knopf anbieten
 let cleanupGame = null;
 let current = null;
 const stopGame = () => { if (cleanupGame) { cleanupGame(); cleanupGame = null; } };
 const starRow = (n) => '★'.repeat(n) + '☆'.repeat(MAX_STARS_PER_GAME - n);   // als Text (auch in Titeln nutzbar)
 
 export const currentStation = () => current;
+/** Läuft gerade ein Minispiel? (Dann schließt ein Klick neben das Fenster nichts.) */
+export const isPlaying = () => $('#station .panel').classList.contains('playing');
 
 export function openStation(id, opts = {}) {
     if (progress.isLocked(id)) { emit('station:locked', id); return; }
@@ -58,7 +62,7 @@ export function closeStation() {
 
 /** Inhalt neu aufbauen (z. B. nach Sprachwechsel) */
 export function rerenderStation() {
-    if (!current || $('#station .panel').classList.contains('playing')) return;
+    if (!current || isPlaying()) return;
     openStation(current, { info: progress.visited.has(current) });
 }
 
@@ -78,6 +82,52 @@ function gameCard(id) {
         </div>`;
 }
 
+/** {countries} im Text durch die tatsächliche Zahl ersetzen */
+const fill = (s) => String(s || '').replace(/\{countries\}/g, derived().countries.length);
+
+/** Rätselfrage über die Person; nach der Antwort steht die Auflösung da */
+function quizCard(id) {
+    const ask = station(id).ask;
+    if (!ask || !(ask.options || []).length) return '';
+    return `
+        <section class="quiz" aria-labelledby="quiz-q">
+            <span class="kicker">${icon('help')} ${esc(t('station.ask'))}</span>
+            <h3 id="quiz-q" tabindex="-1">${esc(fill(ask.question))}</h3>
+            <div class="quiz-opts" role="group" aria-label="${esc(t('station.askOptions'))}">
+                ${ask.options.map((o, i) => `<button type="button" data-opt="${i}"><i aria-hidden="true">${'ABCD'[i]}</i><span>${esc(fill(o))}</span></button>`).join('')}
+            </div>
+            <p class="quiz-reveal" role="status"></p>
+        </section>`;
+}
+function mountQuiz(box, id) {
+    if (!box) return;
+    const ask = station(id).ask, right = Number(ask.right), reveal = box.querySelector('.quiz-reveal'), buttons = $$('[data-opt]', box);
+    const show = (choice) => {
+        const ok = choice === right;
+        box.classList.add('answered', ok ? 'ok' : 'no');
+        buttons.forEach((b, i) => {
+            b.disabled = true;
+            b.classList.toggle('right', i === right); b.classList.toggle('wrong', i === choice && !ok);
+            if (i === right) b.querySelector('i').innerHTML = icon('check');
+        });
+        reveal.innerHTML = `<strong>${esc(t(ok ? 'station.askRight' : 'station.askWrong'))}</strong> ${esc(fill(ask.reveal))}`;
+    };
+    const given = progress.answer(id);
+    if (given) return show(given.choice);
+    buttons.forEach((b, i) => {
+        b.onclick = () => {
+            progress.setAnswer(id, i, i === right);
+            show(i);
+            audio.play(i === right ? 'good' : 'click');
+            const play = $('#station-body [data-act="play"]');
+            if (!play) return;
+            play.classList.add('pulse');
+            play.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' });   // auf dem Handy: Auflösung ins Bild holen
+            focusLater(play, QUIZ_FOCUS_MS);
+        };
+    });
+}
+
 function renderStory(id) {
     const body = $('#station-body');
     body.innerHTML = `
@@ -85,12 +135,17 @@ function renderStory(id) {
             <img class="story-photo" src="${esc(data().profileImage)}" alt="">
             <div class="story-bubble"><span class="story-name">${esc(t('station.tells', { name: derived().firstName }))}</span><p class="type"></p></div>
         </div>
+        ${quizCard(id)}
         ${gameCard(id)}
         <div class="skipline"><button class="linkbtn" data-act="info">${esc(t('station.skipToFacts'))}</button></div>`;
     typeText(body.querySelector('.type'), station(id).story || '');
     body.querySelector('[data-act="info"]').onclick = () => { audio.play('click'); renderInfo(id, null); };
     const play = body.querySelector('[data-act="play"]');
-    if (play) { play.onclick = () => { audio.play('click'); renderGame(id); }; focusLater(play); }
+    if (play) play.onclick = () => { audio.play('click'); renderGame(id); };
+    const quiz = body.querySelector('.quiz');
+    mountQuiz(quiz, id);
+    // Fokus auf die Frage, nicht auf Antwort A – sonst wirkt sie wie vorausgewählt
+    focusLater((!progress.answer(id) && body.querySelector('#quiz-q')) || play);
 }
 
 // Schreibmaschinen-Effekt; ein Klick zeigt sofort den ganzen Text
@@ -144,10 +199,16 @@ function renderInfo(id, result) {
                 ${result ? `<p>${esc(t('station.points', { n: result.score }))}${result.isBest ? ' · ' + esc(t('station.newBest')) : ''}</p>` : ''}
             </div>
         </div>` : '';
+    const value = st.value ? `
+        <p class="benefit"><small>${esc(progress.firm ? t('station.benefitFirm', { firm: progress.firm }) : t('station.benefit'))}</small>${esc(st.value)}</p>` : '';
+    const teaser = nextId && station(nextId).teaser ? `
+        <p class="teaser"><span>${esc(t('station.upNext'))}</span> ${esc(station(nextId).teaser)}</p>` : '';
     const body = $('#station-body');
     body.innerHTML = `
         ${badge}
+        ${value}
         <div class="info">${(CONTENT[id] || (() => ''))(result)}</div>
+        ${teaser}
         <footer class="panel-foot">
             ${GAMES[id] ? `<button class="btn ghost small" data-act="replay">${icon('play')} ${esc(result ? t('station.playAgain') : t('station.playGame'))}</button>` : ''}
             <span class="spacer"></span>

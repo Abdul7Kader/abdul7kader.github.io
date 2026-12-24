@@ -21,6 +21,11 @@ export const progress = {
     nextId() { return this.chapters.find(id => !this.visited.has(id)) || (this.visited.has(FINALE) ? null : FINALE); },
     allVisited() { return this.chapters.every(id => this.visited.has(id)); },
     isLocked(id) { return id === FINALE && !this.allVisited(); },
+    /** Rätselfragen: gewählte Antwort je Kapitel { choice, right } */
+    answer: (id) => store.get('ask:' + id, null),
+    setAnswer: (id, choice, right) => store.set('ask:' + id, { choice, right }),
+    get guessedCount() { return this.chapters.filter(id => (this.answer(id) || {}).right).length; },
+    get askedCount() { return this.chapters.filter(id => this.answer(id)).length; },
     markVisited(id) {
         if (this.visited.has(id)) return;
         const wasAll = this.allVisited();

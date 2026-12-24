@@ -12,6 +12,7 @@ import { animateBars } from './station-content.js';
 import { mountGitHub } from './github.js';
 import { savePdf } from './pdf.js';
 
+const MAX_TOP_SKILLS = 4;
 let returnTo = 'world';
 
 const siteUrl = () => location.origin + location.pathname;
@@ -34,6 +35,18 @@ const timeline = (items, map) => `<ol class="cv-tl">${items.map(it => {
     return `<li class="${m.current ? 'current' : ''}"><span class="d">${esc(displayDate(m.date))}</span><div><strong>${esc(m.title)}</strong><span>${esc(m.sub)}</span>${m.badge ? `<em class="cv-noai">${esc(m.badge)}${m.note ? ` – ${esc(m.note)}` : ''}</em>` : ''}${(m.bullets || []).length ? `<ul class="cv-bullets">${m.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}</div></li>`;
 }).join('')}</ol>`;
 
+/** „Auf einen Blick“: die Angaben, nach denen beim ersten Überfliegen gesucht wird */
+function glance(d, x) {
+    const job = x.primaryRole, study = x.educationDesc[0], top = x.topSkills.slice(0, MAX_TOP_SKILLS).join(' · ');
+    const cells = [
+        job && [t('cv.glance.job'), job.role, String(job.company || '').split(',')[0]],
+        study && [t('cv.glance.study'), study.title, String(study.detail || '').split('·').pop().trim()],
+        top && [t('cv.glance.stack'), top, ''],
+        x.languages.length && [t('cv.glance.languages'), x.languages.slice(0, 3).map(l => l.name).join(' · '), '']
+    ].filter(Boolean);
+    return `<dl class="cv-glance">${cells.map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}${s ? `<small>${esc(s)}</small>` : ''}</dd></div>`).join('')}</dl>`;
+}
+
 export function renderCv() {
     const d = data(), x = derived();
     $('#cv-sheet').innerHTML = `
@@ -54,6 +67,7 @@ export function renderCv() {
                     <p class="cv-contact">${contactLine(d)}</p>
                 </div>
             </header>
+            ${glance(d, x)}
             ${d.summary ? `<p class="cv-summary">${esc(d.summary)}</p>` : ''}
             ${(d.strengths || []).length ? `<section class="cv-strengths">${d.strengths.map(s => `<div><b>${icon(s.icon) || icon('check')}</b><strong>${esc(s.title)}</strong><span>${esc(s.text)}</span></div>`).join('')}</section>` : ''}
             <div class="cv-grid">

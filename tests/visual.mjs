@@ -16,6 +16,7 @@ const SCENES = [
     ['01-start', null],
     ['02-welt', A => A.start()],
     ['03-ankunft-story', A => A.openStation('arrival')],
+    ['03b-ankunft-antwort', () => document.querySelector('#station [data-opt="2"]').click()],
     ['04-ankunft-fakten', A => { A.closeStation(); A.openStation('arrival', { info: true }); }],
     ['05-bildungsweg', A => { A.closeStation(); A.openStation('school', { info: true }); }],
     ['06-business', A => { A.closeStation(); A.openStation('career', { info: true }); }],
@@ -26,7 +27,10 @@ const SCENES = [
     ['11-kapitel', A => { A.closeStation(); A.openJourney(); }],
     ['12-suche', A => { A.hide('journey'); A.openPalette(); }],
     ['13-kontakt', A => { A.hide('palette'); A.openContact(); }],
-    ['14-lebenslauf', A => { A.hide('contact'); A.openCv(); }]
+    ['14-lebenslauf', A => { A.hide('contact'); A.openCv(); }],
+    ['15-finale', A => { A.closeCv(); A.order().slice(0, -1).forEach(id => { A.openStation(id, { info: true }); A.closeStation(); }); A.openStation('finale'); }],
+    ['16-finale-fragen', () => { document.querySelector('.ask-me').scrollIntoView(); }],
+    ['17-kontakt-frage', () => document.querySelector('[data-ask]').click()]
 ];
 
 const server = await startServer();

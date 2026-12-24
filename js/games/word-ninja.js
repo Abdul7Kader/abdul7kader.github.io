@@ -2,7 +2,7 @@
 // Die Übersetzung erscheint in der Sprache der Seite (Deutsch oder Englisch).
 import { distToSegment, rand, pick } from '../core/math.js';
 import { t, lang } from '../core/i18n.js';
-import { W, H, FONT, rr, ell, txt, starPath } from './draw.js';
+import { W, H, FONT, rr, ell, txt, starPath, tall } from './draw.js';
 
 // Inhalt des Spiels (keine Oberflächentexte): dieselben Wörter in vier Sprachen
 const WORDS = [
@@ -12,6 +12,9 @@ const WORDS = [
     { de: 'Team', ar: 'فريق', en: 'Team', fr: 'Équipe' }, { de: 'Lernen', ar: 'تعلّم', en: 'Learn', fr: 'Apprendre' },
     { de: 'Welt', ar: 'عالم', en: 'World', fr: 'Monde' }, { de: 'Familie', ar: 'عائلة', en: 'Family', fr: 'Famille' }
 ];
+// Goldwort: seltener, zählt mehr – das Wort, mit dem Abduls Weg begann
+const GOLD_WORD = { de: 'Neuanfang', ar: 'بداية جديدة', en: 'Fresh start', fr: 'Nouveau départ' };
+const GOLD = { chance: 0.12, after: 3, points: 4, slowS: 0.5, col: '#f59e0b' };
 const LANG_TAG = { ar: ['AR', '#2a9d8f'], en: ['EN', '#3a86ff'], fr: ['FR', '#e63946'], de: ['DE', '#f4a300'] };
 const BG_GLYPHS = ['A', 'ع', 'é', 'ß', 'Ω', 'ç', 'ä', 'ل'];
 const PHYS = { gravity: 520, launchMin: 560, launchMax: 640, halfGravity: 900, halfLife: 1.2, trailLife: 0.16 };
@@ -33,11 +36,13 @@ export default {
         let items = [], halves = [], trail = [], spawnT = SPAWN.first, swipeN = 0, swipeT = 0, stun = 0;
         const glyphs = Array.from({ length: 14 }, () => ({ x: rand(0, W), y: rand(0, H), s: pick(BG_GLYPHS), size: rand(26, 70), sp: rand(4, 12) }));
         function launch() {
+            const up = Math.sqrt(tall());   // hohes Feld: höher werfen
             const x = rand(90, W - 90), bomb = g.t > SPAWN.bombAfter && Math.random() < SPAWN.bombChance;
-            const it = { x, y: H + 30, vx: (W / 2 - x) * rand(0.25, 0.6) + rand(-40, 40), vy: -rand(PHYS.launchMin, PHYS.launchMax), rot: rand(-0.2, 0.2), vr: rand(-1.2, 1.2), bomb, h: ITEM.h };
+            const it = { x, y: H + 30, vx: (W / 2 - x) * rand(0.25, 0.6) + rand(-40, 40), vy: -rand(PHYS.launchMin, PHYS.launchMax) * up, rot: rand(-0.2, 0.2), vr: rand(-1.2, 1.2), bomb, h: ITEM.h };
             if (bomb) it.w = ITEM.bombW;
             else {
-                const wd = pick(WORDS), l = Math.random() < 1 / 7 ? home : pick(foreign);
+                it.gold = g.t > GOLD.after && Math.random() < GOLD.chance;
+                const wd = it.gold ? GOLD_WORD : pick(WORDS), l = Math.random() < 1 / 7 ? home : pick(foreign);
                 it.word = wd[l]; it.home = wd[home]; it.lang = l;
                 g.c.font = `800 19px ${FONT}`;
                 it.w = Math.max(ITEM.minW, g.c.measureText(it.word).width + ITEM.pad);
@@ -52,13 +57,14 @@ export default {
                 stun = STUN_S; trail = [];
                 return;
             }
-            const col = LANG_TAG[it.lang][1], nx = Math.cos(dir + Math.PI / 2), ny = Math.sin(dir + Math.PI / 2);
+            const col = it.gold ? '#ffd166' : LANG_TAG[it.lang][1], nx = Math.cos(dir + Math.PI / 2), ny = Math.sin(dir + Math.PI / 2);
             [-1, 1].forEach(s => halves.push({ ...it, side: s, vx: it.vx * 0.5 + nx * s * 140, vy: Math.min(it.vy, 0) * 0.3 + ny * s * 140 - 80, vr: s * rand(3, 6), life: 0 }));
             g.burst(it.x, it.y, 18, [col, '#fff', col], 300, { size: 6, grav: 700 });
-            g.hit(1, it.x, it.y - 36, it.lang === home ? it.word : `${it.word} = ${it.home}`, '#fff');
-            g.sfx('slice');
+            g.hit(it.gold ? GOLD.points : 1, it.x, it.y - 36, it.lang === home ? it.word : `${it.word} = ${it.home}`, it.gold ? '#ffd166' : '#fff');
+            g.sfx(it.gold ? 'bonus' : 'slice');
+            if (it.gold) { g.slow(GOLD.slowS); g.ring(it.x, it.y, '#ffd166', 70); g.flash('#ffd166', 0.25); }
             swipeN++; swipeT = 0.35;
-            if (swipeN === MULTI_SLICE) { g.add(3, it.x, it.y - 70, t('games.school.multi'), '#7ee8fa'); g.sfx('combo'); g.ring(it.x, it.y, '#7ee8fa', 60); }
+            if (swipeN === MULTI_SLICE) { g.add(3, it.x, it.y - 70, t('games.school.multi'), '#7ee8fa'); g.sfx('combo'); g.slow(0.25); g.ring(it.x, it.y, '#7ee8fa', 60); }
         }
         const halfWidth = (it) => Math.max(0, it.w / 2 - it.h / 2);
         const within = (it, x, y, pad) => distToSegment(x, y, it.x - halfWidth(it), it.y, it.x + halfWidth(it), it.y) < it.h / 2 + pad;
@@ -86,9 +92,10 @@ export default {
                 c.fillStyle = '#ffd166'; starPath(c, 15, -31, sp, sp * 0.4, 6, g.now * 8); c.fill();
                 c.fillStyle = '#ff6b35'; ell(c, 15, -31, 2.5, 2.5); c.fill();
             } else {
-                const [tag, col] = LANG_TAG[it.lang];
+                const [tag, tagCol] = LANG_TAG[it.lang], col = it.gold ? GOLD.col : tagCol;
+                if (it.gold) { c.fillStyle = `rgba(255,209,102,${0.35 + Math.sin(g.now * 8) * 0.15})`; rr(c, -it.w / 2 - 8, -it.h / 2 - 8, it.w + 16, it.h + 16, it.h / 2 + 8); c.fill(); }
                 c.fillStyle = 'rgba(0,0,0,0.25)'; rr(c, -it.w / 2 + 2, -it.h / 2 + 5, it.w, it.h, it.h / 2); c.fill();
-                c.fillStyle = '#fff'; rr(c, -it.w / 2, -it.h / 2, it.w, it.h, it.h / 2); c.fill();
+                c.fillStyle = it.gold ? '#fff3cf' : '#fff'; rr(c, -it.w / 2, -it.h / 2, it.w, it.h, it.h / 2); c.fill();
                 c.fillStyle = col; rr(c, -it.w / 2 + 5, -it.h / 2 + 5, 30, it.h - 10, (it.h - 10) / 2); c.fill();
                 txt(c, tag, -it.w / 2 + 20, 1, 11, '#fff');
                 txt(c, it.word, 17, 1, 19, '#1d2433');
@@ -103,7 +110,7 @@ export default {
                     if (spawnT <= 0) {
                         const n = 1 + (Math.random() < 0.5) + (g.t > 7 && Math.random() < 0.45);
                         for (let i = 0; i < n; i++) launch();
-                        spawnT = Math.max(SPAWN.minGap, SPAWN.startGap - g.t * SPAWN.faster);
+                        spawnT = Math.max(SPAWN.minGap, SPAWN.startGap - g.t * SPAWN.faster) / g.pace;
                     }
                 }
                 for (const it of items) {

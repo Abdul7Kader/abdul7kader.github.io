@@ -5,10 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Abdul Kader Sabouni – Interaktiver Lebenslauf</title>
-    <meta name="description" content="Abdul Kader Sabouni – Softwareentwickler und Informatikstudent (FH Dortmund). Mein Lebenslauf als begehbare Spielwelt mit sechs Minispielen – oder kompakt in 30 Sekunden.">
-    <meta property="og:title" content="Abdul Kader Sabouni – Interaktiver Lebenslauf">
-    <meta property="og:description" content="Vom Neuanfang 2014 zum Softwareentwickler bei PSI Software SE – als begehbare Spielwelt mit sechs Minispielen.">
-    <meta property="og:image" content="assets/img/profilbild.jpg">
+    <meta name="description" content="Softwareentwickler und Informatikstudent aus Dortmund. Sechs Fragen, sechs Minispiele, ein Lebenslauf zum Durchlaufen – oder alles auf einer Seite in 30 Sekunden.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://abdul7kader.github.io/">
+    <meta property="og:title" content="Was wissen Sie in fünf Minuten über mich? – Abdul Kader Sabouni">
+    <meta property="og:description" content="Softwareentwickler und Informatikstudent aus Dortmund. Sechs Fragen, sechs Minispiele, ein Lebenslauf zum Durchlaufen – oder alles auf einer Seite in 30 Sekunden.">
+    <!-- Vorschaubild für LinkedIn, WhatsApp und Co. (erzeugt mit tools/build-preview.mjs); braucht die volle Adresse -->
+    <meta property="og:image" content="https://abdul7kader.github.io/assets/img/vorschau.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Abdul Kader Sabouni und der Satz: 2014 neu angefangen. Heute Softwareentwickler.">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0d1530">
     <meta name="color-scheme" content="light dark">
     <!-- Farbmodus vor dem ersten Zeichnen setzen (kein helles Aufblitzen im Dunkelmodus); Logik: js/core/theme.js -->
@@ -116,10 +123,11 @@
                 <h1 id="start-title"></h1>
                 <p id="start-role" class="role"></p>
                 <p id="start-tagline" class="tagline"></p>
+                <ul id="start-facts" class="start-facts"></ul>
                 <div class="start-buttons">
                     <button id="start-play" class="cta-btn primary">
                         <span class="cta-ic">▶</span>
-                        <span class="cta-txt"><b data-i18n="start.play">Spiel starten</b><small data-i18n="start.playSub">ca. 3 Min. · jedes Spiel überspringbar</small></span>
+                        <span class="cta-txt"><b data-i18n="start.play">Lernen Sie mich kennen</b><small data-i18n="start.playSub">6 Fragen &amp; Minispiele · ca. 5 Min.</small></span>
                         <kbd>Enter</kbd>
                     </button>
                     <button id="start-cv" class="cta-btn ghost">

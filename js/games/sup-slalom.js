@@ -1,22 +1,26 @@
 // Freizeit & Ehrenamt: „SUP-Slalom“ – das Board folgt Maus oder Finger; Felsen ausweichen, Sterne sammeln.
-import { clamp, lerp, rand } from '../core/math.js';
+import { clamp, lerp, rand, shuffle } from '../core/math.js';
 import { t } from '../core/i18n.js';
 import { isTouch } from '../core/env.js';
-import { W, H, rr, ell, txt, starPath } from './draw.js';
+import { W, H, rr, ell, txt, starPath, tall } from './draw.js';
 
 const RIVER = { left: W / 2 - 190, right: W / 2 + 190 };
 const LANES = [W / 2 - 125, W / 2, W / 2 + 125];
 const SPEED = { start: 250, gain: 10, max: 460, idle: 110, catchUp: 1.2, crashFactor: 0.6 };
 const ROW = { min: 0.55, max: 0.8, logChance: 0.2, logAfter: 2, rockChance: 0.55 };
-const EXTRA = { duck: 0.08, ramp: 0.17, rampAfter: 3, star: 0.85 };
-const JUMP_S = 0.85, INVULNERABLE_S = 1.1, BANK_ITEMS = 16, BANK_GAP = 60;
-const BOARD_Y = H - 96, BOARD_FOLLOW = 13;
+const EXTRA = { duck: 0.06, ramp: 0.14, rampAfter: 3, heart: 0.3, heartAfter: 1.5, star: 0.88 };
+const HEART_POINTS = 3;                     // Herzen stehen für Abduls Ehrenämter
+const CLOSE_CALL_PX = 34;                    // so knapp am Hindernis vorbei gibt es einen Bonuspunkt
+const JUMP_S = 0.85, INVULNERABLE_S = 1.1, BANK_ITEMS = 18, BANK_GAP = 60;
+const BOARD_FROM_BOTTOM = 96, BOARD_FOLLOW = 13;
 
 export default {
     id: 'lake', icon: '🏄', color: '#06b6d4', time: 15, stars: [7, 18, 32],
     controls: ['mouse', 'swipe', 'arrows'],
-    make(g) {
-        const p = { lane: 1, x: LANES[1], y: BOARD_Y, inv: 0, jump: 0, wob: 0, paddle: 0 };
+    make(g, env) {
+        const causes = shuffle((env.data.volunteer || []).map(v => v.title));   // Ehrenämter aus dem Lebenslauf
+        let cause = 0;
+        const p = { lane: 1, x: LANES[1], y: H - BOARD_FROM_BOTTOM, inv: 0, jump: 0, wob: 0, paddle: 0 };
         let speed = SPEED.start, scroll = 0, rowT = 0.6, objs = [];
         const banks = Array.from({ length: BANK_ITEMS }, (_, i) => ({ side: i % 2, y: i * BANK_GAP, s: rand(0.8, 1.3), off: rand(0, 40), kind: Math.random() < 0.7 ? 'tree' : 'rock' }));
         function spawnRow() {
@@ -28,7 +32,7 @@ export default {
                 for (let l = 0; l < 3; l++) if (l !== free && Math.random() < ROW.rockChance) objs.push({ kind: 'rock', x: LANES[l] + rand(-10, 10), y: -40 - rand(0, 30), hw: 26, hh: 22 });
             }
             const q = Math.random();
-            const kind = q < EXTRA.duck ? 'duck' : q < EXTRA.ramp && g.t > EXTRA.rampAfter ? 'ramp' : q < EXTRA.star ? 'star' : null;
+            const kind = q < EXTRA.duck ? 'duck' : q < EXTRA.ramp && g.t > EXTRA.rampAfter ? 'ramp' : q < EXTRA.heart && g.t > EXTRA.heartAfter && causes.length ? 'heart' : q < EXTRA.star ? 'star' : null;
             if (kind === 'star') for (let i = 0; i < 3; i++) objs.push({ kind, x: LANES[free], y: -40 - i * 46, hw: 18, hh: 18 });
             else if (kind) objs.push({ kind, x: LANES[free], y: -50, hw: kind === 'ramp' ? 40 : 20, hh: kind === 'ramp' ? 20 : 18 });
         }
@@ -44,6 +48,10 @@ export default {
         }
         function collide(o) {
             if (o.kind === 'star') { o.done = true; g.hit(1, o.x, o.y - 26); g.sfx('coin'); g.burst(o.x, o.y, 10, ['#ffd166', '#fff'], 160, { shape: 'star', size: 5, grav: 0 }); }
+            else if (o.kind === 'heart') {
+                o.done = true; g.hit(HEART_POINTS, W / 2, o.y - 40, causes[cause++ % causes.length], '#ffb3c7'); g.sfx('bonus'); g.ring(o.x, o.y, '#ff5f8a', 46);
+                g.burst(o.x, o.y, 18, ['#ff5f8a', '#ffb3c7', '#fff'], 220, { size: 5, grav: 0 });
+            }
             else if (o.kind === 'duck') { o.done = true; g.hit(4, o.x, o.y - 30, t('games.lake.duck'), '#ffd166'); g.sfx('bonus'); g.ring(o.x, o.y, '#ffd166', 40); g.burst(o.x, o.y, 20, ['#ffd166', '#ffb703', '#fff'], 240, { shape: 'star', size: 6, grav: 0 }); }
             else if (o.kind === 'ramp') { if (p.jump <= 0) { o.done = true; p.jump = JUMP_S; g.add(2, o.x, o.y - 40, t('games.lake.air'), '#7ee8fa'); g.sfx('whoosh'); } }
             else if (p.jump <= 0 && p.inv <= 0) {
@@ -69,6 +77,14 @@ export default {
                 c.fillStyle = 'rgba(255,255,255,0.35)'; ell(c, o.x, o.y + 4, 16, 8); c.fill();
                 c.fillStyle = '#ffd166'; starPath(c, o.x, o.y, 14 * s, 6 * s); c.fill();
                 c.strokeStyle = '#f59e0b'; c.lineWidth = 2; c.stroke();
+            } else if (o.kind === 'heart') {
+                const s = 1 + Math.sin(g.now * 7) * 0.1;
+                c.save(); c.translate(o.x, o.y); c.scale(s, s);
+                c.fillStyle = 'rgba(255,255,255,0.45)'; ell(c, 0, 0, 25, 25); c.fill();
+                c.fillStyle = '#ff3d6e'; c.beginPath(); c.moveTo(0, 16);
+                c.bezierCurveTo(-26, -2, -14, -20, 0, -8); c.bezierCurveTo(14, -20, 26, -2, 0, 16); c.fill();
+                c.fillStyle = 'rgba(255,255,255,0.6)'; ell(c, -7, -7, 3.5, 2.5); c.fill();
+                c.restore();
             } else if (o.kind === 'duck') {
                 const bob = Math.sin(g.now * 5) * 2;
                 c.fillStyle = 'rgba(255,255,255,0.4)'; ell(c, o.x, o.y + 10, 24, 8); c.fill();
@@ -100,7 +116,7 @@ export default {
         return {
             update(dt) {
                 const live = g.state === 'play';
-                if (live) speed = lerp(speed, Math.min(SPEED.max, SPEED.start + g.t * SPEED.gain), dt * SPEED.catchUp);
+                if (live) speed = lerp(speed, Math.min(SPEED.max, SPEED.start + g.t * SPEED.gain) * g.pace * Math.sqrt(tall()), dt * SPEED.catchUp);
                 const sp = live ? speed : SPEED.idle;
                 scroll += sp * dt; p.paddle += dt * (live ? 5 : 2);
                 for (const b of banks) { b.y += sp * dt; if (b.y > H + 60) { b.y -= BANK_ITEMS * BANK_GAP; b.kind = Math.random() < 0.7 ? 'tree' : 'rock'; b.off = rand(0, 40); } }
@@ -112,6 +128,11 @@ export default {
                 for (const o of objs) {
                     o.y += sp * dt;
                     if (live && !o.done && Math.abs(o.x - p.x) < o.hw + 14 && Math.abs(o.y - p.y) < o.hh + 26) collide(o);
+                    // knapp vorbei
+                    else if (live && !o.done && !o.passed && (o.kind === 'rock' || o.kind === 'log') && o.y > p.y + 30) {
+                        o.passed = true;
+                        if (o.closest < CLOSE_CALL_PX && p.jump <= 0 && p.inv <= 0) { g.add(1, p.x, p.y - 60, t('games.lake.close'), '#7ee8fa'); }
+                    } else if (live && Math.abs(o.y - p.y) < o.hh + 40) o.closest = Math.min(o.closest ?? 999, Math.abs(o.x - p.x) - o.hw - 14);
                 }
                 objs = objs.filter(o => o.y < H + 80 && !(o.done && o.kind !== 'rock' && o.kind !== 'log'));
             },
@@ -123,7 +144,8 @@ export default {
                 c.fillStyle = '#e8d3a8'; c.fillRect(RL - 14, 0, RR - RL + 28, H);
                 c.fillStyle = water; c.fillRect(RL, 0, RR - RL, H);
                 c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 2.5; c.lineCap = 'round';
-                for (let i = 0; i < 14; i++) {
+                const waves = Math.round(14 * tall());
+                for (let i = 0; i < waves; i++) {
                     const y = ((i * 47 + scroll) % (H + 40)) - 20, x = RL + 30 + ((i * 137) % (RR - RL - 60));
                     c.beginPath(); c.moveTo(x - 12, y); c.quadraticCurveTo(x, y - 6, x + 12, y); c.stroke();
                 }

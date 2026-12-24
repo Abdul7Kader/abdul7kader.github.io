@@ -10,7 +10,7 @@ window.RESUME.de = {
     "cardRole": "Full-Stack-Entwickler · Informatikstudent",
     "cardStatus": "offen für neue Herausforderungen",
     "location": "Dortmund",
-    "tagline": "Vom Neuanfang 2014 zum Softwareentwickler bei PSI und eigenen Projekten – erleben Sie meinen Weg als kleine, begehbare Welt.",
+    "tagline": "2014 habe ich in Deutschland neu angefangen. Heute entwickle ich Software. Was dazwischen passiert ist, steht in keinem normalen Lebenslauf – raten Sie mit!",
     "availability": "Offen für neue Herausforderungen",
     "summary": "Informatikstudent (B.Sc. Praktische Informatik, FH Dortmund) mit Schwerpunkt Prompt Engineering und agentischer Softwareentwicklung: Im eigenen Unternehmen Entwicklung von Software, unterstützt von KI-Agenten wie Claude Code und OpenAI Codex – von der präzisen Aufgabenbeschreibung bis zur geprüften Auslieferung. Dazu drei Jahre Werkstudent in der Softwareentwicklung bei PSI (Java, SQL). Verfolgt neue KI-Modelle und -Tools laufend und setzt sie direkt in der Praxis ein.",
     "contact": {
@@ -58,54 +58,133 @@ window.RESUME.de = {
         }
     ],
     "facts": [
-        "Wussten Sie schon? Abdul hat sein Abitur abends gemacht – tagsüber hat er gearbeitet.",
+        "Fragen Sie sich, wie Abdul sein Abitur gemacht hat? Kleiner Tipp: Tagsüber hatte er keine Zeit.",
         "Neue KI-Modelle testet Abdul gern sofort – und prüft kritisch, was sie wirklich können.",
         "Arabisch, Deutsch, Englisch, Französisch – Abdul wechselt locker zwischen vier Sprachen.",
         "Viele Kundengespräche am Telefon haben Abdul gelehrt, auch unter Druck freundlich zu bleiben.",
         "Schon gesehen? In der Projekt-Baustelle kann man durch ein ganzes Viertel laufen.",
-        "Abdul hat schon über 20 Länder bereist."
+        "Raten Sie mal, wie viele Länder Abdul schon kennt. Ich lag viel zu niedrig!"
     ],
     "stations": {
         "arrival": {
             "title": "Ankunft & Reisen",
             "era": "seit 10.2014",
             "badge": "Weltoffen",
-            "story": "Mein Neuanfang in Deutschland war die größte Reise meines Lebens. Seitdem entdecke ich gern neue Länder – andere Kulturen machen mich offen, neugierig und anpassungsfähig."
+            "story": "Mein Neuanfang in Deutschland war die größte Reise meines Lebens. Seitdem entdecke ich gern neue Länder – andere Kulturen machen mich offen, neugierig und anpassungsfähig.",
+            "ask": {
+                "question": "Wie viele Länder kenne ich inzwischen?",
+                "options": [
+                    "8",
+                    "14",
+                    "{countries}"
+                ],
+                "right": 2,
+                "reveal": "Von Algerien bis Schweden. Jede Reise beginnt damit, sich auf Unbekanntes einzulassen."
+            },
+            "value": "Neue Umgebung, neue Menschen, neue Regeln: Damit komme ich schnell zurecht.",
+            "teaser": "Wo mein Weg in Deutschland begann."
         },
         "school": {
             "title": "Bildungsweg",
             "era": "2015 – heute",
             "badge": "Wissensdurst",
-            "story": "Sprache war mein erster Schlüssel – danach kam Schritt für Schritt alles andere, bis zum Informatikstudium."
+            "story": "Sprache war mein erster Schlüssel – danach kam Schritt für Schritt alles andere, bis zum Informatikstudium.",
+            "ask": {
+                "question": "Wie habe ich mein Abitur gemacht?",
+                "options": [
+                    "Im Fernstudium",
+                    "Abends, neben der Arbeit",
+                    "In einem Auslandsjahr"
+                ],
+                "right": 1,
+                "reveal": "Tagsüber habe ich gearbeitet, abends ging es ins Westfalen-Kolleg."
+            },
+            "value": "Ich bleibe dran, auch wenn der Tag schon lang war.",
+            "teaser": "Wie aus einem Sprachkurs ein Informatikstudium wurde."
         },
         "career": {
             "title": "Business-Viertel",
             "era": "2017 – heute",
             "badge": "Kundenfokus",
-            "story": "Ich übersetze Kundenwünsche in Lösungen: Im Kundenservice habe ich gelernt, genau hinzuhören – heute stimme ich Anforderungen direkt mit Kunden ab."
+            "story": "Ich übersetze Kundenwünsche in Lösungen: Im Kundenservice habe ich gelernt, genau hinzuhören – heute stimme ich Anforderungen direkt mit Kunden ab.",
+            "ask": {
+                "question": "Wie viel KI steckt in meiner Arbeit bei PSI?",
+                "options": [
+                    "Fast alles",
+                    "Etwa die Hälfte",
+                    "Gar keine"
+                ],
+                "right": 2,
+                "reveal": "Dort entwickle ich klassisch mit Java und SQL. Mit KI-Agenten arbeite ich im eigenen Unternehmen. Ich kann beides."
+            },
+            "value": "Ich verstehe, was Kunden brauchen – und kann es auch bauen.",
+            "teaser": "Warum ich mit und ohne KI entwickle."
         },
         "lab": {
             "title": "Tech-Lab",
             "era": "Werkzeuge & GitHub",
             "badge": "Problemlöser",
-            "story": "Mein Werkzeugkasten: Sprachen, Datenbanken, Tools und KI-Agenten – für jedes Problem das passende Werkzeug. Auf dem Dach leuchtet live, woran ich gerade auf GitHub arbeite."
+            "story": "Mein Werkzeugkasten: Sprachen, Datenbanken, Tools und KI-Agenten – für jedes Problem das passende Werkzeug. Auf dem Dach leuchtet live, woran ich gerade auf GitHub arbeite.",
+            "ask": {
+                "question": "Welche Programmiersprache beherrsche ich am besten?",
+                "options": [
+                    "JavaScript",
+                    "Java",
+                    "C++"
+                ],
+                "right": 1,
+                "reveal": "Zusammen mit SQL ist sie mein stärkstes Werkzeug. Für Weboberflächen nehme ich React und Node.js."
+            },
+            "value": "Ich nutze KI dort, wo sie hilft, und prüfe jedes Ergebnis selbst.",
+            "teaser": "Welche Programmiersprache mir am meisten liegt."
         },
         "projects": {
             "title": "Projekt-Baustelle",
             "era": "eigene Projekte",
             "badge": "Macher",
-            "story": "Was ich anfange, baue ich fertig. In meinem Projekt-Viertel sehen Sie, was schon steht und was gerade wächst."
+            "story": "Was ich anfange, baue ich fertig. In meinem Projekt-Viertel sehen Sie, was schon steht und was gerade wächst.",
+            "ask": {
+                "question": "Welches meiner Projekte nutzen schon echte Kunden?",
+                "options": [
+                    "Eine App für Fußballfans",
+                    "Eine Software für den Werkzeugverleih",
+                    "Eine Fahrschul-App"
+                ],
+                "right": 1,
+                "reveal": "Abstimmung mit dem Kunden, Aufwandsschätzung und Angebot gehörten genauso dazu wie der Code."
+            },
+            "value": "Ich bringe Ideen bis zum Kunden.",
+            "teaser": "Welches Projekt schon echte Kunden hat."
         },
         "lake": {
             "title": "Freizeit & Ehrenamt",
             "era": "Freizeit",
             "badge": "Engagement",
-            "story": "Abschalten kann ich am besten im Wasser und im Fitnessstudio. Und ich gebe gern etwas zurück – an die Stadt, die mich so gut aufgenommen hat."
+            "story": "Abschalten kann ich am besten im Wasser und im Fitnessstudio. Und ich gebe gern etwas zurück – an die Stadt, die mich so gut aufgenommen hat.",
+            "ask": {
+                "question": "Wo mache ich mit meinem Studentenverein Musik?",
+                "options": [
+                    "Auf Campuspartys",
+                    "In der Fußgängerzone",
+                    "In einer Kinderklinik"
+                ],
+                "right": 2,
+                "reveal": "Für die Kinder ist es eine kleine Pause vom Krankenhausalltag."
+            },
+            "value": "Wenn jemand Hilfe braucht, packe ich mit an.",
+            "teaser": "Was ich mache, wenn der Laptop zu ist."
         },
         "finale": {
             "title": "Ihr Unternehmen",
             "era": "Nächstes Kapitel",
-            "story": "Danke, dass Sie sich die Zeit für meinen Weg genommen haben. Das nächste Kapitel würde ich gern mit Ihrem Team schreiben."
+            "story": "Danke, dass Sie sich die Zeit für meinen Weg genommen haben. Das nächste Kapitel würde ich gern mit Ihrem Team schreiben.",
+            "teaser": "Das Kapitel, das noch nicht geschrieben ist.",
+            "questions": [
+                "Wie setzen Sie KI-Agenten ein, ohne dass die Qualität leidet?",
+                "Was hat Sie der Neustart 2014 gelehrt?",
+                "Was nehmen Sie aus dem Kundenservice in die Softwareentwicklung mit?",
+                "Ab wann und in welchem Umfang könnten Sie bei uns einsteigen?"
+            ]
         }
     },
     "hobbies": [

@@ -79,6 +79,15 @@ Branch `abdul7kader/refactoring`. Kein Merge auf `main` ohne Freigabe.
 - ⏳ Zeitraum der Sprachkurse bestätigen (03.2015 – 04.2016).
 - ⏳ 3D-Figur aus Blender (Codex-Prompt vom 12.11.) – danach baue ich die Sprites ein.
 
+## Runde 5: Neugier auf die Person (Konzept und Quellen: `docs/PSYCHOLOGIE.md`)
+
+- ✅ **Rätselfragen:** In jedem Kapitel raten Besucher erst und erfahren dann etwas über Abdul. Dazu „Was Ihr Team davon hat“ und ein Ausblick aufs nächste Kapitel.
+- ✅ **Finale und Kontakt:** Gesprächsfragen zum Antippen, Themen im Formular, Ergebnis der Rätselfragen, Foto und Firmenname nebeneinander.
+- ✅ **Erster Blick:** aktuelle Stelle und Studium auf der Startseite, „Auf einen Blick“ im Lebenslauf und PDF, Vorschaubild für geteilte Links.
+- ✅ **Alle sechs Spiele:** Tempo passt sich an, Endspurt mit doppelten Punkten, Sternbalken, größeres Spielfeld auf dem Handy, Bezug zur Person. „Ideen-Regen“ heißt jetzt „Skill-Regen“ und zeigt echte Kenntnisse.
+- ✅ **Fehler:** Klick neben das Fenster bricht kein Spiel mehr ab, Sprechblasen verdecken sich nicht mehr, Ton-Knopf auf dem Handy ist wieder ganz sichtbar.
+- ⏳ Abdul liest die neuen Ich-Sätze gegen (`ask`, `value`, `teaser`, `questions` in beiden `data/resume.*.js`).
+
 ## Wartet auf Abdul
 
 - ⏳ **#18 Linksammlung.** Dafür brauche ich die Social-Media-Kanäle der KI-Videos (Plattform + URL) und später die Projekt-Links. Die Projekt-Kacheln zeigen bis dahin „Link folgt“. Die Linkseite `/links/` steht schon; leere Links zeigen „folgt“. Sobald ein `link` in `data/resume.de.js` steht, erscheint dort „Ansehen ↗“.

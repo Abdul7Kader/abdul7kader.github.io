@@ -87,6 +87,14 @@ for (const theme of themes) {
     };
     await check('Startseite');
     await app(A => A.start());
+    // Rätselfragen vor und nach der Antwort (einmal richtig, einmal falsch geraten), je Stationsfarbe
+    for (const [i, id] of (await app(A => A.order().slice(0, -1))).entries()) {
+        await app((A, s) => A.openStation(s), id);
+        await check('Rätselfrage ' + id);
+        await page.evaluate((n) => { const b = [...document.querySelectorAll('#station [data-opt]')]; b[n % b.length].click(); }, i);
+        await check('Auflösung ' + id);
+        await app(A => A.closeStation());
+    }
     for (const id of await app(A => A.order())) {
         await app((A, i) => A.openStation(i, { info: true }), id);
         await check('Station ' + id);

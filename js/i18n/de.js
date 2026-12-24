@@ -4,7 +4,7 @@
 export default {
     meta: {
         title: 'Abdul Kader Sabouni – Interaktiver Lebenslauf',
-        description: 'Abdul Kader Sabouni – Softwareentwickler und Informatikstudent (FH Dortmund). Mein Lebenslauf als begehbare Spielwelt mit sechs Minispielen – oder kompakt in 30 Sekunden.'
+        description: 'Softwareentwickler und Informatikstudent aus Dortmund. Sechs Fragen, sechs Minispiele, ein Lebenslauf zum Durchlaufen – oder alles auf einer Seite in 30 Sekunden.'
     },
     common: { close: 'Schließen' },
     theme: { light: 'Hell', dark: 'Dunkel' },
@@ -16,9 +16,11 @@ export default {
         greetName: '👋 Hallo {name}!',
         greetFirm: '👋 Willkommen, Team {firm}!',
         greetNameFirm: '👋 Hallo {name} von {firm}!',
-        play: 'Spiel starten',
+        play: 'Lernen Sie mich kennen',
         continue: 'Weiter spielen',
-        playSub: 'ca. 3 Min. · jedes Spiel überspringbar',
+        playSub: '6 Fragen & Minispiele · ca. 5 Min.',
+        nowJob: 'Aktuell',
+        nowStudy: 'Studium',
         cv: 'Lebenslauf in 30 Sek.',
         cvSub: 'klassisch · als PDF speicherbar',
         player1: 'Spieler 1',
@@ -30,7 +32,7 @@ export default {
         years: { one: '{n} Jahr', other: '{n} Jahre' },
         months: '{n} Mon.',
         devLabel: 'Full-Stack-Entwickler',
-        foot: 'Ohne Installation · Maus, Tastatur oder Touch · kein Game Over',
+        foot: 'Ohne Installation · jedes Spiel überspringbar · kein Game Over',
         footBack: 'Willkommen zurück – Sie haben bereits {done} von {total} Kapiteln entdeckt.'
     },
 
@@ -67,11 +69,8 @@ export default {
 
     robot: {
         dance: 'Alle Sterne! Das muss gefeiert werden 🕺',
-        welcome: 'Hi, ich bin Bit 🤖 – {name}s Assistent. Folgen Sie dem orangen Pfeil – oder {corner} auf „Nächstes Ziel“ klicken!',
-        welcomeTouch: 'Hi, ich bin Bit 🤖 – {name}s Assistent. Folgen Sie dem orangen Pfeil – oder {corner} auf „Nächstes Ziel“ tippen!',
+        welcome: 'Hi, ich bin Bit 🤖 – {name}s Assistent. In jedem Haus wartet eine Frage über ihn. Wie viele erraten Sie? Immer dem orangen Pfeil nach!',
         welcomeBack: 'Willkommen zurück! {n} Kapitel kennen Sie schon. Weiter geht’s! 🤖',
-        cornerTopLeft: 'oben links',
-        cornerBottom: 'unten',
         playerHello: 'Kommen Sie mit – hier beginnt mein Weg! 👋',
         locked: '🔒 Das letzte Kapitel öffnet sich erst, wenn Sie alle {total} Gebäude besucht haben – noch {n} offen.',
         idleTouch: 'Tipp: Auf „Nächstes Ziel“ tippen – dann laufe ich automatisch hin.',
@@ -116,6 +115,13 @@ export default {
         playAgain: 'Nochmal spielen',
         playGame: 'Minispiel spielen',
         next: 'Weiter: {title} →',
+        ask: 'Raten Sie mal',
+        askOptions: 'Antworten',
+        askRight: 'Richtig geraten!',
+        askWrong: 'Nicht ganz.',
+        benefit: 'Was Ihr Team davon hat',
+        benefitFirm: 'Was {firm} davon hat',
+        upNext: 'Im nächsten Kapitel',
         backToWorld: 'Zurück zur Welt'
     },
 
@@ -219,7 +225,10 @@ export default {
         firmPlaceholder: 'Bitte Ihren Firmennamen eingeben',
         firmHint: 'Er erscheint auf dem Aufkleber auf meinem T-Shirt.',
         contactName: '{name} kontaktieren',
-        allExplored: 'Sie haben meinen ganzen Weg erkundet!',
+        allExplored: 'Jetzt kennen Sie meinen Weg.',
+        guessed: { zero: 'Keine Frage erraten? Dann gibt es im Gespräch umso mehr zu entdecken.', other: '{n} von {total} Fragen richtig beantwortet. Den Rest erzähle ich Ihnen gern persönlich.' },
+        askTitle: 'Was möchten Sie mich fragen?',
+        askHint: 'Frage antippen – sie steht dann schon in Ihrer Nachricht.',
         explored: '{done} von {total} Kapiteln erkundet',
         insights: 'Ihre Erkenntnisse über {name}',
         starsTotal: '{n} / {max} Sterne in Minispielen',
@@ -275,6 +284,7 @@ export default {
         contact: 'Kontakt',
         savePdf: 'Als PDF speichern',
         photoOf: 'Foto von {name}',
+        glance: { job: 'Aktuelle Position', study: 'Studium', stack: 'Sehr gute Kenntnisse', languages: 'Sprachen' },
         aiSkills: 'KI-Kompetenzen',
         experience: 'Berufliche Tätigkeiten',
         education: 'Bildungsweg',
@@ -287,8 +297,8 @@ export default {
         travel: 'Reisen',
         countries: '{n} Länder',
         more: 'Weitere Angaben',
-        playTitle: 'Lust auf die spielerische Version?',
-        playText: '{n} kurze Kapitel – in ca. 3 Minuten.',
+        playTitle: 'Neugierig, was hier nicht steht?',
+        playText: 'In {n} kurzen Kapiteln erraten Sie es selbst – in ca. 5 Minuten.',
         play: 'Welt erkunden',
         pdfBusy: 'PDF wird erstellt …',
         pdfTitle: 'Lebenslauf – {name}',
@@ -299,7 +309,14 @@ export default {
     contact: {
         kicker: 'Kontakt',
         title: 'Lassen Sie uns sprechen',
-        intro: 'Schreiben Sie mir kurz – die Nachricht landet direkt in meinem Postfach.',
+        intro: 'Zwei Sätze genügen. Ich antworte in der Regel innerhalb von zwei Werktagen.',
+        topicsLabel: 'Worum geht es?',
+        topics: [
+            { label: 'Kennenlernen', text: 'wir würden Sie gern kennenlernen. Wann passt Ihnen ein kurzes Gespräch?' },
+            { label: 'Offene Stelle', text: 'wir haben eine Stelle, die zu Ihnen passen könnte. Es geht um: ' },
+            { label: 'Projekt', text: 'wir suchen Unterstützung bei einem Softwareprojekt. Kurz beschrieben: ' },
+            { label: 'Frage', text: 'ich habe eine Frage zu Ihrem Lebenslauf: ' }
+        ],
         name: 'Name',
         email: 'E-Mail',
         company: 'Unternehmen',
@@ -308,7 +325,7 @@ export default {
         phoneShort: 'Tel.',
         optional: '(optional)',
         message: 'Nachricht',
-        messageStart: 'Hallo Herr Sabouni,\n\nwir würden Sie gern kennenlernen. ',
+        greeting: 'Hallo Herr Sabouni,',
         honeypot: 'Bitte leer lassen',
         privacy: 'Datenschutzhinweise',
         consent: 'Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage über den Dienst FormSubmit (formsubmit.co) per E-Mail an {name} übermittelt werden. Die Daten werden nur für diese Anfrage verwendet.',
@@ -323,7 +340,7 @@ export default {
         orWrite: '– oder schreiben Sie mir direkt:',
         openMail: 'E-Mail öffnen',
         sent: 'Nachricht gesendet',
-        thanks: 'Danke! Ich antworte in der Regel innerhalb von zwei Werktagen.'
+        thanks: 'Danke! Sie hören bald von mir.'
     },
 
     games: {
@@ -335,7 +352,9 @@ export default {
         bestShort: 'Bestwert: {n}',
         bestCombo: 'beste Combo {n}',
         noGameOver: 'kein Game Over – nur Spaß',
-        praise: ['Gut gemacht!', 'Stark!', 'Richtig stark!', 'Wahnsinn!'],
+        praise: ['Guter Anfang!', 'Stark!', 'Richtig stark!', 'Wahnsinn!'],
+        rush: 'Endspurt – alles zählt doppelt!',
+        toNextStar: { one: 'noch 1 Punkt bis zum nächsten Stern', other: 'noch {n} Punkte bis zum nächsten Stern' },
         points: 'Punkte',
         newRecord: 'Neuer Rekord!',
         again: 'Nochmal',
@@ -350,7 +369,10 @@ export default {
         arrival: {
             name: 'Stempel-Jet',
             goal: 'Gedrückt halten = steigen, loslassen = sinken. Sammeln Sie Länder-Stempel ein!',
-            result: '{n} Stempel im Pass – gleich sehen Sie, wo ich wirklich überall war.',
+            why: 'Die Länder auf den Stempeln habe ich wirklich bereist.',
+            home: 'Deutschland',
+            close: 'Knapp!',
+            result: { zero: 'Der Pass ist noch leer – meiner nicht: Gleich sehen Sie, wo ich wirklich war.', other: '{n} Stempel im Pass – gleich sehen Sie, wo ich wirklich überall war.' },
             world: 'Welt',
             passport: 'Reisepass!',
             turbulence: 'Turbulenz!',
@@ -360,7 +382,8 @@ export default {
         school: {
             name: 'Wort-Ninja',
             goal: 'Wischen Sie durch die fliegenden Wörter in vier Sprachen. Nur die Bomben 💣 nicht treffen!',
-            result: '{n} Wörter zerlegt – ganz ohne Wörterbuch.',
+            why: 'Diese vier Sprachen spreche ich selbst.',
+            result: { one: '1 Wort zerlegt – ganz ohne Wörterbuch.', other: '{n} Wörter zerlegt – ganz ohne Wörterbuch.' },
             boom: 'Bumm!',
             multi: 'Multi-Slice!',
             missed: 'verpasst',
@@ -369,6 +392,7 @@ export default {
         career: {
             name: 'Prompt-Fabrik',
             goal: 'Führen Sie den KI-Agenten sicher zur Auslieferung: Tippen Sie auf dem Fließband den Schritt an, dessen Platz gerade leuchtet. Ungeprüftes meiden!',
+            why: 'So arbeite ich in eigenen Projekten: erst planen, dann entwickeln, immer prüfen.',
             result: { zero: 'Plan, Review, Tests – erst dann wird ausgeliefert.', other: '{n}× sicher ausgeliefert – mit Plan, Review und Tests.' },
             steps: { requirement: 'Anforderung', plan: 'Plan prüfen', code: 'Entwicklung', review: 'Human in the Loop', tests: 'Tests & QS' },
             traps: { unchecked: 'Ungeprüft übernehmen', unclear: 'Unklare Anforderung' },
@@ -380,17 +404,19 @@ export default {
             hint: 'Tippen Sie den Schritt an, der oben leuchtet!'
         },
         lab: {
-            name: 'Ideen-Regen',
-            goal: 'Bewegen Sie den Korb und fangen Sie die fallenden Ideen. Den grauen Regenwolken ausweichen!',
-            result: '{n} Ideen gefangen – die besten landen im Code.',
-            rain: 'Regen!',
-            jackpot: 'Volltreffer!',
+            name: 'Skill-Regen',
+            goal: 'Bewegen Sie den Korb und fangen Sie meine Technologien. Den Bugs ausweichen – Gold zählt fünffach!',
+            why: 'Alles, was hier fällt, steht so auch in meinem Lebenslauf.',
+            result: { one: '1 Technologie gefangen.', other: '{n} verschiedene Technologien gefangen. Welche ich wie gut beherrsche, steht gleich darunter.' },
+            bug: 'Bug!',
+            close: 'Knapp!',
             hint: 'Korb mit Maus oder Finger bewegen'
         },
         projects: {
             name: 'Projekt-Stapler',
             goal: 'Tippen, um den Block abzusetzen. Stapeln Sie alle meine Projekte, Skills und Eigenschaften!',
-            result: '{n} Bausteine sicher gestapelt.',
+            why: 'Ganz unten liegt mein Studium. Darauf baut alles andere auf.',
+            result: { one: '1 Baustein sicher gestapelt.', other: '{n} Bausteine sicher gestapelt.' },
             base: 'FH Dortmund · Praktische Informatik',
             perfect: 'Perfekt!',
             perfectGrow: 'Perfekt! Wächst!',
@@ -401,8 +427,10 @@ export default {
         },
         lake: {
             name: 'SUP-Slalom',
-            goal: 'Das Board folgt Ihrer Maus oder Ihrem Finger: einfach nach links oder rechts bewegen, Felsen ausweichen und Sterne einsammeln!',
-            result: '{n} Sterne eingesammelt – Ausdauer zahlt sich aus.',
+            goal: 'Das Board folgt Ihrer Maus oder Ihrem Finger: einfach nach links oder rechts bewegen, Felsen ausweichen, Sterne und Herzen einsammeln!',
+            why: 'Jedes Herz steht für eines meiner Ehrenämter.',
+            close: 'Knapp!',
+            result: { one: '1 Fundstück eingesammelt – Ausdauer zahlt sich aus.', other: '{n} Fundstücke eingesammelt – Ausdauer zahlt sich aus.' },
             duck: 'Quietsch!',
             air: 'Air!',
             splash: 'Platsch!',

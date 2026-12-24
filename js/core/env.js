@@ -14,6 +14,3 @@ export function param(key) {
     const v = params.get(key);
     return v ? v.trim().slice(0, MAX_PARAM_LENGTH) : '';
 }
-
-/** Kleiner Bildschirm (Handy hochkant) */
-export const isNarrow = () => window.innerWidth < 640;

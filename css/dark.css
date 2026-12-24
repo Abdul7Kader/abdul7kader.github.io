@@ -127,3 +127,9 @@
 }
 /* Aktueller Eintrag der Zeitleiste: dunkle Karte statt hellem Verlauf */
 [data-theme="dark"] .timeline > li.current { background: linear-gradient(135deg, color-mix(in srgb, var(--c1) 16%, #1c2442), #1c2442); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c1) 55%, transparent); }
+
+/* Rätselfrage: Akzente aufhellen, damit sie auf dunklem Grund lesbar bleiben */
+[data-theme="dark"] .quiz { --quiz-ink: color-mix(in srgb, var(--c1) 55%, #fff); --quiz-ok: #22c55e; background: color-mix(in srgb, var(--c1) 9%, var(--paper)); }
+[data-theme="dark"] .story-name { color: color-mix(in srgb, var(--c1) 60%, #fff); }
+[data-theme="dark"] .ask-list button, [data-theme="dark"] .quiz-opts button { border-color: #3a4469; }
+[data-theme="dark"] .cf-topics button { border-color: #3a4469; }

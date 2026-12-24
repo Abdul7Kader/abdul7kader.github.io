@@ -3,7 +3,7 @@
 Automatisch erzeugt mit `node tools/texte.mjs` – nicht von Hand bearbeiten.
 Zweck: Wiederholungen zwischen Startseite, Stationen, Finale, Sprüchen und Lebenslauf finden.
 
-## Deutsch (559 Texte)
+## Deutsch (646 Texte)
 
 ### Doppelungen
 
@@ -30,7 +30,7 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | Schlüssel | Text |
 |---|---|
 | `ui.meta.title` | Abdul Kader Sabouni – Interaktiver Lebenslauf |
-| `ui.meta.description` | Abdul Kader Sabouni – Softwareentwickler und Informatikstudent (FH Dortmund). Mein Lebenslauf als begehbare Spielwelt mit sechs Minispielen – oder kompakt in 30 Sekunden. |
+| `ui.meta.description` | Softwareentwickler und Informatikstudent aus Dortmund. Sechs Fragen, sechs Minispiele, ein Lebenslauf zum Durchlaufen – oder alles auf einer Seite in 30 Sekunden. |
 | `ui.common.close` | Schließen |
 | `ui.theme.light` | Hell |
 | `ui.theme.dark` | Dunkel |
@@ -41,9 +41,11 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.start.greetName` | 👋 Hallo {name}! |
 | `ui.start.greetFirm` | 👋 Willkommen, Team {firm}! |
 | `ui.start.greetNameFirm` | 👋 Hallo {name} von {firm}! |
-| `ui.start.play` | Spiel starten |
+| `ui.start.play` | Lernen Sie mich kennen |
 | `ui.start.continue` | Weiter spielen |
-| `ui.start.playSub` | ca. 3 Min. · jedes Spiel überspringbar |
+| `ui.start.playSub` | 6 Fragen & Minispiele · ca. 5 Min. |
+| `ui.start.nowJob` | Aktuell |
+| `ui.start.nowStudy` | Studium |
 | `ui.start.cv` | Lebenslauf in 30 Sek. |
 | `ui.start.cvSub` | klassisch · als PDF speicherbar |
 | `ui.start.player1` | Spieler 1 |
@@ -56,7 +58,7 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.start.years.other` | {n} Jahre |
 | `ui.start.months` | {n} Mon. |
 | `ui.start.devLabel` | Full-Stack-Entwickler |
-| `ui.start.foot` | Ohne Installation · Maus, Tastatur oder Touch · kein Game Over |
+| `ui.start.foot` | Ohne Installation · jedes Spiel überspringbar · kein Game Over |
 | `ui.start.footBack` | Willkommen zurück – Sie haben bereits {done} von {total} Kapiteln entdeckt. |
 | `ui.hud.worldAria` | Begehbare Lebenslauf-Welt |
 | `ui.hud.allDone` | Alle Kapitel entdeckt 🏆 |
@@ -86,11 +88,8 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.hud.hintTouch` | Ziehen zum Laufen · Tippen, um hinzulaufen |
 | `ui.hud.hintKeys` | <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> laufen · Klick = hinlaufen · <kbd>Strg K</kbd> Suche |
 | `ui.robot.dance` | Alle Sterne! Das muss gefeiert werden 🕺 |
-| `ui.robot.welcome` | Hi, ich bin Bit 🤖 – {name}s Assistent. Folgen Sie dem orangen Pfeil – oder {corner} auf „Nächstes Ziel“ klicken! |
-| `ui.robot.welcomeTouch` | Hi, ich bin Bit 🤖 – {name}s Assistent. Folgen Sie dem orangen Pfeil – oder {corner} auf „Nächstes Ziel“ tippen! |
+| `ui.robot.welcome` | Hi, ich bin Bit 🤖 – {name}s Assistent. In jedem Haus wartet eine Frage über ihn. Wie viele erraten Sie? Immer dem orangen Pfeil nach! |
 | `ui.robot.welcomeBack` | Willkommen zurück! {n} Kapitel kennen Sie schon. Weiter geht’s! 🤖 |
-| `ui.robot.cornerTopLeft` | oben links |
-| `ui.robot.cornerBottom` | unten |
 | `ui.robot.playerHello` | Kommen Sie mit – hier beginnt mein Weg! 👋 |
 | `ui.robot.locked` | 🔒 Das letzte Kapitel öffnet sich erst, wenn Sie alle {total} Gebäude besucht haben – noch {n} offen. |
 | `ui.robot.idleTouch` | Tipp: Auf „Nächstes Ziel“ tippen – dann laufe ich automatisch hin. |
@@ -124,6 +123,13 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.station.playAgain` | Nochmal spielen |
 | `ui.station.playGame` | Minispiel spielen |
 | `ui.station.next` | Weiter: {title} → |
+| `ui.station.ask` | Raten Sie mal |
+| `ui.station.askOptions` | Antworten |
+| `ui.station.askRight` | Richtig geraten! |
+| `ui.station.askWrong` | Nicht ganz. |
+| `ui.station.benefit` | Was Ihr Team davon hat |
+| `ui.station.benefitFirm` | Was {firm} davon hat |
+| `ui.station.upNext` | Im nächsten Kapitel |
 | `ui.station.backToWorld` | Zurück zur Welt |
 | `ui.facts.current` | aktuell |
 | `ui.facts.countriesSeen` | Länder kennengelernt |
@@ -217,7 +223,11 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.finale.firmPlaceholder` | Bitte Ihren Firmennamen eingeben |
 | `ui.finale.firmHint` | Er erscheint auf dem Aufkleber auf meinem T-Shirt. |
 | `ui.finale.contactName` | {name} kontaktieren |
-| `ui.finale.allExplored` | Sie haben meinen ganzen Weg erkundet! |
+| `ui.finale.allExplored` | Jetzt kennen Sie meinen Weg. |
+| `ui.finale.guessed.zero` | Keine Frage erraten? Dann gibt es im Gespräch umso mehr zu entdecken. |
+| `ui.finale.guessed.other` | {n} von {total} Fragen richtig beantwortet. Den Rest erzähle ich Ihnen gern persönlich. |
+| `ui.finale.askTitle` | Was möchten Sie mich fragen? |
+| `ui.finale.askHint` | Frage antippen – sie steht dann schon in Ihrer Nachricht. |
 | `ui.finale.explored` | {done} von {total} Kapiteln erkundet |
 | `ui.finale.insights` | Ihre Erkenntnisse über {name} |
 | `ui.finale.starsTotal` | {n} / {max} Sterne in Minispielen |
@@ -288,6 +298,10 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.cv.contact` | Kontakt |
 | `ui.cv.savePdf` | Als PDF speichern |
 | `ui.cv.photoOf` | Foto von {name} |
+| `ui.cv.glance.job` | Aktuelle Position |
+| `ui.cv.glance.study` | Studium |
+| `ui.cv.glance.stack` | Sehr gute Kenntnisse |
+| `ui.cv.glance.languages` | Sprachen |
 | `ui.cv.aiSkills` | KI-Kompetenzen |
 | `ui.cv.experience` | Berufliche Tätigkeiten |
 | `ui.cv.education` | Bildungsweg |
@@ -299,22 +313,31 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.cv.travel` | Reisen |
 | `ui.cv.countries` | {n} Länder |
 | `ui.cv.more` | Weitere Angaben |
-| `ui.cv.playTitle` | Lust auf die spielerische Version? |
-| `ui.cv.playText` | {n} kurze Kapitel – in ca. 3 Minuten. |
+| `ui.cv.playTitle` | Neugierig, was hier nicht steht? |
+| `ui.cv.playText` | In {n} kurzen Kapiteln erraten Sie es selbst – in ca. 5 Minuten. |
 | `ui.cv.play` | Welt erkunden |
 | `ui.cv.pdfBusy` | PDF wird erstellt … |
 | `ui.cv.pdfTitle` | Lebenslauf – {name} |
 | `ui.cv.pdfSubject` | Lebenslauf |
 | `ui.contact.kicker` | Kontakt |
 | `ui.contact.title` | Lassen Sie uns sprechen |
-| `ui.contact.intro` | Schreiben Sie mir kurz – die Nachricht landet direkt in meinem Postfach. |
+| `ui.contact.intro` | Zwei Sätze genügen. Ich antworte in der Regel innerhalb von zwei Werktagen. |
+| `ui.contact.topicsLabel` | Worum geht es? |
+| `ui.contact.topics[0].label` | Kennenlernen |
+| `ui.contact.topics[0].text` | wir würden Sie gern kennenlernen. Wann passt Ihnen ein kurzes Gespräch? |
+| `ui.contact.topics[1].label` | Offene Stelle |
+| `ui.contact.topics[1].text` | wir haben eine Stelle, die zu Ihnen passen könnte. Es geht um:  |
+| `ui.contact.topics[2].label` | Projekt |
+| `ui.contact.topics[2].text` | wir suchen Unterstützung bei einem Softwareprojekt. Kurz beschrieben:  |
+| `ui.contact.topics[3].label` | Frage |
+| `ui.contact.topics[3].text` | ich habe eine Frage zu Ihrem Lebenslauf:  |
 | `ui.contact.name` | Name |
 | `ui.contact.company` | Unternehmen |
 | `ui.contact.companyPlaceholder` | Ihr Unternehmen |
 | `ui.contact.phoneShort` | Tel. |
 | `ui.contact.optional` | (optional) |
 | `ui.contact.message` | Nachricht |
-| `ui.contact.messageStart` | Hallo Herr Sabouni,  wir würden Sie gern kennenlernen.  |
+| `ui.contact.greeting` | Hallo Herr Sabouni, |
 | `ui.contact.honeypot` | Bitte leer lassen |
 | `ui.contact.privacy` | Datenschutzhinweise |
 | `ui.contact.consent` | Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage über den Dienst FormSubmit (formsubmit.co) per E-Mail an {name} übermittelt werden. Die Daten werden nur für diese Anfrage verwendet. |
@@ -329,7 +352,7 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.contact.orWrite` | – oder schreiben Sie mir direkt: |
 | `ui.contact.openMail` | E-Mail öffnen |
 | `ui.contact.sent` | Nachricht gesendet |
-| `ui.contact.thanks` | Danke! Ich antworte in der Regel innerhalb von zwei Werktagen. |
+| `ui.contact.thanks` | Danke! Sie hören bald von mir. |
 | `ui.games.play` | Spielen |
 | `ui.games.seconds` | {n} Sekunden |
 | `ui.games.secondsShort` | {n}s |
@@ -338,10 +361,13 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.games.bestShort` | Bestwert: {n} |
 | `ui.games.bestCombo` | beste Combo {n} |
 | `ui.games.noGameOver` | kein Game Over – nur Spaß |
-| `ui.games.praise[0]` | Gut gemacht! |
+| `ui.games.praise[0]` | Guter Anfang! |
 | `ui.games.praise[1]` | Stark! |
 | `ui.games.praise[2]` | Richtig stark! |
 | `ui.games.praise[3]` | Wahnsinn! |
+| `ui.games.rush` | Endspurt – alles zählt doppelt! |
+| `ui.games.toNextStar.one` | noch 1 Punkt bis zum nächsten Stern |
+| `ui.games.toNextStar.other` | noch {n} Punkte bis zum nächsten Stern |
 | `ui.games.points` | Punkte |
 | `ui.games.newRecord` | Neuer Rekord! |
 | `ui.games.again` | Nochmal |
@@ -358,7 +384,11 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.games.controls.mouse` | Maus bewegen |
 | `ui.games.arrival.name` | Stempel-Jet |
 | `ui.games.arrival.goal` | Gedrückt halten = steigen, loslassen = sinken. Sammeln Sie Länder-Stempel ein! |
-| `ui.games.arrival.result` | {n} Stempel im Pass – gleich sehen Sie, wo ich wirklich überall war. |
+| `ui.games.arrival.why` | Die Länder auf den Stempeln habe ich wirklich bereist. |
+| `ui.games.arrival.home` | Deutschland |
+| `ui.games.arrival.close` | Knapp! |
+| `ui.games.arrival.result.zero` | Der Pass ist noch leer – meiner nicht: Gleich sehen Sie, wo ich wirklich war. |
+| `ui.games.arrival.result.other` | {n} Stempel im Pass – gleich sehen Sie, wo ich wirklich überall war. |
 | `ui.games.arrival.world` | Welt |
 | `ui.games.arrival.passport` | Reisepass! |
 | `ui.games.arrival.turbulence` | Turbulenz! |
@@ -366,13 +396,16 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.games.arrival.hint` | Halten = steigen |
 | `ui.games.school.name` | Wort-Ninja |
 | `ui.games.school.goal` | Wischen Sie durch die fliegenden Wörter in vier Sprachen. Nur die Bomben 💣 nicht treffen! |
-| `ui.games.school.result` | {n} Wörter zerlegt – ganz ohne Wörterbuch. |
+| `ui.games.school.why` | Diese vier Sprachen spreche ich selbst. |
+| `ui.games.school.result.one` | 1 Wort zerlegt – ganz ohne Wörterbuch. |
+| `ui.games.school.result.other` | {n} Wörter zerlegt – ganz ohne Wörterbuch. |
 | `ui.games.school.boom` | Bumm! |
 | `ui.games.school.multi` | Multi-Slice! |
 | `ui.games.school.missed` | verpasst |
 | `ui.games.school.hint` | Durch die Wörter wischen! |
 | `ui.games.career.name` | Prompt-Fabrik |
 | `ui.games.career.goal` | Führen Sie den KI-Agenten sicher zur Auslieferung: Tippen Sie auf dem Fließband den Schritt an, dessen Platz gerade leuchtet. Ungeprüftes meiden! |
+| `ui.games.career.why` | So arbeite ich in eigenen Projekten: erst planen, dann entwickeln, immer prüfen. |
 | `ui.games.career.result.zero` | Plan, Review, Tests – erst dann wird ausgeliefert. |
 | `ui.games.career.result.other` | {n}× sicher ausgeliefert – mit Plan, Review und Tests. |
 | `ui.games.career.steps.requirement` | Anforderung |
@@ -389,15 +422,19 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.games.career.agent` | KI-AGENT |
 | `ui.games.career.workflow` | SICHERER KI-WORKFLOW |
 | `ui.games.career.hint` | Tippen Sie den Schritt an, der oben leuchtet! |
-| `ui.games.lab.name` | Ideen-Regen |
-| `ui.games.lab.goal` | Bewegen Sie den Korb und fangen Sie die fallenden Ideen. Den grauen Regenwolken ausweichen! |
-| `ui.games.lab.result` | {n} Ideen gefangen – die besten landen im Code. |
-| `ui.games.lab.rain` | Regen! |
-| `ui.games.lab.jackpot` | Volltreffer! |
+| `ui.games.lab.name` | Skill-Regen |
+| `ui.games.lab.goal` | Bewegen Sie den Korb und fangen Sie meine Technologien. Den Bugs ausweichen – Gold zählt fünffach! |
+| `ui.games.lab.why` | Alles, was hier fällt, steht so auch in meinem Lebenslauf. |
+| `ui.games.lab.result.one` | 1 Technologie gefangen. |
+| `ui.games.lab.result.other` | {n} verschiedene Technologien gefangen. Welche ich wie gut beherrsche, steht gleich darunter. |
+| `ui.games.lab.bug` | Bug! |
+| `ui.games.lab.close` | Knapp! |
 | `ui.games.lab.hint` | Korb mit Maus oder Finger bewegen |
 | `ui.games.projects.name` | Projekt-Stapler |
 | `ui.games.projects.goal` | Tippen, um den Block abzusetzen. Stapeln Sie alle meine Projekte, Skills und Eigenschaften! |
-| `ui.games.projects.result` | {n} Bausteine sicher gestapelt. |
+| `ui.games.projects.why` | Ganz unten liegt mein Studium. Darauf baut alles andere auf. |
+| `ui.games.projects.result.one` | 1 Baustein sicher gestapelt. |
+| `ui.games.projects.result.other` | {n} Bausteine sicher gestapelt. |
 | `ui.games.projects.base` | FH Dortmund · Praktische Informatik |
 | `ui.games.projects.perfect` | Perfekt! |
 | `ui.games.projects.perfectGrow` | Perfekt! Wächst! |
@@ -408,8 +445,11 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.games.projects.kinds.e` | Eigenschaft |
 | `ui.games.projects.hint` | Klick / Leertaste = absetzen |
 | `ui.games.lake.name` | SUP-Slalom |
-| `ui.games.lake.goal` | Das Board folgt Ihrer Maus oder Ihrem Finger: einfach nach links oder rechts bewegen, Felsen ausweichen und Sterne einsammeln! |
-| `ui.games.lake.result` | {n} Sterne eingesammelt – Ausdauer zahlt sich aus. |
+| `ui.games.lake.goal` | Das Board folgt Ihrer Maus oder Ihrem Finger: einfach nach links oder rechts bewegen, Felsen ausweichen, Sterne und Herzen einsammeln! |
+| `ui.games.lake.why` | Jedes Herz steht für eines meiner Ehrenämter. |
+| `ui.games.lake.close` | Knapp! |
+| `ui.games.lake.result.one` | 1 Fundstück eingesammelt – Ausdauer zahlt sich aus. |
+| `ui.games.lake.result.other` | {n} Fundstücke eingesammelt – Ausdauer zahlt sich aus. |
 | `ui.games.lake.duck` | Quietsch! |
 | `ui.games.lake.air` | Air! |
 | `ui.games.lake.splash` | Platsch! |
@@ -422,7 +462,7 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `cv.cardRole` | Full-Stack-Entwickler · Informatikstudent |
 | `cv.cardStatus` | offen für neue Herausforderungen |
 | `cv.location` | Dortmund |
-| `cv.tagline` | Vom Neuanfang 2014 zum Softwareentwickler bei PSI und eigenen Projekten – erleben Sie meinen Weg als kleine, begehbare Welt. |
+| `cv.tagline` | 2014 habe ich in Deutschland neu angefangen. Heute entwickle ich Software. Was dazwischen passiert ist, steht in keinem normalen Lebenslauf – raten Sie mit! |
 | `cv.availability` | Offen für neue Herausforderungen |
 | `cv.summary` | Informatikstudent (B.Sc. Praktische Informatik, FH Dortmund) mit Schwerpunkt Prompt Engineering und agentischer Softwareentwicklung: Im eigenen Unternehmen Entwicklung von Software, unterstützt von KI-Agenten wie Claude Code und OpenAI Codex – von der präzisen Aufgabenbeschreibung bis zur geprüften Auslieferung. Dazu drei Jahre Werkstudent in der Softwareentwicklung bei PSI (Java, SQL). Verfolgt neue KI-Modelle und -Tools laufend und setzt sie direkt in der Praxis ein. |
 | `cv.intro` | Willkommen in meiner Welt! Laufen Sie mit WASD/Pfeiltasten oder per Klick. Jedes Gebäude ist eine Station meines Lebenslaufs. |
@@ -440,39 +480,86 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `cv.aiSkills[1].text` | Claude Code, OpenAI Codex: Planung, Umsetzung, Refactoring und Debugging – immer mit Human in the Loop |
 | `cv.aiSkills[2].name` | KI-Modelle |
 | `cv.aiSkills[2].text` | Claude (Anthropic), GPT/ChatGPT (OpenAI) |
-| `cv.facts[0]` | Wussten Sie schon? Abdul hat sein Abitur abends gemacht – tagsüber hat er gearbeitet. |
+| `cv.facts[0]` | Fragen Sie sich, wie Abdul sein Abitur gemacht hat? Kleiner Tipp: Tagsüber hatte er keine Zeit. |
 | `cv.facts[1]` | Neue KI-Modelle testet Abdul gern sofort – und prüft kritisch, was sie wirklich können. |
 | `cv.facts[2]` | Arabisch, Deutsch, Englisch, Französisch – Abdul wechselt locker zwischen vier Sprachen. |
 | `cv.facts[3]` | Viele Kundengespräche am Telefon haben Abdul gelehrt, auch unter Druck freundlich zu bleiben. |
 | `cv.facts[4]` | Schon gesehen? In der Projekt-Baustelle kann man durch ein ganzes Viertel laufen. |
-| `cv.facts[5]` | Abdul hat schon über 20 Länder bereist. |
+| `cv.facts[5]` | Raten Sie mal, wie viele Länder Abdul schon kennt. Ich lag viel zu niedrig! |
 | `cv.stations.arrival.title` | Ankunft & Reisen |
 | `cv.stations.arrival.era` | seit 10.2014 |
 | `cv.stations.arrival.badge` | Weltoffen |
 | `cv.stations.arrival.story` | Mein Neuanfang in Deutschland war die größte Reise meines Lebens. Seitdem entdecke ich gern neue Länder – andere Kulturen machen mich offen, neugierig und anpassungsfähig. |
+| `cv.stations.arrival.ask.question` | Wie viele Länder kenne ich inzwischen? |
+| `cv.stations.arrival.ask.options[0]` | 8 |
+| `cv.stations.arrival.ask.options[1]` | 14 |
+| `cv.stations.arrival.ask.options[2]` | {countries} |
+| `cv.stations.arrival.ask.reveal` | Von Algerien bis Schweden. Jede Reise beginnt damit, sich auf Unbekanntes einzulassen. |
+| `cv.stations.arrival.value` | Neue Umgebung, neue Menschen, neue Regeln: Damit komme ich schnell zurecht. |
+| `cv.stations.arrival.teaser` | Wo mein Weg in Deutschland begann. |
 | `cv.stations.school.title` | Bildungsweg |
 | `cv.stations.school.era` | 2015 – heute |
 | `cv.stations.school.badge` | Wissensdurst |
 | `cv.stations.school.story` | Sprache war mein erster Schlüssel – danach kam Schritt für Schritt alles andere, bis zum Informatikstudium. |
+| `cv.stations.school.ask.question` | Wie habe ich mein Abitur gemacht? |
+| `cv.stations.school.ask.options[0]` | Im Fernstudium |
+| `cv.stations.school.ask.options[1]` | Abends, neben der Arbeit |
+| `cv.stations.school.ask.options[2]` | In einem Auslandsjahr |
+| `cv.stations.school.ask.reveal` | Tagsüber habe ich gearbeitet, abends ging es ins Westfalen-Kolleg. |
+| `cv.stations.school.value` | Ich bleibe dran, auch wenn der Tag schon lang war. |
+| `cv.stations.school.teaser` | Wie aus einem Sprachkurs ein Informatikstudium wurde. |
 | `cv.stations.career.title` | Business-Viertel |
 | `cv.stations.career.era` | 2017 – heute |
 | `cv.stations.career.badge` | Kundenfokus |
 | `cv.stations.career.story` | Ich übersetze Kundenwünsche in Lösungen: Im Kundenservice habe ich gelernt, genau hinzuhören – heute stimme ich Anforderungen direkt mit Kunden ab. |
+| `cv.stations.career.ask.question` | Wie viel KI steckt in meiner Arbeit bei PSI? |
+| `cv.stations.career.ask.options[0]` | Fast alles |
+| `cv.stations.career.ask.options[1]` | Etwa die Hälfte |
+| `cv.stations.career.ask.options[2]` | Gar keine |
+| `cv.stations.career.ask.reveal` | Dort entwickle ich klassisch mit Java und SQL. Mit KI-Agenten arbeite ich im eigenen Unternehmen. Ich kann beides. |
+| `cv.stations.career.value` | Ich verstehe, was Kunden brauchen – und kann es auch bauen. |
+| `cv.stations.career.teaser` | Warum ich mit und ohne KI entwickle. |
 | `cv.stations.lab.title` | Tech-Lab |
 | `cv.stations.lab.era` | Werkzeuge & GitHub |
 | `cv.stations.lab.badge` | Problemlöser |
 | `cv.stations.lab.story` | Mein Werkzeugkasten: Sprachen, Datenbanken, Tools und KI-Agenten – für jedes Problem das passende Werkzeug. Auf dem Dach leuchtet live, woran ich gerade auf GitHub arbeite. |
+| `cv.stations.lab.ask.question` | Welche Programmiersprache beherrsche ich am besten? |
+| `cv.stations.lab.ask.options[0]` | JavaScript |
+| `cv.stations.lab.ask.options[1]` | Java |
+| `cv.stations.lab.ask.options[2]` | C++ |
+| `cv.stations.lab.ask.reveal` | Zusammen mit SQL ist sie mein stärkstes Werkzeug. Für Weboberflächen nehme ich React und Node.js. |
+| `cv.stations.lab.value` | Ich nutze KI dort, wo sie hilft, und prüfe jedes Ergebnis selbst. |
+| `cv.stations.lab.teaser` | Welche Programmiersprache mir am meisten liegt. |
 | `cv.stations.projects.title` | Projekt-Baustelle |
 | `cv.stations.projects.era` | eigene Projekte |
 | `cv.stations.projects.badge` | Macher |
 | `cv.stations.projects.story` | Was ich anfange, baue ich fertig. In meinem Projekt-Viertel sehen Sie, was schon steht und was gerade wächst. |
+| `cv.stations.projects.ask.question` | Welches meiner Projekte nutzen schon echte Kunden? |
+| `cv.stations.projects.ask.options[0]` | Eine App für Fußballfans |
+| `cv.stations.projects.ask.options[1]` | Eine Software für den Werkzeugverleih |
+| `cv.stations.projects.ask.options[2]` | Eine Fahrschul-App |
+| `cv.stations.projects.ask.reveal` | Abstimmung mit dem Kunden, Aufwandsschätzung und Angebot gehörten genauso dazu wie der Code. |
+| `cv.stations.projects.value` | Ich bringe Ideen bis zum Kunden. |
+| `cv.stations.projects.teaser` | Welches Projekt schon echte Kunden hat. |
 | `cv.stations.lake.title` | Freizeit & Ehrenamt |
 | `cv.stations.lake.era` | Freizeit |
 | `cv.stations.lake.badge` | Engagement |
 | `cv.stations.lake.story` | Abschalten kann ich am besten im Wasser und im Fitnessstudio. Und ich gebe gern etwas zurück – an die Stadt, die mich so gut aufgenommen hat. |
+| `cv.stations.lake.ask.question` | Wo mache ich mit meinem Studentenverein Musik? |
+| `cv.stations.lake.ask.options[0]` | Auf Campuspartys |
+| `cv.stations.lake.ask.options[1]` | In der Fußgängerzone |
+| `cv.stations.lake.ask.options[2]` | In einer Kinderklinik |
+| `cv.stations.lake.ask.reveal` | Für die Kinder ist es eine kleine Pause vom Krankenhausalltag. |
+| `cv.stations.lake.value` | Wenn jemand Hilfe braucht, packe ich mit an. |
+| `cv.stations.lake.teaser` | Was ich mache, wenn der Laptop zu ist. |
 | `cv.stations.finale.title` | Ihr Unternehmen |
 | `cv.stations.finale.era` | Nächstes Kapitel |
 | `cv.stations.finale.story` | Danke, dass Sie sich die Zeit für meinen Weg genommen haben. Das nächste Kapitel würde ich gern mit Ihrem Team schreiben. |
+| `cv.stations.finale.teaser` | Das Kapitel, das noch nicht geschrieben ist. |
+| `cv.stations.finale.questions[0]` | Wie setzen Sie KI-Agenten ein, ohne dass die Qualität leidet? |
+| `cv.stations.finale.questions[1]` | Was hat Sie der Neustart 2014 gelehrt? |
+| `cv.stations.finale.questions[2]` | Was nehmen Sie aus dem Kundenservice in die Softwareentwicklung mit? |
+| `cv.stations.finale.questions[3]` | Ab wann und in welchem Umfang könnten Sie bei uns einsteigen? |
 | `cv.hobbies[0]` | Entwicklung von KI-Tools |
 | `cv.hobbies[1]` | Fitness |
 | `cv.hobbies[2]` | Schwimmen |
@@ -589,7 +676,7 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `cv.traits[6]` | Neugier |
 | `cv.traits[7]` | Eigeninitiative |
 
-## Englisch (559 Texte)
+## Englisch (646 Texte)
 
 ### Doppelungen
 
@@ -614,7 +701,7 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | Schlüssel | Text |
 |---|---|
 | `ui.meta.title` | Abdul Kader Sabouni – Interactive CV |
-| `ui.meta.description` | Abdul Kader Sabouni – software developer and computer science student (FH Dortmund). My CV as a walkable game world with six mini-games – or as a compact page in 30 seconds. |
+| `ui.meta.description` | Software developer and computer science student from Dortmund. Six questions, six mini-games, one CV to walk through – or everything on one page in 30 seconds. |
 | `ui.common.close` | Close |
 | `ui.theme.light` | Light |
 | `ui.theme.dark` | Dark |
@@ -625,9 +712,11 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.start.greetName` | 👋 Hi {name}! |
 | `ui.start.greetFirm` | 👋 Welcome, team {firm}! |
 | `ui.start.greetNameFirm` | 👋 Hi {name} from {firm}! |
-| `ui.start.play` | Start game |
+| `ui.start.play` | Get to know me |
 | `ui.start.continue` | Continue |
-| `ui.start.playSub` | approx. 3 min · every game can be skipped |
+| `ui.start.playSub` | 6 questions & mini-games · approx. 5 min |
+| `ui.start.nowJob` | Currently |
+| `ui.start.nowStudy` | Studies |
 | `ui.start.cv` | CV in 30 seconds |
 | `ui.start.cvSub` | classic · save as PDF |
 | `ui.start.player1` | Player 1 |
@@ -640,7 +729,7 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.start.years.other` | {n} years |
 | `ui.start.months` | {n} mo. |
 | `ui.start.devLabel` | Full-stack developer |
-| `ui.start.foot` | No installation · mouse, keyboard or touch · no game over |
+| `ui.start.foot` | No installation · every game can be skipped · no game over |
 | `ui.start.footBack` | Welcome back – you have already discovered {done} of {total} chapters. |
 | `ui.hud.worldAria` | Walkable CV world |
 | `ui.hud.allDone` | All chapters discovered 🏆 |
@@ -670,11 +759,8 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.hud.hintTouch` | Drag to walk · tap to walk there |
 | `ui.hud.hintKeys` | <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · click = walk there · <kbd>Ctrl K</kbd> search |
 | `ui.robot.dance` | All the stars! Time to celebrate 🕺 |
-| `ui.robot.welcome` | Hi, I’m Bit 🤖 – {name}’s assistant. Follow the orange arrow – or click “Next goal” {corner}! |
-| `ui.robot.welcomeTouch` | Hi, I’m Bit 🤖 – {name}’s assistant. Follow the orange arrow – or tap “Next goal” {corner}! |
+| `ui.robot.welcome` | Hi, I’m Bit 🤖 – {name}’s assistant. Every building holds a question about him. How many can you guess? Just follow the orange arrow! |
 | `ui.robot.welcomeBack` | Welcome back! You already know {n} chapters. Let’s keep going! 🤖 |
-| `ui.robot.cornerTopLeft` | at the top left |
-| `ui.robot.cornerBottom` | at the bottom |
 | `ui.robot.playerHello` | Come along – this is where my journey begins! 👋 |
 | `ui.robot.locked` | 🔒 The last chapter opens once you have visited all {total} buildings – {n} still open. |
 | `ui.robot.idleTouch` | Tip: tap “Next goal” – and I’ll walk there automatically. |
@@ -708,6 +794,13 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.station.playAgain` | Play again |
 | `ui.station.playGame` | Play mini-game |
 | `ui.station.next` | Next: {title} → |
+| `ui.station.ask` | Take a guess |
+| `ui.station.askOptions` | Answers |
+| `ui.station.askRight` | Good guess! |
+| `ui.station.askWrong` | Not quite. |
+| `ui.station.benefit` | What your team gets out of it |
+| `ui.station.benefitFirm` | What {firm} gets out of it |
+| `ui.station.upNext` | In the next chapter |
 | `ui.station.backToWorld` | Back to the world |
 | `ui.facts.current` | current |
 | `ui.facts.countriesSeen` | countries visited |
@@ -801,7 +894,11 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.finale.firmPlaceholder` | Please enter your company name |
 | `ui.finale.firmHint` | It appears on the sticker on my T-shirt. |
 | `ui.finale.contactName` | Contact {name} |
-| `ui.finale.allExplored` | You have explored my whole journey! |
+| `ui.finale.allExplored` | Now you know my journey. |
+| `ui.finale.guessed.zero` | No question guessed? Then there is all the more to discover when we talk. |
+| `ui.finale.guessed.other` | {n} of {total} questions answered correctly. I’d love to tell you the rest in person. |
+| `ui.finale.askTitle` | What would you like to ask me? |
+| `ui.finale.askHint` | Tap a question – it will already be in your message. |
 | `ui.finale.explored` | {done} of {total} chapters explored |
 | `ui.finale.insights` | What you learned about {name} |
 | `ui.finale.starsTotal` | {n} / {max} stars in mini-games |
@@ -872,6 +969,10 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.cv.contact` | Contact |
 | `ui.cv.savePdf` | Save as PDF |
 | `ui.cv.photoOf` | Photo of {name} |
+| `ui.cv.glance.job` | Current position |
+| `ui.cv.glance.study` | Studies |
+| `ui.cv.glance.stack` | Strongest skills |
+| `ui.cv.glance.languages` | Languages |
 | `ui.cv.aiSkills` | AI skills |
 | `ui.cv.experience` | Work experience |
 | `ui.cv.education` | Education |
@@ -883,22 +984,31 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.cv.travel` | Travel |
 | `ui.cv.countries` | {n} countries |
 | `ui.cv.more` | Further details |
-| `ui.cv.playTitle` | Fancy the playful version? |
-| `ui.cv.playText` | {n} short chapters – in about 3 minutes. |
+| `ui.cv.playTitle` | Curious about what isn’t on this page? |
+| `ui.cv.playText` | Guess it yourself in {n} short chapters – in about 5 minutes. |
 | `ui.cv.play` | Explore the world |
 | `ui.cv.pdfBusy` | Creating PDF … |
 | `ui.cv.pdfTitle` | CV – {name} |
 | `ui.cv.pdfSubject` | Curriculum vitae |
 | `ui.contact.kicker` | Contact |
 | `ui.contact.title` | Let’s talk |
-| `ui.contact.intro` | Drop me a short note – the message goes straight to my inbox. |
+| `ui.contact.intro` | Two sentences are enough. I usually reply within two working days. |
+| `ui.contact.topicsLabel` | What is it about? |
+| `ui.contact.topics[0].label` | Get to know |
+| `ui.contact.topics[0].text` | we would like to get to know you. When would a short call suit you? |
+| `ui.contact.topics[1].label` | Open position |
+| `ui.contact.topics[1].text` | we have a position that could suit you. It is about:  |
+| `ui.contact.topics[2].label` | Project |
+| `ui.contact.topics[2].text` | we are looking for support with a software project. In short:  |
+| `ui.contact.topics[3].label` | Question |
+| `ui.contact.topics[3].text` | I have a question about your CV:  |
 | `ui.contact.name` | Name |
 | `ui.contact.company` | Company |
 | `ui.contact.companyPlaceholder` | Your company |
 | `ui.contact.phoneShort` | Phone |
 | `ui.contact.optional` | (optional) |
 | `ui.contact.message` | Message |
-| `ui.contact.messageStart` | Hello Mr Sabouni,  we would like to get to know you.  |
+| `ui.contact.greeting` | Hello Mr Sabouni, |
 | `ui.contact.honeypot` | Please leave empty |
 | `ui.contact.privacy` | Privacy notice |
 | `ui.contact.consent` | I agree that my details are sent by email to {name} via the FormSubmit service (formsubmit.co) to handle this enquiry. The data is only used for this enquiry. |
@@ -913,7 +1023,7 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.contact.orWrite` | – or write to me directly: |
 | `ui.contact.openMail` | Open email |
 | `ui.contact.sent` | Message sent |
-| `ui.contact.thanks` | Thank you! I usually reply within two working days. |
+| `ui.contact.thanks` | Thank you! You’ll hear from me soon. |
 | `ui.games.play` | Play |
 | `ui.games.seconds` | {n} seconds |
 | `ui.games.secondsShort` | {n}s |
@@ -922,10 +1032,13 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.games.bestShort` | Best: {n} |
 | `ui.games.bestCombo` | best combo {n} |
 | `ui.games.noGameOver` | no game over – just fun |
-| `ui.games.praise[0]` | Well done! |
+| `ui.games.praise[0]` | Good start! |
 | `ui.games.praise[1]` | Strong! |
 | `ui.games.praise[2]` | Really strong! |
 | `ui.games.praise[3]` | Amazing! |
+| `ui.games.rush` | Final sprint – double points! |
+| `ui.games.toNextStar.one` | 1 point to the next star |
+| `ui.games.toNextStar.other` | {n} points to the next star |
 | `ui.games.points` | points |
 | `ui.games.newRecord` | New record! |
 | `ui.games.again` | Again |
@@ -942,7 +1055,11 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.games.controls.mouse` | Move mouse |
 | `ui.games.arrival.name` | Stamp Jet |
 | `ui.games.arrival.goal` | Hold = climb, release = descend. Collect country stamps! |
-| `ui.games.arrival.result` | {n} stamps in the passport – in a moment you’ll see where I’ve really been. |
+| `ui.games.arrival.why` | I have really been to the countries on the stamps. |
+| `ui.games.arrival.home` | Germany |
+| `ui.games.arrival.close` | Close! |
+| `ui.games.arrival.result.zero` | The passport is still empty – mine isn’t: in a moment you’ll see where I’ve really been. |
+| `ui.games.arrival.result.other` | {n} stamps in the passport – in a moment you’ll see where I’ve really been. |
 | `ui.games.arrival.world` | World |
 | `ui.games.arrival.passport` | Passport! |
 | `ui.games.arrival.turbulence` | Turbulence! |
@@ -950,13 +1067,16 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.games.arrival.hint` | Hold = climb |
 | `ui.games.school.name` | Word Ninja |
 | `ui.games.school.goal` | Swipe through the flying words in four languages. Just don’t hit the bombs 💣! |
-| `ui.games.school.result` | {n} words sliced – no dictionary needed. |
+| `ui.games.school.why` | I speak these four languages myself. |
+| `ui.games.school.result.one` | 1 word sliced – no dictionary needed. |
+| `ui.games.school.result.other` | {n} words sliced – no dictionary needed. |
 | `ui.games.school.boom` | Boom! |
 | `ui.games.school.multi` | Multi-slice! |
 | `ui.games.school.missed` | missed |
 | `ui.games.school.hint` | Swipe through the words! |
 | `ui.games.career.name` | Prompt Factory |
 | `ui.games.career.goal` | Guide the AI agent safely to delivery: on the conveyor belt, tap the step whose slot is lit. Avoid anything unchecked! |
+| `ui.games.career.why` | This is how I work on my own projects: plan first, then develop, always check. |
 | `ui.games.career.result.zero` | Plan, review, tests – only then is it shipped. |
 | `ui.games.career.result.other` | Shipped safely {n}× – with plan, review and tests. |
 | `ui.games.career.steps.requirement` | Requirement |
@@ -973,15 +1093,19 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.games.career.agent` | AI AGENT |
 | `ui.games.career.workflow` | SAFE AI WORKFLOW |
 | `ui.games.career.hint` | Tap the step that is lit at the top! |
-| `ui.games.lab.name` | Idea Rain |
-| `ui.games.lab.goal` | Move the basket and catch the falling ideas. Dodge the grey rain clouds! |
-| `ui.games.lab.result` | {n} ideas caught – the best ones end up in code. |
-| `ui.games.lab.rain` | Rain! |
-| `ui.games.lab.jackpot` | Bullseye! |
+| `ui.games.lab.name` | Skill Rain |
+| `ui.games.lab.goal` | Move the basket and catch my technologies. Dodge the bugs – gold counts five times! |
+| `ui.games.lab.why` | Everything that falls here is also in my CV. |
+| `ui.games.lab.result.one` | 1 technology caught. |
+| `ui.games.lab.result.other` | {n} different technologies caught. How well I know each one comes right after this. |
+| `ui.games.lab.bug` | Bug! |
+| `ui.games.lab.close` | Close! |
 | `ui.games.lab.hint` | Move the basket with mouse or finger |
 | `ui.games.projects.name` | Project Stacker |
 | `ui.games.projects.goal` | Tap to drop the block. Stack all my projects, skills and traits! |
-| `ui.games.projects.result` | {n} blocks stacked safely. |
+| `ui.games.projects.why` | My degree is at the very bottom. Everything else builds on it. |
+| `ui.games.projects.result.one` | 1 block stacked safely. |
+| `ui.games.projects.result.other` | {n} blocks stacked safely. |
 | `ui.games.projects.base` | FH Dortmund · Applied Computer Science |
 | `ui.games.projects.perfect` | Perfect! |
 | `ui.games.projects.perfectGrow` | Perfect! Growing! |
@@ -992,8 +1116,11 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.games.projects.kinds.e` | Trait |
 | `ui.games.projects.hint` | Click / space = drop |
 | `ui.games.lake.name` | SUP Slalom |
-| `ui.games.lake.goal` | The board follows your mouse or finger: just move left or right, dodge the rocks and collect stars! |
-| `ui.games.lake.result` | {n} stars collected – stamina pays off. |
+| `ui.games.lake.goal` | The board follows your mouse or finger: just move left or right, dodge the rocks, collect stars and hearts! |
+| `ui.games.lake.why` | Every heart stands for one of my volunteer roles. |
+| `ui.games.lake.close` | Close! |
+| `ui.games.lake.result.one` | 1 find collected – stamina pays off. |
+| `ui.games.lake.result.other` | {n} finds collected – stamina pays off. |
 | `ui.games.lake.duck` | Squeak! |
 | `ui.games.lake.air` | Air! |
 | `ui.games.lake.splash` | Splash! |
@@ -1006,7 +1133,7 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `cv.cardRole` | Full-stack developer · Computer science student |
 | `cv.cardStatus` | open to new challenges |
 | `cv.location` | Dortmund |
-| `cv.tagline` | From a fresh start in 2014 to software developer at PSI and my own projects – experience my journey as a small, walkable world. |
+| `cv.tagline` | In 2014 I started over in Germany. Today I develop software. What happened in between isn’t in any ordinary CV – take a guess! |
 | `cv.availability` | Open to new challenges |
 | `cv.summary` | Computer science student (B.Sc. Applied Computer Science, FH Dortmund) focusing on prompt engineering and agentic software development: in my own company I develop software, supported by AI agents such as Claude Code and OpenAI Codex – from a precise task description to a reviewed delivery. Plus three years as a working student in software development at PSI (Java, SQL). I keep up with new AI models and tools and put them into practice right away. |
 | `cv.intro` | Welcome to my world! Walk with WASD/arrow keys or by clicking. Every building is a station of my CV. |
@@ -1024,39 +1151,86 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `cv.aiSkills[1].text` | Claude Code, OpenAI Codex: planning, implementation, refactoring and debugging – always with a human in the loop |
 | `cv.aiSkills[2].name` | AI models |
 | `cv.aiSkills[2].text` | Claude (Anthropic), GPT/ChatGPT (OpenAI) |
-| `cv.facts[0]` | Did you know? Abdul earned his university entrance qualification at evening school – while working during the day. |
+| `cv.facts[0]` | Wondering how Abdul earned his university entrance qualification? Small hint: he had no time during the day. |
 | `cv.facts[1]` | Abdul likes to try new AI models straight away – and checks critically what they can really do. |
 | `cv.facts[2]` | Arabic, German, English, French – Abdul switches easily between four languages. |
 | `cv.facts[3]` | Many customer calls taught Abdul to stay friendly under pressure. |
 | `cv.facts[4]` | Seen it yet? Inside the project site you can walk through a whole quarter. |
-| `cv.facts[5]` | Abdul has already travelled to more than 20 countries. |
+| `cv.facts[5]` | Guess how many countries Abdul already knows. My guess was far too low! |
 | `cv.stations.arrival.title` | Arrival & Travel |
 | `cv.stations.arrival.era` | since 10.2014 |
 | `cv.stations.arrival.badge` | Open-minded |
 | `cv.stations.arrival.story` | My fresh start in Germany was the biggest journey of my life. Since then I love discovering new countries – other cultures make me open, curious and adaptable. |
+| `cv.stations.arrival.ask.question` | How many countries do I know by now? |
+| `cv.stations.arrival.ask.options[0]` | 8 |
+| `cv.stations.arrival.ask.options[1]` | 14 |
+| `cv.stations.arrival.ask.options[2]` | {countries} |
+| `cv.stations.arrival.ask.reveal` | From Algeria to Sweden. Every journey starts with being open to the unknown. |
+| `cv.stations.arrival.value` | New surroundings, new people, new rules: I find my way quickly. |
+| `cv.stations.arrival.teaser` | Where my journey in Germany began. |
 | `cv.stations.school.title` | Education |
 | `cv.stations.school.era` | 2015 – today |
 | `cv.stations.school.badge` | Thirst for knowledge |
 | `cv.stations.school.story` | Language was my first key – after that, everything else followed step by step, all the way to studying computer science. |
+| `cv.stations.school.ask.question` | How did I earn my university entrance qualification? |
+| `cv.stations.school.ask.options[0]` | By distance learning |
+| `cv.stations.school.ask.options[1]` | At evening school, alongside work |
+| `cv.stations.school.ask.options[2]` | During a year abroad |
+| `cv.stations.school.ask.reveal` | I worked during the day and went to the Westfalen-Kolleg in the evening. |
+| `cv.stations.school.value` | I keep going, even when the day has already been long. |
+| `cv.stations.school.teaser` | How a language course turned into a computer science degree. |
 | `cv.stations.career.title` | Business District |
 | `cv.stations.career.era` | 2017 – today |
 | `cv.stations.career.badge` | Customer focus |
 | `cv.stations.career.story` | I translate customer wishes into solutions: in customer service I learned to listen carefully – today I align requirements directly with customers. |
+| `cv.stations.career.ask.question` | How much AI is in my work at PSI? |
+| `cv.stations.career.ask.options[0]` | Almost everything |
+| `cv.stations.career.ask.options[1]` | About half |
+| `cv.stations.career.ask.options[2]` | None at all |
+| `cv.stations.career.ask.reveal` | There I develop the classic way with Java and SQL. AI agents are part of the work in my own business. I can do both. |
+| `cv.stations.career.value` | I understand what customers need – and I can build it, too. |
+| `cv.stations.career.teaser` | Why I develop both with and without AI. |
 | `cv.stations.lab.title` | Tech Lab |
 | `cv.stations.lab.era` | Tools & GitHub |
 | `cv.stations.lab.badge` | Problem solver |
 | `cv.stations.lab.story` | My toolbox: languages, databases, tools and AI agents – the right tool for every problem. The wall on the roof shows live what I am working on at GitHub. |
+| `cv.stations.lab.ask.question` | Which programming language am I best at? |
+| `cv.stations.lab.ask.options[0]` | JavaScript |
+| `cv.stations.lab.ask.options[1]` | Java |
+| `cv.stations.lab.ask.options[2]` | C++ |
+| `cv.stations.lab.ask.reveal` | Together with SQL it is my strongest tool. For web interfaces I use React and Node.js. |
+| `cv.stations.lab.value` | I use AI where it helps and check every result myself. |
+| `cv.stations.lab.teaser` | Which programming language suits me best. |
 | `cv.stations.projects.title` | Project Site |
 | `cv.stations.projects.era` | own projects |
 | `cv.stations.projects.badge` | Doer |
 | `cv.stations.projects.story` | What I start, I finish. In my project quarter you can see what is already standing and what is still growing. |
+| `cv.stations.projects.ask.question` | Which of my projects do real customers already use? |
+| `cv.stations.projects.ask.options[0]` | An app for football fans |
+| `cv.stations.projects.ask.options[1]` | Software for tool rental |
+| `cv.stations.projects.ask.options[2]` | A driving school app |
+| `cv.stations.projects.ask.reveal` | Talking to the customer, estimating the effort and writing the quotation were as much a part of it as the code. |
+| `cv.stations.projects.value` | I take ideas all the way to the customer. |
+| `cv.stations.projects.teaser` | Which project already has real customers. |
 | `cv.stations.lake.title` | Free Time & Volunteering |
 | `cv.stations.lake.era` | free time |
 | `cv.stations.lake.badge` | Commitment |
 | `cv.stations.lake.story` | I switch off best in the water and at the gym. And I like to give something back – to the city that welcomed me so well. |
+| `cv.stations.lake.ask.question` | Where do I make music with my student association? |
+| `cv.stations.lake.ask.options[0]` | At campus parties |
+| `cv.stations.lake.ask.options[1]` | In the pedestrian zone |
+| `cv.stations.lake.ask.options[2]` | In a children’s hospital |
+| `cv.stations.lake.ask.reveal` | For the children it is a short break from everyday hospital life. |
+| `cv.stations.lake.value` | When someone needs help, I lend a hand. |
+| `cv.stations.lake.teaser` | What I do when the laptop is closed. |
 | `cv.stations.finale.title` | Your Company |
 | `cv.stations.finale.era` | Next chapter |
 | `cv.stations.finale.story` | Thank you for taking the time to follow my journey. I would love to write the next chapter with your team. |
+| `cv.stations.finale.teaser` | The chapter that hasn’t been written yet. |
+| `cv.stations.finale.questions[0]` | How do you use AI agents without quality suffering? |
+| `cv.stations.finale.questions[1]` | What did your fresh start in 2014 teach you? |
+| `cv.stations.finale.questions[2]` | What do you bring from customer service into software development? |
+| `cv.stations.finale.questions[3]` | When could you join us, and for how many hours? |
 | `cv.hobbies[0]` | Building AI tools |
 | `cv.hobbies[1]` | Fitness |
 | `cv.hobbies[2]` | Swimming |

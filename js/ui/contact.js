@@ -2,7 +2,7 @@
 // Formular-Dienst FormSubmit (formsubmit.co) die Anfrage per E-Mail weiter.
 // Nach der einmaligen Aktivierung liefert FormSubmit einen Alias – den in den Lebenslauf-Daten unter contact.form
 // eintragen, dann steht die E-Mail-Adresse gar nicht mehr im Quelltext.
-import { $, esc } from '../core/dom.js';
+import { $, $$, esc } from '../core/dom.js';
 import { icon } from '../core/icons.js';
 import { t, lang } from '../core/i18n.js';
 import { audio } from '../core/audio.js';
@@ -24,16 +24,23 @@ const contactData = () => data().contact || {};
 const target = () => (contactData().form ? contactData().form.trim() : decode());
 const mailAddr = () => contactData().email || decode();
 
-function formHtml(firm) {
+/** Nachricht mit Anrede; body = Frage aus dem Finale oder Textanfang eines Themas */
+const draft = (body = '') => `${t('contact.greeting')}\n\n${body}`;
+
+function formHtml(firm, question) {
     return `
         <form id="contact-form" novalidate>
+            <div class="cf-topics" role="group" aria-label="${esc(t('contact.topicsLabel'))}">
+                <span>${esc(t('contact.topicsLabel'))}</span>
+                ${t('contact.topics').map((x, i) => `<button type="button" data-topic="${i}" aria-pressed="false">${esc(x.label)}</button>`).join('')}
+            </div>
             <div class="cf-grid">
                 <label class="cf-f"><span>${esc(t('contact.name'))} *</span><input name="name" type="text" required autocomplete="name" maxlength="${LIMITS.name}"></label>
                 <label class="cf-f"><span>${esc(t('contact.email'))} *</span><input name="email" type="email" required autocomplete="email" maxlength="${LIMITS.email}"></label>
                 <label class="cf-f"><span>${esc(t('contact.company'))}</span><input name="company" type="text" autocomplete="organization" maxlength="${LIMITS.company}" value="${esc(firm)}" placeholder="${esc(t('contact.companyPlaceholder'))}"></label>
                 <label class="cf-f"><span>${esc(t('contact.phone'))} <small>${esc(t('contact.optional'))}</small></span><input name="phone" type="tel" autocomplete="tel" maxlength="${LIMITS.phone}"></label>
             </div>
-            <label class="cf-f"><span>${esc(t('contact.message'))} *</span><textarea name="message" rows="5" required maxlength="${LIMITS.message}">${esc(t('contact.messageStart'))}</textarea></label>
+            <label class="cf-f"><span>${esc(t('contact.message'))} *</span><textarea name="message" rows="6" required maxlength="${LIMITS.message}">${esc(draft(question))}</textarea></label>
             <label class="cf-hp" aria-hidden="true">${esc(t('contact.honeypot'))} <input name="_honey" type="text" tabindex="-1" autocomplete="off"></label>
             <label class="cf-ok"><input name="consent" type="checkbox" required><span>${esc(t('contact.consent', { name: data().name }))} * <a href="datenschutz.html?lang=${lang()}" target="_blank" rel="noopener">${esc(t('contact.privacy'))}</a></span></label>
             <p class="cf-err" role="alert" hidden></p>
@@ -47,10 +54,23 @@ function formHtml(firm) {
 function render(prefill = {}) {
     const firm = prefill.firm || progress.firm || '';
     const box = $('#contact-body');
-    box.innerHTML = formHtml(firm);
+    box.innerHTML = formHtml(firm, prefill.question);
     const form = box.querySelector('form'), err = box.querySelector('.cf-err');
     const field = (n) => form.elements.namedItem(n);
     const fail = (msg, focus) => { err.textContent = msg; err.hidden = false; if (focus) focus.focus(); };
+    // Thema antippen: passender Textanfang – selbst Geschriebenes wird nie überschrieben
+    const topics = t('contact.topics'), message = field('message');
+    const isDraft = () => [draft(prefill.question), draft(), ...topics.map(x => draft(x.text))].some(d => d.trim() === message.value.trim());
+    $$('[data-topic]', form).forEach((b, i, all) => {
+        b.onclick = () => {
+            audio.play('click');
+            all.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+            if (!isDraft()) return;
+            message.value = draft(topics[i].text);
+            message.focus({ preventScroll: true });
+            message.setSelectionRange(message.value.length, message.value.length);
+        };
+    });
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
         err.hidden = true;

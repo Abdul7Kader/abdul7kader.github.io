@@ -3,7 +3,7 @@
 export default {
     meta: {
         title: 'Abdul Kader Sabouni – Interactive CV',
-        description: 'Abdul Kader Sabouni – software developer and computer science student (FH Dortmund). My CV as a walkable game world with six mini-games – or as a compact page in 30 seconds.'
+        description: 'Software developer and computer science student from Dortmund. Six questions, six mini-games, one CV to walk through – or everything on one page in 30 seconds.'
     },
     common: { close: 'Close' },
     theme: { light: 'Light', dark: 'Dark' },
@@ -15,9 +15,11 @@ export default {
         greetName: '👋 Hi {name}!',
         greetFirm: '👋 Welcome, team {firm}!',
         greetNameFirm: '👋 Hi {name} from {firm}!',
-        play: 'Start game',
+        play: 'Get to know me',
         continue: 'Continue',
-        playSub: 'approx. 3 min · every game can be skipped',
+        playSub: '6 questions & mini-games · approx. 5 min',
+        nowJob: 'Currently',
+        nowStudy: 'Studies',
         cv: 'CV in 30 seconds',
         cvSub: 'classic · save as PDF',
         player1: 'Player 1',
@@ -29,7 +31,7 @@ export default {
         years: { one: '{n} year', other: '{n} years' },
         months: '{n} mo.',
         devLabel: 'Full-stack developer',
-        foot: 'No installation · mouse, keyboard or touch · no game over',
+        foot: 'No installation · every game can be skipped · no game over',
         footBack: 'Welcome back – you have already discovered {done} of {total} chapters.'
     },
 
@@ -66,11 +68,8 @@ export default {
 
     robot: {
         dance: 'All the stars! Time to celebrate 🕺',
-        welcome: 'Hi, I’m Bit 🤖 – {name}’s assistant. Follow the orange arrow – or click “Next goal” {corner}!',
-        welcomeTouch: 'Hi, I’m Bit 🤖 – {name}’s assistant. Follow the orange arrow – or tap “Next goal” {corner}!',
+        welcome: 'Hi, I’m Bit 🤖 – {name}’s assistant. Every building holds a question about him. How many can you guess? Just follow the orange arrow!',
         welcomeBack: 'Welcome back! You already know {n} chapters. Let’s keep going! 🤖',
-        cornerTopLeft: 'at the top left',
-        cornerBottom: 'at the bottom',
         playerHello: 'Come along – this is where my journey begins! 👋',
         locked: '🔒 The last chapter opens once you have visited all {total} buildings – {n} still open.',
         idleTouch: 'Tip: tap “Next goal” – and I’ll walk there automatically.',
@@ -115,6 +114,13 @@ export default {
         playAgain: 'Play again',
         playGame: 'Play mini-game',
         next: 'Next: {title} →',
+        ask: 'Take a guess',
+        askOptions: 'Answers',
+        askRight: 'Good guess!',
+        askWrong: 'Not quite.',
+        benefit: 'What your team gets out of it',
+        benefitFirm: 'What {firm} gets out of it',
+        upNext: 'In the next chapter',
         backToWorld: 'Back to the world'
     },
 
@@ -218,7 +224,10 @@ export default {
         firmPlaceholder: 'Please enter your company name',
         firmHint: 'It appears on the sticker on my T-shirt.',
         contactName: 'Contact {name}',
-        allExplored: 'You have explored my whole journey!',
+        allExplored: 'Now you know my journey.',
+        guessed: { zero: 'No question guessed? Then there is all the more to discover when we talk.', other: '{n} of {total} questions answered correctly. I’d love to tell you the rest in person.' },
+        askTitle: 'What would you like to ask me?',
+        askHint: 'Tap a question – it will already be in your message.',
         explored: '{done} of {total} chapters explored',
         insights: 'What you learned about {name}',
         starsTotal: '{n} / {max} stars in mini-games',
@@ -274,6 +283,7 @@ export default {
         contact: 'Contact',
         savePdf: 'Save as PDF',
         photoOf: 'Photo of {name}',
+        glance: { job: 'Current position', study: 'Studies', stack: 'Strongest skills', languages: 'Languages' },
         aiSkills: 'AI skills',
         experience: 'Work experience',
         education: 'Education',
@@ -286,8 +296,8 @@ export default {
         travel: 'Travel',
         countries: '{n} countries',
         more: 'Further details',
-        playTitle: 'Fancy the playful version?',
-        playText: '{n} short chapters – in about 3 minutes.',
+        playTitle: 'Curious about what isn’t on this page?',
+        playText: 'Guess it yourself in {n} short chapters – in about 5 minutes.',
         play: 'Explore the world',
         pdfBusy: 'Creating PDF …',
         pdfTitle: 'CV – {name}',
@@ -298,7 +308,14 @@ export default {
     contact: {
         kicker: 'Contact',
         title: 'Let’s talk',
-        intro: 'Drop me a short note – the message goes straight to my inbox.',
+        intro: 'Two sentences are enough. I usually reply within two working days.',
+        topicsLabel: 'What is it about?',
+        topics: [
+            { label: 'Get to know', text: 'we would like to get to know you. When would a short call suit you?' },
+            { label: 'Open position', text: 'we have a position that could suit you. It is about: ' },
+            { label: 'Project', text: 'we are looking for support with a software project. In short: ' },
+            { label: 'Question', text: 'I have a question about your CV: ' }
+        ],
         name: 'Name',
         email: 'Email',
         company: 'Company',
@@ -307,7 +324,7 @@ export default {
         phoneShort: 'Phone',
         optional: '(optional)',
         message: 'Message',
-        messageStart: 'Hello Mr Sabouni,\n\nwe would like to get to know you. ',
+        greeting: 'Hello Mr Sabouni,',
         honeypot: 'Please leave empty',
         privacy: 'Privacy notice',
         consent: 'I agree that my details are sent by email to {name} via the FormSubmit service (formsubmit.co) to handle this enquiry. The data is only used for this enquiry.',
@@ -322,7 +339,7 @@ export default {
         orWrite: '– or write to me directly:',
         openMail: 'Open email',
         sent: 'Message sent',
-        thanks: 'Thank you! I usually reply within two working days.'
+        thanks: 'Thank you! You’ll hear from me soon.'
     },
 
     games: {
@@ -334,7 +351,9 @@ export default {
         bestShort: 'Best: {n}',
         bestCombo: 'best combo {n}',
         noGameOver: 'no game over – just fun',
-        praise: ['Well done!', 'Strong!', 'Really strong!', 'Amazing!'],
+        praise: ['Good start!', 'Strong!', 'Really strong!', 'Amazing!'],
+        rush: 'Final sprint – double points!',
+        toNextStar: { one: '1 point to the next star', other: '{n} points to the next star' },
         points: 'points',
         newRecord: 'New record!',
         again: 'Again',
@@ -349,7 +368,10 @@ export default {
         arrival: {
             name: 'Stamp Jet',
             goal: 'Hold = climb, release = descend. Collect country stamps!',
-            result: '{n} stamps in the passport – in a moment you’ll see where I’ve really been.',
+            why: 'I have really been to the countries on the stamps.',
+            home: 'Germany',
+            close: 'Close!',
+            result: { zero: 'The passport is still empty – mine isn’t: in a moment you’ll see where I’ve really been.', other: '{n} stamps in the passport – in a moment you’ll see where I’ve really been.' },
             world: 'World',
             passport: 'Passport!',
             turbulence: 'Turbulence!',
@@ -359,7 +381,8 @@ export default {
         school: {
             name: 'Word Ninja',
             goal: 'Swipe through the flying words in four languages. Just don’t hit the bombs 💣!',
-            result: '{n} words sliced – no dictionary needed.',
+            why: 'I speak these four languages myself.',
+            result: { one: '1 word sliced – no dictionary needed.', other: '{n} words sliced – no dictionary needed.' },
             boom: 'Boom!',
             multi: 'Multi-slice!',
             missed: 'missed',
@@ -368,6 +391,7 @@ export default {
         career: {
             name: 'Prompt Factory',
             goal: 'Guide the AI agent safely to delivery: on the conveyor belt, tap the step whose slot is lit. Avoid anything unchecked!',
+            why: 'This is how I work on my own projects: plan first, then develop, always check.',
             result: { zero: 'Plan, review, tests – only then is it shipped.', other: 'Shipped safely {n}× – with plan, review and tests.' },
             steps: { requirement: 'Requirement', plan: 'Review plan', code: 'Development', review: 'Human in the Loop', tests: 'Tests & QA' },
             traps: { unchecked: 'Accept unchecked', unclear: 'Unclear requirement' },
@@ -379,17 +403,19 @@ export default {
             hint: 'Tap the step that is lit at the top!'
         },
         lab: {
-            name: 'Idea Rain',
-            goal: 'Move the basket and catch the falling ideas. Dodge the grey rain clouds!',
-            result: '{n} ideas caught – the best ones end up in code.',
-            rain: 'Rain!',
-            jackpot: 'Bullseye!',
+            name: 'Skill Rain',
+            goal: 'Move the basket and catch my technologies. Dodge the bugs – gold counts five times!',
+            why: 'Everything that falls here is also in my CV.',
+            result: { one: '1 technology caught.', other: '{n} different technologies caught. How well I know each one comes right after this.' },
+            bug: 'Bug!',
+            close: 'Close!',
             hint: 'Move the basket with mouse or finger'
         },
         projects: {
             name: 'Project Stacker',
             goal: 'Tap to drop the block. Stack all my projects, skills and traits!',
-            result: '{n} blocks stacked safely.',
+            why: 'My degree is at the very bottom. Everything else builds on it.',
+            result: { one: '1 block stacked safely.', other: '{n} blocks stacked safely.' },
             base: 'FH Dortmund · Applied Computer Science',
             perfect: 'Perfect!',
             perfectGrow: 'Perfect! Growing!',
@@ -400,8 +426,10 @@ export default {
         },
         lake: {
             name: 'SUP Slalom',
-            goal: 'The board follows your mouse or finger: just move left or right, dodge the rocks and collect stars!',
-            result: '{n} stars collected – stamina pays off.',
+            goal: 'The board follows your mouse or finger: just move left or right, dodge the rocks, collect stars and hearts!',
+            why: 'Every heart stands for one of my volunteer roles.',
+            close: 'Close!',
+            result: { one: '1 find collected – stamina pays off.', other: '{n} finds collected – stamina pays off.' },
             duck: 'Squeak!',
             air: 'Air!',
             splash: 'Splash!',

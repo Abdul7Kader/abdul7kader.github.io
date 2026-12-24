@@ -1,6 +1,6 @@
 # Interaktiver Lebenslauf – Abdul Kader Sabouni
 
-Ein Lebenslauf als kleine, begehbare Spielwelt mit sechs Minispielen, einem begehbaren Projekt-Viertel von oben
+Ein Lebenslauf als kleine, begehbare Spielwelt mit sechs Rätselfragen und sechs Minispielen, einem begehbaren Projekt-Viertel von oben
 und einem Easter Egg für alle Skill-Sterne – oder kompakt als eine Seite mit PDF-Export.
 Statische Seite für GitHub Pages: kein Build-Schritt, keine Abhängigkeiten im Browser.
 Die Seite gibt es auf Deutsch und Englisch, hell und dunkel.
@@ -23,6 +23,9 @@ Bewerbungslinks (`?firma=Musterfirma`, optional `&lang=en`).
 Oberflächentexte (Knöpfe, Hinweise, Minispiele) stehen in `js/i18n/de.js` und `js/i18n/en.js`, beide mit denselben
 Schlüsseln. Fehlt ein Schlüssel, zeigt die Seite den deutschen Text und warnt in der Konsole.
 
+Je Station gibt es in den Lebenslauf-Daten eine Rätselfrage (`ask`), den Nutzen fürs Team (`value`) und einen Ausblick
+(`teaser`), im Finale Gesprächsfragen (`questions`). Aufbau und Gründe: `docs/PSYCHOLOGIE.md`.
+
 ## Aufbau
 
 ```
@@ -42,8 +45,8 @@ js/i18n/              Oberflächentexte
 links/                Linkseite
 vendor/               jsPDF und html2canvas (lokal, nur für „Als PDF speichern“)
 tests/                Smoke-, Sprach-, Kontrast-, Screenshot- und Leistungstests
-tools/                Entwicklungswerkzeuge (Server, Kartendaten, Textliste, ungenutztes CSS)
-docs/                 Plan, Bericht, Textliste
+tools/                Entwicklungswerkzeuge (Server, Kartendaten, Textliste, Vorschaubild, ungenutztes CSS)
+docs/                 Plan, Bericht, Textliste, Konzept (PSYCHOLOGIE.md: warum die Seite so aufgebaut ist)
 ```
 
 ## Entwickeln

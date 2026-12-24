@@ -1,8 +1,15 @@
-// Zeichenhelfer für die Minispiele (logische Größe 600 × 420, wird auf die Canvas skaliert).
+// Zeichenhelfer für die Minispiele. Logische Größe: 600 breit, 420 hoch – auf dem Handy hochkant bis 780 hoch,
+// damit das Spielfeld den Bildschirm füllt. H ist eine „live“-Bindung: in Funktionen lesen, nicht in Konstanten ablegen.
 import { FONT, EMOJI_FONT } from '../core/canvas.js';
 export { FONT, rr, ellipse as ell, starPath } from '../core/canvas.js';
 
-export const W = 600, H = 420;
+export const W = 600, BASE_H = 420, MAX_H = 780;
+export let H = BASE_H;
+export function setStageHeight(h) { H = Math.round(Math.max(BASE_H, Math.min(MAX_H, h))); }
+/** Wie viel höher als normal das Feld ist (1 … 1,86) – Spiele passen damit Geschwindigkeiten und Abstände an */
+export const tall = () => H / BASE_H;
+/** Anzeigen und beschriftete Spielobjekte: im hohen Feld (Handy) größer, damit die Schrift lesbar bleibt */
+export const grow = () => 1 + (tall() - 1) * 0.45;
 const TEXT_OUTLINE = 'rgba(10,16,32,0.55)';
 
 /** Text mit optionaler dunkler Kontur (stroke = Konturbreite) */

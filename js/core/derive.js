@@ -72,6 +72,17 @@ export function projStage(p) {
 const LANG_NAMES = /^(arabisch|deutsch|englisch|französisch|spanisch|türkisch|italienisch|russisch|arabic|german|english|french|spanish|turkish|italian|russian)$/i;
 const LANGUAGE_COURSE = /sprach|integration|language/i;
 
+const isFounder = (e) => !!e.founder || /gründer|founder/i.test(e.role || '');
+
+const TOP_LEVEL = /\s*(sehr gut|very good|excellent|advanced)\s*$/i;
+/** Kenntnisse, die in den Daten als „sehr gut“ angegeben sind („Java sehr gut · C gut“ oder „sehr gut“ für die ganze Zeile) */
+function topSkills(skills) {
+    return skills.flatMap(s => String(s.note || '').split('·').filter(part => TOP_LEVEL.test(part)).flatMap(part => {
+        const names = part.replace(TOP_LEVEL, '').trim();
+        return (names || String(s.level || '')).split(',').map(x => x.trim()).filter(Boolean);
+    }));
+}
+
 /** Alle abgeleiteten Angaben auf einmal */
 export function derive(data) {
     const d = {};
@@ -91,6 +102,7 @@ export function derive(data) {
     });
     d.languages = langs;
     d.skills = skills;
+    d.topSkills = topSkills(skills);
     d.skillTokens = [];
     skills.forEach(s => String(s.level || '').split(',').map(x => x.trim()).filter(Boolean).forEach(tok => {
         if (!d.skillTokens.includes(tok)) d.skillTokens.push(tok);
@@ -101,7 +113,8 @@ export function derive(data) {
         if (a.range.current !== b.range.current) return a.range.current ? -1 : 1;
         return (b.range.start || 0) - (a.range.start || 0);
     });
-    d.founderRole = d.experienceDesc.find(e => e.founder || /gründer|founder/i.test(e.role)) || null;
+    d.primaryRole = d.experienceDesc.find(e => e.range.current && !isFounder(e)) || d.experienceDesc.find(e => e.range.current) || d.experienceDesc[0] || null;
+    d.founderRole = d.experienceDesc.find(isFounder) || null;
 
     const edu = (data.education || []).map(e => ({ ...e, range: parseRange(e.date) }));
     d.educationDesc = edu.slice().sort((a, b) => (b.range.start || 0) - (a.range.start || 0));

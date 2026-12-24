@@ -16,9 +16,9 @@ import { progress } from './app/progress.js';
 import { data, derived, station } from './app/content.js';
 import { isOpen, topOverlay, hideOverlay, setupFocusTrap } from './ui/overlays.js';
 import { achieve } from './ui/toasts.js';
-import { updateHud, translateHud, syncAudioButtons, syncThemeButtons, showControlsHint, hideControlsHint, updateActionButton, robotCorner } from './ui/hud.js';
+import { updateHud, translateHud, syncAudioButtons, syncThemeButtons, showControlsHint, hideControlsHint, updateActionButton } from './ui/hud.js';
 import { drawMinimap, minimapClick, resetMinimap } from './ui/minimap.js';
-import { openStation, closeStation, rerenderStation } from './ui/station.js';
+import { openStation, closeStation, rerenderStation, isPlaying } from './ui/station.js';
 import { openJourney, renderJourney } from './ui/journey.js';
 import { openPalette, setupPalette } from './ui/palette.js';
 import { openCv, closeCv, renderCv, savePdfFromCv, setupPrint } from './ui/cv.js';
@@ -50,7 +50,7 @@ function startGame() {
     setTimeout(() => {
         World.sayRobot(returning
             ? t('robot.welcomeBack', { n: Math.min(progress.chapters.length, progress.visited.size) })
-            : t(isTouch ? 'robot.welcomeTouch' : 'robot.welcome', { name: derived().firstName, corner: robotCorner() }), TIMING.ROBOT_GREETING_MS);
+            : t('robot.welcome', { name: derived().firstName }), TIMING.ROBOT_GREETING_MS);
     }, TIMING.ROBOT_GREETING_DELAY_MS);
     if (!returning) setTimeout(() => World.sayPlayer(t('robot.playerHello'), TIMING.PLAYER_GREETING_MS), TIMING.PLAYER_GREETING_DELAY_MS);
     idleReset();
@@ -153,9 +153,9 @@ function setupButtons() {
     $$('[data-set-theme]').forEach(b => { b.onclick = () => { audio.play('click'); setTheme(b.dataset.setTheme); }; });
     $('#action-btn').onclick = () => { if (World.nearStation) { audio.play('click'); World.enter(World.nearStation); } };
     setInterval(updateActionButton, ACTION_POLL_MS);
-    // Klick neben das Fenster schließt es
+    // Klick neben das Fenster schließt es – außer beim Spielen (ein Wisch über den Rand soll nichts abbrechen)
     CLICK_OUTSIDE_CLOSES.forEach(id => {
-        $('#' + id).addEventListener('pointerdown', (e) => { if (e.target.id === id) (id === 'station' ? closeStation() : hideOverlay(id)); });
+        $('#' + id).addEventListener('pointerdown', (e) => { if (e.target.id === id && !(id === 'station' && isPlaying())) (id === 'station' ? closeStation() : hideOverlay(id)); });
     });
 }
 
@@ -198,7 +198,11 @@ function setupEvents() {
     on('station:closed', () => {
         if (pendingAllDone) {
             pendingAllDone = false;
-            setTimeout(() => achieve('🏆', t('toast.allDone'), t('toast.allDoneTitle'), TIMING.GOLD_TOAST_MS, 'gold'), DELAY.allDoneToast);
+            setTimeout(() => {
+                achieve('🏆', t('toast.allDone'), t('toast.allDoneTitle'), TIMING.GOLD_TOAST_MS, 'gold');
+                World.celebrate();   // der Höhepunkt vor dem letzten Kapitel
+                audio.play('fanfare');
+            }, DELAY.allDoneToast);
         }
         idleReset();
     });

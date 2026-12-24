@@ -103,17 +103,28 @@ export function renderFinale(body) {
     progress.markVisited(FINALE);
     body.innerHTML = `
         <div class="finale">
+          <div class="finale-top">
             <div class="tshirt">
                 <canvas class="tshirt-cnv" aria-label="${esc(t('finale.photoLabel', { name: d.name }))}"></canvas>
                 <span class="trophy">🏆</span>
             </div>
+            <div class="finale-act">
             <label class="firm">
                 <span>${esc(t('finale.firmLabel'))}</span>
                 <input id="firm-input" type="text" maxlength="${FIRM_MAX_LENGTH}" autocomplete="organization" placeholder="${esc(t('finale.firmPlaceholder'))}" value="${esc(progress.firm)}">
                 <small>${esc(t('finale.firmHint'))}</small>
             </label>
             <div class="firm-next"><button class="btn primary big" data-act="contact">${icon('send')} <span>${esc(t('finale.contactName', { name: derived().contactName }))}</span></button></div>
+            ${(station(FINALE).questions || []).length ? `
+            <section class="ask-me">
+                <h3>${esc(t('finale.askTitle'))}</h3>
+                <p>${esc(t('finale.askHint'))}</p>
+                <div class="ask-list">${station(FINALE).questions.map((q, i) => `<button type="button" data-ask="${i}">${icon('chat')}<span>${esc(q)}</span></button>`).join('')}</div>
+            </section>` : ''}
+            </div>
+          </div>
             <h3 class="finale-title">${esc(done === n ? t('finale.allExplored') : t('finale.explored', { done, total: n }))}</h3>
+            ${progress.askedCount ? `<p class="finale-guess">${esc(t('finale.guessed', { n: progress.guessedCount, total: n }))}</p>` : ''}
             <p class="finale-text">${esc(station(FINALE).story || '')}</p>
             <div class="cert">
                 <div class="cert-head"><span class="kicker">${esc(t('finale.insights', { name: first }))}</span><span class="total">⭐ ${esc(t('finale.starsTotal', { n: progress.totalStars, max: n * MAX_STARS_PER_GAME }))}</span></div>
@@ -145,13 +156,14 @@ export function renderFinale(body) {
     img.src = d.finaleImage || d.congratsImage || d.profileImage;
 
     const inp = body.querySelector('#firm-input');
-    const contact = () => { audio.play('click'); emit('contact:open', { firm: progress.firm }); };
+    const contact = (question) => { audio.play('click'); emit('contact:open', { firm: progress.firm, question }); };
+    body.querySelectorAll('[data-ask]').forEach(b => { b.onclick = () => contact(station(FINALE).questions[Number(b.dataset.ask)]); });
     inp.addEventListener('input', () => {
         progress.setFirm(inp.value);
         cancelAnimationFrame(pending); pending = requestAnimationFrame(draw);
     });
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && progress.firm) { e.preventDefault(); contact(); } });
-    body.querySelector('[data-act="contact"]').onclick = contact;
+    body.querySelector('[data-act="contact"]').onclick = () => contact();
     if (!progress.firm) setTimeout(() => inp.isConnected && inp.focus({ preventScroll: true }), FOCUS_DELAY_MS);
     body.querySelector('[data-act="cv"]').onclick = () => emit('cv:open', { from: 'finale' });
 }

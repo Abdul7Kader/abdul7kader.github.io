@@ -2,15 +2,15 @@
 // Lange Begriffe kommen zuerst (unten, auf den breiten Blöcken), kürzere oben – der Turm wird schmaler wie eine Pyramide.
 import { lerp } from '../core/math.js';
 import { t } from '../core/i18n.js';
-import { W, H, FONT, rr, txt } from './draw.js';
+import { W, H, FONT, rr, txt, grow } from './draw.js';
 
 const KIND_HUE = { p: 28, s: 212, e: 150 };            // Projekt, Skill, Eigenschaft
 const PREFERRED_SKILLS = ['Java', 'SQL', 'JavaScript', 'React', 'Node.js', 'Claude Code', 'Git', 'Jira'];
-const MAX_SKILLS = 7, MAX_TRAITS = 6;
+const MAX_SKILLS = 4, MAX_TRAITS = 4;                 // kurz halten: rund eine halbe Minute
 const BLOCK = { h: 30, depth: 10, minW: 54, baseW: 240, maxW: 250, grow: 14 };
 const SPEED = { start: 170, gain: 9, max: 340 };
 const PERFECT_PX = 7, PERFECT_RUN_TO_GROW = 3, FINISH_DELAY_S = 1.3;
-const GROUND_FROM_BOTTOM = 56, VISIBLE_BLOCKS = 6;
+const GROUND_FROM_BOTTOM = 56, FREE_ABOVE_TOWER = 184;   // Platz für Kran und Anzeige über dem Turm
 
 function stackLabels(env) {
     const d = env.data, toks = env.derived.skillTokens || [];
@@ -40,7 +40,7 @@ export default {
             const top = stack[stack.length - 1], i = stack.length, [kind, label] = labels[idx];
             dir = i % 2 ? 1 : -1;
             cur = { x: dir > 0 ? 30 - top.w * 0.5 : W - 30 - top.w * 0.5, w: top.w, label, kind, hue: KIND_HUE[kind] + (i % 3) * 8, land: 0 };
-            speed = Math.min(SPEED.max, SPEED.start + i * SPEED.gain);
+            speed = Math.min(SPEED.max, SPEED.start + i * SPEED.gain) * g.pace;
         }
         function drop() {
             if (!cur || over) return;
@@ -61,7 +61,7 @@ export default {
                     return;
                 }
                 const piece = dx > 0 ? { x: top.x + top.w, w: dx } : { x: cur.x, w: -dx };
-                falling.push({ ...cur, ...piece, y: yOf(i), vy: -60, vx: Math.sign(dx) * 90, rot: 0, vr: Math.sign(dx) * 3 });
+                falling.push({ ...cur, ...piece, piece: true, y: yOf(i), vy: -60, vx: Math.sign(dx) * 90, rot: 0, vr: Math.sign(dx) * 3 });
                 if (dx > 0) cur.w = overlap; else { cur.x = top.x; cur.w = overlap; }
                 if (cur.w < BLOCK.minW) { const c0 = cur.x + cur.w / 2; cur.w = BLOCK.minW; cur.x = c0 - BLOCK.minW / 2; }
                 perfectRun = 0; g.combo = 0;
@@ -83,11 +83,12 @@ export default {
             c.fillStyle = `hsl(${h},${sat - 8}%,40%)`;
             c.beginPath(); c.moveTo(b.x + b.w, y); c.lineTo(b.x + b.w + DEP, y - DEP); c.lineTo(b.x + b.w + DEP, y - DEP + BH); c.lineTo(b.x + b.w, y + BH); c.closePath(); c.fill();
             c.fillStyle = `hsl(${h},${sat}%,55%)`; c.fillRect(b.x, y, b.w, BH);
-            if (b.w <= 34) return;
+            if (b.w <= 34 || b.piece) return;
             c.save(); c.beginPath(); c.rect(b.x + 3, y, b.w - 6, BH); c.clip();
             let tag = KIND_HUE[b.kind] !== undefined ? t('games.projects.kinds.' + b.kind).toUpperCase() : '';
             const avail = b.w - 14;
-            let fs = 13, label = b.label, tagW = 0, labelW = 0;
+            const label = b.label;
+            let fs = 13, tagW = 0, labelW = 0;
             const measure = () => {
                 c.font = `800 8.5px ${FONT}`; tagW = tag ? c.measureText(tag).width + 10 : 0;
                 c.font = `800 ${fs}px ${FONT}`; labelW = c.measureText(label).width;
@@ -95,7 +96,12 @@ export default {
             };
             if (measure() > avail) tag = '';
             while (measure() > avail && fs > 9) fs -= 0.5;
-            while (measure() > avail && label.length > 3) label = label.slice(0, -2) + '…';
+            if (measure() > avail) {   // passt nicht auf den Block: Beschriftung daneben statt abgeschnitten
+                c.restore();
+                const right = b.x + b.w / 2 < W / 2;
+                txt(c, label, right ? b.x + b.w + DEP + 8 : b.x - 8, y + 11, 13 * grow(), '#fff', right ? 'left' : 'right', 800, 4);
+                return;
+            }
             const total = measure(), x0 = b.x + b.w / 2 - total / 2;
             c.fillStyle = `hsla(${h},70%,24%,0.82)`; rr(c, x0, y + 6, total, 18, 9); c.fill();
             if (tag) { c.fillStyle = 'rgba(255,255,255,0.22)'; rr(c, x0 + 4, y + 9, tagW, 12, 6); c.fill(); txt(c, tag, x0 + 4 + tagW / 2, y + 15.5, 8.5, '#fff'); }
@@ -114,7 +120,7 @@ export default {
                 for (const f of falling) { f.vy += 1100 * dt; f.y += f.vy * dt; f.x += f.vx * dt; f.rot += f.vr * dt; }
                 falling = falling.filter(f => f.y + cam < H + 200);
                 for (const b of stack) b.land = Math.max(0, b.land - dt * 4);
-                cam = lerp(cam, Math.max(0, (stack.length - VISIBLE_BLOCKS) * BH), Math.min(1, dt * 4));
+                cam = lerp(cam, Math.max(0, (stack.length - Math.floor((H - GROUND_FROM_BOTTOM - FREE_ABOVE_TOWER) / BH)) * BH), Math.min(1, dt * 4));
                 if (endT > 0) { endT -= dt; if (endT <= 0) g.end(); }
             },
             draw(c) {
@@ -148,11 +154,12 @@ export default {
                     c.fillStyle = '#facc15'; c.fillRect(cur.x + cur.w / 2 - 8, y - 66, 16, 8);
                 }
                 let lx = 16;   // Legende
+                const size = 11 * grow();
                 Object.entries(KIND_HUE).forEach(([kind, hue]) => {
                     const name = t('games.projects.kinds.' + kind);
                     c.fillStyle = `hsl(${hue},68%,55%)`; rr(c, lx, H - 22, 10, 10, 3); c.fill();
-                    txt(c, name, lx + 16, H - 16.5, 11, '#fff', 'left', 700);
-                    c.font = `700 11px ${FONT}`; lx += 26 + c.measureText(name).width;
+                    txt(c, name, lx + 16, H - 16.5, size, '#fff', 'left', 700);
+                    c.font = `700 ${size}px ${FONT}`; lx += 26 + c.measureText(name).width;
                 });
                 if (g.state === 'play' && g.t < 2.4) { c.globalAlpha = 1 - g.t / 2.4; txt(c, t('games.projects.hint'), W / 2, 92, 17, '#fff', 'center', 800, 5); c.globalAlpha = 1; }
             },

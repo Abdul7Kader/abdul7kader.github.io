@@ -1,7 +1,7 @@
 // HUD: Profil mit Fortschrittsring, „Nächstes Ziel“, Knöpfe oben rechts, Abzeichen unten links,
 // „Betreten“-Knopf an Türen und der Steuerungshinweis.
 import { $, $$, esc } from '../core/dom.js';
-import { isTouch, isNarrow } from '../core/env.js';
+import { isTouch } from '../core/env.js';
 import { icon } from '../core/icons.js';
 import { t, lang } from '../core/i18n.js';
 import { theme } from '../core/theme.js';
@@ -89,5 +89,3 @@ export function updateActionButton() {
     if (html !== lastAction) { btn.innerHTML = html; lastAction = html; }
     btn.classList.toggle('locked', locked);
 }
-
-export const robotCorner = () => (isNarrow() ? t('robot.cornerBottom') : t('robot.cornerTopLeft'));

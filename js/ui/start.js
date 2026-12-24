@@ -30,9 +30,16 @@ export function renderStart() {
     $('#start-role').textContent = d.title || '';
     $('#start-tagline').textContent = d.tagline || d.intro || '';
     $('#start-greeting').textContent = greeting();
+    $('#start-greeting').classList.toggle('personal', !!(param('name') || progress.firm));
     $('#pc-name').textContent = d.name || '';
     $('#pc-class').textContent = d.cardRole || '';
     $('#pc-status').textContent = d.cardStatus || d.availability || t('start.available');
+    // „Auf einen Blick“: Personalverantwortliche suchen zuerst aktuelle Stelle und Studium
+    const job = x.primaryRole, study = x.educationDesc[0];
+    $('#start-facts').innerHTML = [
+        job && ['work', t('start.nowJob'), job.role, String(job.company || '').split(',')[0]],
+        study && ['school', t('start.nowStudy'), study.title, String(study.detail || '').split('·')[0].trim()]
+    ].filter(Boolean).map(([ic, label, main, sub]) => `<li>${icon(ic)}<span><small>${esc(label)}</small><b>${esc(main)}</b> <span>${esc(sub)}</span></span></li>`).join('');
     const stats = [];
     if (x.devYears) stats.push([x.devYears.value, x.devYears.label]);
     if (x.languages.length) stats.push([String(x.languages.length), t('start.languages')]);

@@ -62,7 +62,7 @@ function textLines(root) {
 function breakPoints(root) {
     const base = root.getBoundingClientRect().top;
     const ys = new Set();
-    root.querySelectorAll('.cv-tl > li, .cv-bullets > li, .cv-projects li, .cv-strengths, .cv-summary, .cv-head, .cv-dl dd, .cv-lang, h2, h4, .cv-chips, .cv-note, .cv-travel, .cv-plain li, p').forEach(el => {
+    root.querySelectorAll('.cv-tl > li, .cv-bullets > li, .cv-projects li, .cv-strengths, .cv-glance, .cv-summary, .cv-head, .cv-dl dd, .cv-lang, h2, h4, .cv-chips, .cv-note, .cv-travel, .cv-plain li, p').forEach(el => {
         const r = el.getBoundingClientRect();
         ys.add(Math.round(r.bottom - base + 2));
         ys.add(Math.round(r.top - base - 2));

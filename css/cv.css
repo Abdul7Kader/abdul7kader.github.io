@@ -57,3 +57,11 @@
 .cv-travel strong { color: var(--ink); }
 .cv-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; padding: 18px 22px; border-radius: 22px; background: linear-gradient(135deg, #12183a, #2a2f6b); color: #dbe2ff; }
 .cv-foot strong { display: block; color: #fff; font-family: var(--display); font-size: 1.2rem; }
+/* Auf einen Blick */
+.cv-glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 22px; margin-top: 20px; }
+.cv-glance div { min-width: 0; padding-left: 13px; border-left: 3px solid var(--accent); }
+.cv-glance dt { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.cv-glance dd { font-weight: 700; font-size: 0.95rem; line-height: 1.32; color: var(--ink); }
+.cv-glance dd small { display: block; font-weight: 600; font-size: 0.84rem; color: var(--muted); }
+@media (max-width: 760px) { .cv-page:not(.pdf-mode) .cv-glance { grid-template-columns: 1fr 1fr; gap: 16px 14px; } }
+@media print { .cv-page .cv-glance { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 18px; } }

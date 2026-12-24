@@ -5,6 +5,10 @@
 //   { id, icon, color, time (Sekunden, 0 = ohne Zeitlimit), stars: [1★, 2★, 3★] oder (g) => […],
 //     controls: ['click', 'tap', …], hud?(g), bg?(c) (unbewegter Hintergrund, wird einmal gezeichnet),
 //     make(g, env) → { update(dt), draw(c), down?(p), move?(p), up?(p), key?(k, down, g, repeat) } }
+// Für alle Spiele gemeinsam:
+//   g.pace     Tempo passt sich dem Können an (Treffer schneller, Fehler langsamer) – weder langweilig noch frustrierend
+//   g.rush     Endspurt: In den letzten Sekunden zählen Treffer doppelt (der Schluss bleibt am besten in Erinnerung)
+//   Sternbalken unter den Punkten: zeigt, wie nah der nächste Stern ist
 // env = { data, derived } – Inhalte des Lebenslaufs (Länder, Projekte, Kenntnisse …)
 // Name, Ziel und Ergebnistext kommen aus dem Wörterbuch: games.<id>.name / .goal / .result
 import { esc } from '../core/dom.js';
@@ -15,13 +19,17 @@ import { on } from '../core/events.js';
 import { TAU, easeOut, rand, pick } from '../core/math.js';
 import { t } from '../core/i18n.js';
 import { GAME_PERF } from '../config/performance.js';
-import { W, H, FONT, rr, ell, txt, starPath } from './draw.js';
+import { W, H, FONT, rr, ell, txt, starPath, setStageHeight, grow } from './draw.js';
 
 const CONTROL_ICONS = { hold: '🖱️', click: '🖱️', tap: '👆', swipe: '👆', space: '⌨️', arrows: '⌨️', mouse: '🖱️' };
 const COMBO_STEP = 5, MAX_MULT = 3;             // alle 5 Treffer steigt der Multiplikator, höchstens ×3
 const COUNTDOWN_STEP_S = 0.5, GO_S = 0.7;
 const RESULT_DELAY_MS = 750, SCORE_COUNT_MS = 900;
 const LAST_SECONDS = 3;
+const RUSH_S = 4, RUSH_FACTOR = 2;
+const PACE = { min: 0.78, max: 1.28, hit: 0.014, miss: 0.09 };
+const TEXT_MARGIN = 10;
+const VIBRATE = { miss: 35, star: 18 };
 // Dunkelmodus: Hintergründe der Spiele werden einmal abgedunkelt (multiplizieren), Spielobjekte und Texte bleiben hell
 const NIGHT_SHADE = 'rgb(118,132,190)';
 // Nachthimmel: Sterne an festen Plätzen, Mond an der Stelle der Sonne (moon = [x, y] in Spielkoordinaten)
@@ -52,11 +60,11 @@ function nightShade(c, h = H) {
 const HUD_BG = 'rgba(10,18,36,0.55)';
 const CONFETTI = ['#ffd166', '#ff8a3d', '#2ec4b6', '#fff', '#ff5f6d'];
 
-/** Größe der Spielfläche: so breit wie möglich, aber ganz sichtbar */
 /** Größtes Spielfeld im Seitenverhältnis W : H, das in die Bühne passt (die Bühne füllt beim Spielen den Dialog) */
 const MIN_STAGE_H = 200;
+const stageSize = (stage) => [stage.clientWidth || W, Math.max(MIN_STAGE_H, stage.clientHeight || H)];
 function fitSize(stage) {
-    const availW = stage.clientWidth || W, availH = Math.max(MIN_STAGE_H, stage.clientHeight || H);
+    const [availW, availH] = stageSize(stage);
     const cssW = Math.floor(Math.min(availW, availH * W / H));
     return { cssW, cssH: Math.round(cssW * H / W) };
 }
@@ -78,6 +86,9 @@ export function mountGame(spec, stage, done, sfx = () => {}, env = {}) {
 
     // Unbewegter Hintergrund in Canvas-Auflösung, einmal je Größe
     let k = 1, bg = null;
+    /** Hochkant wird das Feld höher statt nur kleiner – nur zwischen zwei Runden, nie mitten im Spiel */
+    const chooseHeight = () => { const [w, h] = stageSize(stage); setStageHeight(W * h / w); };
+    chooseHeight();
     function fit() {
         const { cssW, cssH } = fitSize(stage);
         const dpr = Math.min(GAME_PERF.MAX_DPR, window.devicePixelRatio || 1, GAME_PERF.MAX_BACKING_PX / cssW);
@@ -92,14 +103,14 @@ export function mountGame(spec, stage, done, sfx = () => {}, env = {}) {
         }
     }
     fit();
-    window.addEventListener('resize', fit);
 
     const g = {
-        W, H, c, state: 'ready', playing: false, t: 0, now: 0, left: spec.time || 0,
+        W, c, state: 'ready', playing: false, t: 0, now: 0, left: spec.time || 0, pace: 1, rush: false,
         score: 0, combo: 0, maxCombo: 0, hits: 0, misses: 0, ptr: { x: W / 2, y: H / 2, down: false }, sfx
     };
     let game = null, parts = [], texts = [];
     let shakeM = 0, flashA = 0, flashC = '#fff', stopT = 0, countT = 0, goT = 0, lastCount = 0, lastTick = 0;
+    let thresholds = [], earned = 0, slowT = 0, starBump = 0;
     let scoreBump = 0, comboBump = 0, alive = true, last = performance.now(), raf = 0, resultTimer = null;
 
     // ----------------------------------------------------- Werkzeuge für die Spiele
@@ -109,10 +120,26 @@ export function mountGame(spec, stage, done, sfx = () => {}, env = {}) {
     /** Schriftfarbe direkt auf dem Hintergrund: nachts hell statt dunkel */
     g.ink = (dayColor) => (theme() === 'dark' ? '#e7ebf7' : dayColor);
     g.mult = () => Math.min(MAX_MULT, 1 + Math.floor(g.combo / COMBO_STEP));
-    g.pop = (x, y, s, col = '#fff', size = 22) => texts.push({ x, y, s, col, size, t: 0 });
-    g.add = (pts, x, y, label, col = '#ffe08a') => { g.score += pts; scoreBump = 1; if (x != null) g.pop(x, y, (label ? label + '  ' : '') + '+' + pts, col); };
+    // Text an derselben Stelle noch einmal? Dann den alten ersetzen, statt beide übereinander zu zeichnen
+    g.pop = (x, y, s, col = '#fff', size = 22) => {
+        texts = texts.filter(o => !(o.s === s && Math.abs(o.x - x) < 60));
+        texts.push({ x, y, s, col, size: size * grow(), t: 0 });
+    };
+    const buzz = (ms) => { if (!reducedMotion && navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) { /* nicht erlaubt */ } } };
+    /** Zeitlupe für s Sekunden (besonders gute Momente) */
+    g.slow = (s) => { if (!reducedMotion) slowT = Math.max(slowT, s); };
+    g.add = (pts, x, y, label, col = '#ffe08a') => {
+        if (g.rush) pts *= RUSH_FACTOR;
+        g.score += pts; scoreBump = 1;
+        while (earned < thresholds.length && g.score >= thresholds[earned]) {   // Stern erreicht: sofort feiern
+            sfx('star' + Math.min(2, earned)); earned++; starBump = 1; buzz(VIBRATE.star);
+            g.burst(68, 46, 16, ['#ffd166', '#fff'], 220, { shape: 'star', size: 5, grav: 120 });
+        }
+        if (x != null) g.pop(x, y, (label ? label + '  ' : '') + '+' + pts, col);
+    };
     g.hit = (pts, x, y, label, col) => {
         const before = g.mult();
+        g.pace = Math.min(PACE.max, g.pace + PACE.hit);
         g.combo++; g.hits++; g.maxCombo = Math.max(g.maxCombo, g.combo);
         const m = g.mult();
         g.add(pts * m, x, y, label, col);
@@ -121,7 +148,8 @@ export function mountGame(spec, stage, done, sfx = () => {}, env = {}) {
     g.miss = (x, y, label, soft) => {
         if (g.combo >= COMBO_STEP) g.pop(W / 2, 96, t('games.comboLost'), '#ff9b9b', 20);
         g.combo = 0; g.misses++;
-        if (!soft) { g.shake(10); sfx('bad'); }
+        g.pace = Math.max(PACE.min, g.pace - PACE.miss);
+        if (!soft) { g.shake(10); sfx('bad'); buzz(VIBRATE.miss); }
         if (label && x != null) g.pop(x, y, label, '#ff8f8f', 20);
     };
     g.shake = (m) => { if (!reducedMotion) shakeM = Math.max(shakeM, m); };
@@ -151,6 +179,7 @@ export function mountGame(spec, stage, done, sfx = () => {}, env = {}) {
                 <h3>${esc(t(`games.${id}.name`))}</h3>
                 <p>${esc(t(`games.${id}.goal`))}</p>
                 <div class="arc-keys">${controls}</div>
+                <p class="arc-why">${esc(t(`games.${id}.why`))}</p>
                 <button class="arc-go" data-act="go"><span>▶</span> ${esc(t('games.play'))}</button>
                 <small class="arc-meta">${spec.time ? esc(t('games.seconds', { n: spec.time })) : esc(t('games.noLimit'))} · ${b ? esc(t('games.best', { n: b })) + ' ' + '★'.repeat(st) : esc(t('games.noGameOver'))}</small>
             </div>`;
@@ -164,7 +193,7 @@ export function mountGame(spec, stage, done, sfx = () => {}, env = {}) {
                 <div class="arc-stars">${[0, 1, 2].map(i => `<i class="${i < r.stars ? 'on' : ''}" style="--d:${0.15 + i * 0.22}s">★</i>`).join('')}</div>
                 <h3>${esc(t('games.praise.' + r.stars))}</h3>
                 <div class="arc-score"><b data-to="${r.score}">0</b><span>${esc(t('games.points'))}</span></div>
-                <div class="arc-best ${r.isBest ? 'new' : ''}">${r.isBest ? '🏆 ' + esc(t('games.newRecord')) : esc(t('games.bestShort', { n: r.best }))}${g.maxCombo >= COMBO_STEP ? ' · ' + esc(t('games.bestCombo', { n: g.maxCombo })) : ''}</div>
+                <div class="arc-best ${r.isRecord ? 'new' : ''}">${[r.isRecord ? '🏆 ' + esc(t('games.newRecord')) : r.toNext ? esc(t('games.toNextStar', { n: r.toNext })) : r.best > r.score ? esc(t('games.bestShort', { n: r.best })) : '', g.maxCombo >= COMBO_STEP ? esc(t('games.bestCombo', { n: g.maxCombo })) : ''].filter(Boolean).join(' · ')}</div>
                 <p class="arc-msg">${esc(r.text)}</p>
                 <div class="arc-btns">
                     <button class="arc-again" data-act="again">↻ ${esc(t('games.again'))}</button>
@@ -188,21 +217,23 @@ export function mountGame(spec, stage, done, sfx = () => {}, env = {}) {
         if (g.state !== 'ready' && g.state !== 'over') return;
         clearTimeout(resultTimer);
         ov.className = 'arc-ov'; ov.innerHTML = '';
-        Object.assign(g, { state: 'count', playing: false, t: 0, left: spec.time || 0, score: 0, combo: 0, maxCombo: 0, hits: 0, misses: 0 });
-        parts = []; texts = []; countT = 0; lastCount = 0; lastTick = 0; goT = 0;
+        chooseHeight(); fit();
+        Object.assign(g, { state: 'count', playing: false, pace: 1, rush: false, t: 0, left: spec.time || 0, score: 0, combo: 0, maxCombo: 0, hits: 0, misses: 0 });
+        parts = []; texts = []; countT = 0; lastCount = 0; lastTick = 0; goT = 0; slowT = 0; earned = 0; starBump = 0;
         game = spec.make(g, env);
+        thresholds = starThresholds();
         sfx('click');
     }
+    const starThresholds = () => (typeof spec.stars === 'function' ? spec.stars(g) : spec.stars);
     function finish() {
-        g.state = 'over'; g.playing = false;
-        const thresholds = typeof spec.stars === 'function' ? spec.stars(g) : spec.stars;
+        g.state = 'over'; g.playing = false; g.rush = false;
         const stars = thresholds.filter(x => g.score >= x).length;
         const prev = best(), isBest = g.score > prev && g.score > 0;
         if (isBest) store.set('best:' + id, g.score);
         store.set('stars:' + id, Math.max(stars, store.get('stars:' + id, 0)));
         sfx(stars >= 2 ? 'fanfare' : 'good');
         if (stars >= 2) g.burst(W / 2, H / 2, 70, CONFETTI, 420, { shape: 'sq', life: 1.4, grav: 380 });
-        const r = { score: g.score, stars, best: Math.max(prev, g.score), isBest, maxCombo: g.maxCombo };
+        const r = { score: g.score, stars, best: Math.max(prev, g.score), isBest, isRecord: isBest && prev > 0, toNext: stars < thresholds.length ? thresholds[stars] - g.score : 0, maxCombo: g.maxCombo };
         r.text = t(`games.${id}.result`, spec.resultParams ? spec.resultParams(g) : { n: g.hits });
         resultTimer = setTimeout(() => alive && showResult(r), RESULT_DELAY_MS);
     }
@@ -241,6 +272,7 @@ export function mountGame(spec, stage, done, sfx = () => {}, env = {}) {
     function step(dt) {
         g.now += dt;
         if (stopT > 0) { stopT -= dt; return; }
+        if (slowT > 0) { slowT -= dt; dt *= 0.35; }
         if (g.state === 'count') {
             countT += dt;
             const n = 3 - Math.floor(countT / COUNTDOWN_STEP_S);
@@ -252,6 +284,7 @@ export function mountGame(spec, stage, done, sfx = () => {}, env = {}) {
                 g.left = Math.max(0, spec.time - g.t);
                 const sec = Math.ceil(g.left);
                 if (g.left <= LAST_SECONDS && sec !== lastTick && sec > 0) { lastTick = sec; sfx('tick'); }
+                if (!g.rush && g.left <= RUSH_S && g.left > 0) { g.rush = true; g.pop(W / 2, 128 * grow(), t('games.rush'), '#ffd166', 30); sfx('combo'); }
                 if (g.left <= 0) finish();
             }
         }
@@ -265,6 +298,7 @@ export function mountGame(spec, stage, done, sfx = () => {}, env = {}) {
         }
         for (let i = texts.length - 1; i >= 0; i--) { texts[i].t += dt; if (texts[i].t > 0.95) texts.splice(i, 1); }
         shakeM = Math.max(0, shakeM - dt * 45); flashA = Math.max(0, flashA - dt * 2.4);
+        starBump = Math.max(0, starBump - dt * 2);
         scoreBump = Math.max(0, scoreBump - dt * 5); comboBump = Math.max(0, comboBump - dt * 3);
     }
     function drawParts() {
@@ -282,29 +316,50 @@ export function mountGame(spec, stage, done, sfx = () => {}, env = {}) {
         for (const x of texts) {
             const s = x.t < 0.12 ? 0.5 + x.t / 0.12 * 0.7 : 1.2 - Math.min(0.2, (x.t - 0.12) * 1.5);
             c.globalAlpha = x.t > 0.6 ? 1 - (x.t - 0.6) / 0.35 : 1;
-            c.save(); c.translate(x.x, x.y - easeOut(x.t / 0.95) * 42); c.scale(s, s);
+            c.font = `800 ${x.size}px ${FONT}`;
+            const half = Math.min(W / 2 - TEXT_MARGIN, c.measureText(x.s).width / 2 * s + TEXT_MARGIN);   // nie über den Rand hinaus
+            c.save(); c.translate(Math.max(half, Math.min(W - half, x.x)), Math.max(74 * grow(), x.y - easeOut(x.t / 0.95) * 42)); c.scale(s, s);
             txt(c, x.s, 0, 0, x.size, x.col, 'center', 800, 5);
             c.restore();
         }
         c.globalAlpha = 1;
     }
+    /** Drei Sterne, die sich mit den Punkten füllen – der nächste ist immer in Sichtweite */
+    function drawStarBar() {
+        const n = thresholds.length, w = 34, x0 = 75 - (n - 1) * w / 2;
+        for (let i = 0; i < n; i++) {
+            const from = i ? thresholds[i - 1] : 0, f = Math.max(0, Math.min(1, (g.score - from) / (thresholds[i] - from)));
+            const r = 8 + (i === earned - 1 ? starBump * 5 : 0), x = x0 + i * w, y = 53;
+            c.fillStyle = 'rgba(255,255,255,0.22)'; starPath(c, x, y, r, r * 0.45); c.fill();
+            if (f <= 0) continue;
+            c.save(); c.beginPath(); c.rect(x - r, y - r, r * 2 * f, r * 2); c.clip();
+            c.fillStyle = '#ffd166'; starPath(c, x, y, r, r * 0.45); c.fill(); c.restore();
+        }
+    }
     function drawHud() {
-        c.fillStyle = HUD_BG; rr(c, 12, 12, 112, 40, 20); c.fill();
-        c.fillStyle = '#ffd166'; starPath(c, 33, 32, 9, 4); c.fill();
+        const s = grow();
+        c.save(); c.scale(s, s); drawScore(); c.restore();
+        c.save(); c.translate(W * (1 - s), 0); c.scale(s, s); drawTime(); c.restore();
+    }
+    function drawScore() {
+        c.fillStyle = HUD_BG; rr(c, 12, 12, 126, 56, 18); c.fill();
         const b = 1 + scoreBump * 0.3;
-        c.save(); c.translate(80, 33); c.scale(b, b); txt(c, String(g.score), 0, 0, 22, '#fff'); c.restore();
+        c.save(); c.translate(75, 31); c.scale(b, b); txt(c, String(g.score), 0, 0, 22, '#fff'); c.restore();
+        drawStarBar();
         const m = g.mult();
         if (m > 1) {
             const s = 1 + comboBump * 0.5 + Math.sin(g.now * 10) * 0.04;
-            c.save(); c.translate(152, 32); c.scale(s, s);
+            c.save(); c.translate(168, 32); c.scale(s, s);
             c.fillStyle = m === 2 ? '#ff8a3d' : '#ff3d6e'; rr(c, -22, -15, 44, 30, 15); c.fill();
             txt(c, '×' + m, 0, 1, 17, '#fff'); c.restore();
         }
+    }
+    function drawTime() {
         if (spec.time) {
             const frac = g.left / spec.time, low = g.left <= LAST_SECONDS + 0.2, y = 32;
             c.fillStyle = HUD_BG; rr(c, W - 112, 12, 100, 40, 20); c.fill();
             c.strokeStyle = 'rgba(255,255,255,0.18)'; c.lineWidth = 4; ell(c, W - 88, y, 11, 11); c.stroke();
-            c.strokeStyle = low ? '#ff5f6d' : '#2ec4b6';
+            c.strokeStyle = low ? '#ff5f6d' : g.rush ? '#ffd166' : '#2ec4b6';
             c.beginPath(); c.arc(W - 88, y, 11, -Math.PI / 2, -Math.PI / 2 + TAU * frac); c.stroke();
             const pulse = low ? 1 + Math.max(0, Math.sin(g.now * 12)) * 0.15 : 1;
             c.save(); c.translate(W - 48, y + 1); c.scale(pulse, pulse);
@@ -344,6 +399,9 @@ export function mountGame(spec, stage, done, sfx = () => {}, env = {}) {
         drawParts(); drawTexts();
         c.restore();
         if (flashA > 0) { c.globalAlpha = flashA; c.fillStyle = flashC; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+        if (g.rush) {   // Endspurt: goldener Rahmen
+            c.strokeStyle = `rgba(255,209,102,${0.55 + Math.sin(g.now * 9) * 0.3})`; c.lineWidth = 8; rr(c, 4, 4, W - 8, H - 8, 26); c.stroke();
+        }
         if (g.state === 'play' || g.state === 'count') drawHud();
         drawCount();
     }
@@ -361,13 +419,20 @@ export function mountGame(spec, stage, done, sfx = () => {}, env = {}) {
     game = spec.make(g, env);
     showIntro();
     raf = requestAnimationFrame(frame);
+    // Die Bühne bekommt ihre endgültige Größe erst nach dem Aufklappen des Dialogs (und beim Drehen des Handys)
+    const sizeWatch = new ResizeObserver(() => {
+        if (!alive) return;
+        if (g.state === 'ready') { const before = H; chooseHeight(); if (H !== before) game = spec.make(g, env); }
+        fit();
+    });
+    sizeWatch.observe(stage);
 
     return () => {
         alive = false;
         offFinish();
         cancelAnimationFrame(raf);
         clearTimeout(resultTimer);
-        window.removeEventListener('resize', fit);
+        sizeWatch.disconnect();
         window.removeEventListener('keydown', kd);
         window.removeEventListener('keyup', ku);
     };

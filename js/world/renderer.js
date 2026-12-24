@@ -11,7 +11,7 @@
 // 1:1 kopiert – auf ganze Pixel gerundet, damit der Browser nicht filtern muss.
 import { WORLD, LAKE, PROPS, RUNWAY, CAMERA } from '../config/layout.js';
 import { WORLD_PERF as PERF } from '../config/performance.js';
-import { WORLD_DAY } from '../config/theme.js';
+import { WORLD_DAY, stationColors } from '../config/theme.js';
 import { clamp, TAU } from '../core/math.js';
 import { isTouch, reducedMotion } from '../core/env.js';
 import { rr, ellipse, signText, FONT, EMOJI_FONT } from './draw.js';
@@ -255,6 +255,10 @@ function dynamicItems(time) {
         } else if (B.anim) {
             items.push({ y: s.base + ANIM_AFTER_BUILDING, box: B.animBox(s), draw: (c) => B.anim(c, s, time, reducedMotion) });
         }
+        if (info.isVisited(s.id)) {
+            const x = s.door.x + FLAG.dx, y = s.door.y + FLAG.dy;
+            items.push({ y, box: [x - 6, y - FLAG.h - 6, x + FLAG.w + 6, y + 8], draw: (c) => drawFlag(c, x, y, stationColors(s.id)[0], time) });
+        }
     }
     const f = state.fountain;
     items.push({ y: f.y + 30, box: [f.x - f.r - 8, f.y - 44, f.x + f.r + 8, f.y + f.r * 0.7], draw: (c) => drawFountain(c, f, time) });
@@ -263,6 +267,22 @@ function dynamicItems(time) {
         items.push({ y: p.y, box: [p.x + PLANE_BOX[0], p.y + PLANE_BOX[1], p.x + PLANE_BOX[2], p.y + PLANE_BOX[3]], draw: (c) => drawPlane(c, p.x, p.y, 1, 0) });
     }
     return items;
+}
+
+// Fähnchen neben der Tür: Dieses Kapitel ist entdeckt
+const FLAG = { dx: 34, dy: 4, h: 58, w: 34, cloth: 22 };
+function drawFlag(c, x, y, color, time) {
+    const top = y - FLAG.h, wave = (i) => (reducedMotion ? 0 : Math.sin(time * 5 - i * 1.4) * 2.4 * i / 2);
+    c.fillStyle = 'rgba(0,0,0,0.16)'; ellipse(c, x + 2, y + 1, 9, 3.4); c.fill();
+    c.strokeStyle = '#f4f1e6'; c.lineWidth = 3.4; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x, top); c.stroke();
+    c.fillStyle = color; c.beginPath(); c.moveTo(x + 1, top + 1);
+    for (let i = 0; i <= 4; i++) c.lineTo(x + 1 + FLAG.w * i / 4, top + 1 + wave(i));
+    for (let i = 4; i >= 0; i--) c.lineTo(x + 1 + FLAG.w * i / 4, top + 1 + FLAG.cloth + wave(i));
+    c.closePath(); c.fill();
+    const m = wave(2), mx = x + FLAG.w / 2, my = top + 2 + FLAG.cloth / 2 + m;
+    c.strokeStyle = '#fff'; c.lineWidth = 3.2; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(mx - 6, my); c.lineTo(mx - 1.5, my + 4.5); c.lineTo(mx + 7, my - 5); c.stroke();
 }
 
 // Bewegte Gebäudeteile liegen minimal vor ihrem Gebäude, damit sie nach ihm gezeichnet werden

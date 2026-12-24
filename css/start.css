@@ -28,7 +28,7 @@
 }
 #start h1 .hl { background: linear-gradient(100deg, #ffb27a 0%, #ff6b8b 50%, #a98bff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 #start .role { font-size: clamp(1.05rem, 1.8vw, 1.3rem); font-weight: 600; color: #dbe2ff; margin-bottom: 12px; }
-#start .tagline { color: rgba(225, 232, 255, 0.72); font-size: 1.05rem; line-height: 1.6; max-width: 520px; margin-bottom: 30px; }
+#start .tagline { color: rgba(225, 232, 255, 0.72); font-size: 1.05rem; line-height: 1.6; max-width: 520px; margin-bottom: 26px; text-wrap: pretty; }
 .start-buttons { display: flex; flex-direction: column; gap: 12px; max-width: 470px; }
 .cta-btn {
     display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 16px 14px 14px; border-radius: 18px;
@@ -105,3 +105,12 @@
 .start-legal { margin-top: 10px; font-size: 0.8rem; }
 .start-legal a { color: rgba(225, 232, 255, 0.78); }
 .start-legal a:hover { color: #fff; }
+
+/* „Auf einen Blick“: aktuelle Stelle und Studium, bevor man irgendetwas anklickt */
+.start-facts { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 14px 32px; margin: 0 0 28px; }
+.start-facts li { display: flex; gap: 11px; align-items: flex-start; }
+.start-facts .ico { width: 21px; height: 21px; margin-top: 3px; color: #ffb27a; }
+.start-facts span { min-width: 0; line-height: 1.35; }
+.start-facts small { display: block; font-size: 0.8rem; color: rgba(225, 232, 255, 0.72); }
+.start-facts b { display: block; font-size: 1rem; color: #fff; }
+.start-facts li > span > span { font-size: 0.92rem; color: rgba(225, 232, 255, 0.82); }

@@ -35,3 +35,9 @@
     .cf-foot { flex-direction: column-reverse; align-items: stretch; }
 }
 .cf-ok a { color: var(--accent-text); font-weight: 700; }
+/* Themen: der erste Satz steht nach einem Tipp schon da */
+.cf-topics { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.cf-topics span { width: 100%; font-size: 0.78rem; font-weight: 800; color: var(--ink); }
+.cf-topics button { min-height: 40px; padding: 8px 15px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); font-weight: 700; font-size: 0.9rem; transition: border-color 0.2s, background 0.2s; }
+.cf-topics button:hover { border-color: var(--accent); }
+.cf-topics button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }

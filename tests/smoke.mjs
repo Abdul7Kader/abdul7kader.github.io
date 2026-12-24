@@ -41,19 +41,29 @@ for (const [label, opts] of VIEWPORTS) {
     for (const id of order.slice(0, -1)) {
         await app((A, i) => A.openStation(i), id);
         await page.waitForTimeout(120);
+        // Rätselfrage: richtige Antwort wählen, Auflösung erscheint, Auswahl ist danach gesperrt
+        const quiz = await page.evaluate((i) => {
+            const right = Number(window.RESUME.de.stations[i].ask.right), opts = [...document.querySelectorAll('#station [data-opt]')];
+            opts[right].click();
+            const text = document.querySelector('#station .quiz-reveal').textContent;
+            return { n: opts.length, ok: !!document.querySelector('#station .quiz.ok'), text, locked: opts.every(b => b.disabled), raw: /\{\w+\}/.test(document.querySelector('#station .quiz').textContent) };
+        }, id);
+        check(quiz.n === 3 && quiz.ok && quiz.locked && quiz.text.length > 30 && !quiz.raw, `Station ${id}: Rätselfrage mit Auflösung`);
         const hasGame = await page.evaluate(() => !!document.querySelector('#station [data-act=play]'));
         if (hasGame) {
             await page.evaluate(() => document.querySelector('#station [data-act=play]').click());
             await page.waitForTimeout(120);
             await page.evaluate(() => document.querySelector('[data-act=go]').click());
             await page.waitForTimeout(1500);
+            await page.evaluate(() => document.querySelector('#station').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })));
+            if (id === 'school') check(await page.locator('#station .mg-stage canvas').count() === 1, 'Klick neben das Spielfeld bricht das Spiel nicht ab');
             await page.evaluate(() => document.querySelector('#station [data-act=skip]').click());
         } else {
             await page.evaluate(() => document.querySelector('#station [data-act=info]').click());
         }
         await page.waitForTimeout(300);
         const facts = await page.evaluate(() => document.querySelector('#station .info') && document.querySelector('#station .info').textContent.trim().length);
-        check(facts > 50, `Station ${id}: Spiel + Fakten`);
+        check(facts > 50 && await page.locator('#station .benefit').count() === 1 && await page.locator('#station .teaser').count() === 1, `Station ${id}: Spiel + Fakten, Nutzen und Ausblick`);
         if (id === 'arrival') check(await page.locator('#station .wm-svg').count() === 1, 'Weltkarte vorhanden');
         if (id === 'projects') check(await page.locator('#station .pv-cnv, #station .pq-root canvas').count() >= 1, 'Projekt-Viertel vorhanden');
         if (id === 'lab') {
@@ -67,6 +77,20 @@ for (const [label, opts] of VIEWPORTS) {
 
     await app(A => A.openStation('finale'));
     await page.waitForTimeout(300);
+    check(/6/.test(await page.textContent('#station .finale-guess')), 'Finale: Ergebnis der Rätselfragen');
+    // Gesprächsfrage antippen: steht in der Nachricht; ein Thema ersetzt nur den Entwurf, nie eigenen Text
+    const question = (await page.textContent('#station [data-ask="1"]')).trim();
+    await page.evaluate(() => document.querySelector('#station [data-ask="1"]').click());
+    await page.waitForTimeout(250);
+    const msg = '#contact-form [name=message]';
+    check((await page.inputValue(msg)).includes(question), 'Finale: Gesprächsfrage steht in der Nachricht');
+    await page.evaluate(() => document.querySelector('[data-topic="0"]').click());
+    const topicText = await page.inputValue(msg);
+    await page.fill(msg, 'Eigener Text');
+    await page.evaluate(() => document.querySelector('[data-topic="1"]').click());
+    check(!topicText.includes(question) && await page.inputValue(msg) === 'Eigener Text', 'Kontakt: Thema füllt den Entwurf, eigener Text bleibt');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(150);
     await page.fill('#firm-input', 'Musterfirma GmbH');
     await page.waitForTimeout(200);
     await page.evaluate(() => document.querySelector('.firm-next [data-act=contact]').click());
@@ -108,7 +132,7 @@ for (const [label, opts] of VIEWPORTS) {
 
     await app(A => A.openCv());
     await page.waitForTimeout(400);
-    check(await page.locator('#cv-sheet .cv-page').count() === 1, 'Lebenslauf geöffnet');
+    check(await page.locator('#cv-sheet .cv-page').count() === 1 && await page.locator('#cv-sheet .cv-glance > div').count() === 4, 'Lebenslauf geöffnet, „auf einen Blick“ vollständig');
     if (label === 'Desktop') {
         const dl = page.waitForEvent('download', { timeout: 60000 });
         await page.evaluate(() => document.querySelector('#cv-sheet [data-act="print"]').click());

@@ -216,6 +216,7 @@ function update(dt) {
 
 // ------------------------------------------------------------------ Sprechblasen (DOM über der Welt)
 const bubbles = new Map();
+const BUBBLE_CLEARANCE = 320;   // Abstand, ab dem zwei Sprechblasen gleichzeitig Platz haben
 const BUBBLE_OFFSET = { robot: 70, person: 74 };
 const DANCE = { seconds: 4.5, speed: 6, sway: 12, hop: 14, tilt: 0.35 };
 const FIREWORK_START = 160;  // Raketen starten unterhalb der Spielfigur und zerplatzen gut 200 Einheiten über ihr
@@ -346,6 +347,9 @@ export const World = {
         state.suppressStation = s.id;
     },
     say(ent, text, ms = TIMING.BUBBLE_MS) {
+        if (state.paused) return;   // hinter einem Dialog spricht niemand
+        // Stehen zwei Figuren nah beieinander, spricht immer nur eine (sonst verdecken sich die Sprechblasen)
+        bubbles.forEach((o, other) => { if (other !== ent && o.shown && Math.hypot(other.x - ent.x, other.y - ent.y) < BUBBLE_CLEARANCE) { o.until = 0; o.shown = false; o.el.classList.remove('show'); } });
         let b = bubbles.get(ent);
         if (!b) {
             const el = document.createElement('div');

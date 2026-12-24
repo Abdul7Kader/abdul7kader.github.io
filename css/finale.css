@@ -23,3 +23,23 @@
 .firm input:focus { outline: none; border-color: var(--c1); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c1) 18%, transparent); }
 .firm small { color: var(--muted); font-size: 0.82rem; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 12px; }
+
+/* Gesprächsfragen: ein Tipp, und die Nachricht ist schon begonnen */
+.ask-me { max-width: 640px; margin: 0 auto 30px; padding: 20px; border-radius: 22px; background: var(--soft); text-align: left; }
+.ask-me h3 { font-family: var(--display); font-weight: 800; font-size: 1.4rem; letter-spacing: -0.015em; color: var(--ink); }
+.ask-me p { margin: 2px 0 14px; color: var(--muted); font-size: 0.92rem; }
+.ask-list { display: grid; gap: 8px; }
+.ask-list button { display: flex; align-items: center; gap: 12px; padding: 13px 15px; border-radius: 15px; background: var(--paper); border: 1.5px solid var(--line); color: var(--ink); font-weight: 600; line-height: 1.35; text-align: left; transition: transform 0.2s var(--spring), border-color 0.2s; }
+.ask-list button:hover { transform: translateX(4px); border-color: var(--accent); }
+.ask-list .ico { width: 20px; height: 20px; color: var(--accent-text); }
+.finale-guess { font-weight: 700; color: var(--ink); max-width: 540px; margin: 0 auto 6px; }
+/* Breite Bildschirme: Foto links, daneben Firmenname, Kontakt und Fragen – alles auf einen Blick */
+@media (min-width: 760px) {
+    .finale-top { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); gap: 34px; align-items: center; margin-bottom: 30px; }
+    .finale-top .tshirt { margin: 8px; width: auto; }
+    .finale-top .firm { max-width: none; margin-bottom: 12px; }
+    .finale-top .firm-next { margin: 0 0 18px; text-align: left; }
+    .finale-top .ask-me { margin: 0; padding: 16px; }
+    .finale-top .ask-me h3 { font-size: 1.2rem; }
+    .finale-top .ask-list button { padding: 10px 12px; font-size: 0.93rem; }
+}

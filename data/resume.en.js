@@ -6,7 +6,7 @@ window.RESUME.en = {
     "title": "Computer science student · Software development with AI agents",
     "cardRole": "Full-stack developer · Computer science student",
     "cardStatus": "open to new challenges",
-    "tagline": "From a fresh start in 2014 to software developer at PSI and my own projects – experience my journey as a small, walkable world.",
+    "tagline": "In 2014 I started over in Germany. Today I develop software. What happened in between isn’t in any ordinary CV – take a guess!",
     "availability": "Open to new challenges",
     "summary": "Computer science student (B.Sc. Applied Computer Science, FH Dortmund) focusing on prompt engineering and agentic software development: in my own company I develop software, supported by AI agents such as Claude Code and OpenAI Codex – from a precise task description to a reviewed delivery. Plus three years as a working student in software development at PSI (Java, SQL). I keep up with new AI models and tools and put them into practice right away.",
     "intro": "Welcome to my world! Walk with WASD/arrow keys or by clicking. Every building is a station of my CV.",
@@ -22,54 +22,133 @@ window.RESUME.en = {
         { "name": "AI models", "text": "Claude (Anthropic), GPT/ChatGPT (OpenAI)" }
     ],
     "facts": [
-        "Did you know? Abdul earned his university entrance qualification at evening school – while working during the day.",
+        "Wondering how Abdul earned his university entrance qualification? Small hint: he had no time during the day.",
         "Abdul likes to try new AI models straight away – and checks critically what they can really do.",
         "Arabic, German, English, French – Abdul switches easily between four languages.",
         "Many customer calls taught Abdul to stay friendly under pressure.",
         "Seen it yet? Inside the project site you can walk through a whole quarter.",
-        "Abdul has already travelled to more than 20 countries."
+        "Guess how many countries Abdul already knows. My guess was far too low!"
     ],
     "stations": {
         "arrival": {
             "title": "Arrival & Travel",
             "era": "since 10.2014",
             "badge": "Open-minded",
-            "story": "My fresh start in Germany was the biggest journey of my life. Since then I love discovering new countries – other cultures make me open, curious and adaptable."
+            "story": "My fresh start in Germany was the biggest journey of my life. Since then I love discovering new countries – other cultures make me open, curious and adaptable.",
+            "ask": {
+                "question": "How many countries do I know by now?",
+                "options": [
+                    "8",
+                    "14",
+                    "{countries}"
+                ],
+                "right": 2,
+                "reveal": "From Algeria to Sweden. Every journey starts with being open to the unknown."
+            },
+            "value": "New surroundings, new people, new rules: I find my way quickly.",
+            "teaser": "Where my journey in Germany began."
         },
         "school": {
             "title": "Education",
             "era": "2015 – today",
             "badge": "Thirst for knowledge",
-            "story": "Language was my first key – after that, everything else followed step by step, all the way to studying computer science."
+            "story": "Language was my first key – after that, everything else followed step by step, all the way to studying computer science.",
+            "ask": {
+                "question": "How did I earn my university entrance qualification?",
+                "options": [
+                    "By distance learning",
+                    "At evening school, alongside work",
+                    "During a year abroad"
+                ],
+                "right": 1,
+                "reveal": "I worked during the day and went to the Westfalen-Kolleg in the evening."
+            },
+            "value": "I keep going, even when the day has already been long.",
+            "teaser": "How a language course turned into a computer science degree."
         },
         "career": {
             "title": "Business District",
             "era": "2017 – today",
             "badge": "Customer focus",
-            "story": "I translate customer wishes into solutions: in customer service I learned to listen carefully – today I align requirements directly with customers."
+            "story": "I translate customer wishes into solutions: in customer service I learned to listen carefully – today I align requirements directly with customers.",
+            "ask": {
+                "question": "How much AI is in my work at PSI?",
+                "options": [
+                    "Almost everything",
+                    "About half",
+                    "None at all"
+                ],
+                "right": 2,
+                "reveal": "There I develop the classic way with Java and SQL. AI agents are part of the work in my own business. I can do both."
+            },
+            "value": "I understand what customers need – and I can build it, too.",
+            "teaser": "Why I develop both with and without AI."
         },
         "lab": {
             "title": "Tech Lab",
             "era": "Tools & GitHub",
             "badge": "Problem solver",
-            "story": "My toolbox: languages, databases, tools and AI agents – the right tool for every problem. The wall on the roof shows live what I am working on at GitHub."
+            "story": "My toolbox: languages, databases, tools and AI agents – the right tool for every problem. The wall on the roof shows live what I am working on at GitHub.",
+            "ask": {
+                "question": "Which programming language am I best at?",
+                "options": [
+                    "JavaScript",
+                    "Java",
+                    "C++"
+                ],
+                "right": 1,
+                "reveal": "Together with SQL it is my strongest tool. For web interfaces I use React and Node.js."
+            },
+            "value": "I use AI where it helps and check every result myself.",
+            "teaser": "Which programming language suits me best."
         },
         "projects": {
             "title": "Project Site",
             "era": "own projects",
             "badge": "Doer",
-            "story": "What I start, I finish. In my project quarter you can see what is already standing and what is still growing."
+            "story": "What I start, I finish. In my project quarter you can see what is already standing and what is still growing.",
+            "ask": {
+                "question": "Which of my projects do real customers already use?",
+                "options": [
+                    "An app for football fans",
+                    "Software for tool rental",
+                    "A driving school app"
+                ],
+                "right": 1,
+                "reveal": "Talking to the customer, estimating the effort and writing the quotation were as much a part of it as the code."
+            },
+            "value": "I take ideas all the way to the customer.",
+            "teaser": "Which project already has real customers."
         },
         "lake": {
             "title": "Free Time & Volunteering",
             "era": "free time",
             "badge": "Commitment",
-            "story": "I switch off best in the water and at the gym. And I like to give something back – to the city that welcomed me so well."
+            "story": "I switch off best in the water and at the gym. And I like to give something back – to the city that welcomed me so well.",
+            "ask": {
+                "question": "Where do I make music with my student association?",
+                "options": [
+                    "At campus parties",
+                    "In the pedestrian zone",
+                    "In a children’s hospital"
+                ],
+                "right": 2,
+                "reveal": "For the children it is a short break from everyday hospital life."
+            },
+            "value": "When someone needs help, I lend a hand.",
+            "teaser": "What I do when the laptop is closed."
         },
         "finale": {
             "title": "Your Company",
             "era": "Next chapter",
-            "story": "Thank you for taking the time to follow my journey. I would love to write the next chapter with your team."
+            "story": "Thank you for taking the time to follow my journey. I would love to write the next chapter with your team.",
+            "teaser": "The chapter that hasn’t been written yet.",
+            "questions": [
+                "How do you use AI agents without quality suffering?",
+                "What did your fresh start in 2014 teach you?",
+                "What do you bring from customer service into software development?",
+                "When could you join us, and for how many hours?"
+            ]
         }
     },
     "hobbies": [

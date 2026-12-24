@@ -26,7 +26,7 @@ export function renderJourney() {
     $('#journey-sub').textContent = t('journey.sub', { done: progress.doneCount, total: n, stars: progress.totalStars, max: n * MAX_STARS_PER_GAME });
     $('#journey-list').innerHTML = progress.order.map((id) => {
         const s = World.stations.find(x => x.id === id), meta = station(id);
-        return `<li class="${id === next ? 'is-next' : ''}"><button data-id="${id}"><span class="je" style="--bc:${stationColors(id)[0]}">${icon(BADGE_ICONS[id])}</span><span class="jt"><strong>${esc(meta.title || s.title)}</strong><small>${esc(meta.era || '')}${meta.badge ? ' · ' + esc(meta.badge) : ''}</small></span>${status(id, next, n)}</button></li>`;
+        return `<li class="${id === next ? 'is-next' : ''}"><button data-id="${id}"><span class="je" style="--bc:${stationColors(id)[0]}">${icon(BADGE_ICONS[id])}</span><span class="jt"><strong>${esc(meta.title || s.title)}</strong><small>${esc(progress.visited.has(id) ? [meta.era, meta.badge].filter(Boolean).join(' · ') : meta.teaser || meta.era || '')}</small></span>${status(id, next, n)}</button></li>`;
     }).join('');
     $$('#journey-list button').forEach(b => {
         b.onclick = () => {
