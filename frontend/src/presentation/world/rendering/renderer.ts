@@ -63,11 +63,16 @@ export class Renderer {
         this.backdrop.invalidate();
     }
 
+    /** Beschriftungen stecken auch in den Sprites, etwa unter den Skill-Sternen. */
+    refreshText(): void {
+        this.sprites.clear();
+        this.backdrop.invalidate();
+    }
+
     /** Tag oder Nacht: alles einmal neu zeichnen */
     refreshPalette(): void {
         this.ground.setPalette(this.info().palette);
-        this.sprites.clear();
-        this.backdrop.invalidate();
+        this.refreshText();
     }
 
     render(): void {

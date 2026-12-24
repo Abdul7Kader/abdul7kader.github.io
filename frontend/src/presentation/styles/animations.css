@@ -23,11 +23,10 @@
 
 /* ---------------------------------------------------------------- Puls-Punkte und Pause hinter Dialogen
    Puls-Effekte nur mit transform/opacity (kein Neuzeichnen der Umgebung); solange ein Dialog die Welt verdeckt,
-   pausieren alle Animationen im HUD. */
+   pausieren sie. */
 .q-kicker i::after, .pc-status i::after {
     content: ''; position: absolute; inset: 0; border-radius: 50%; background: currentColor;
     animation: pingT 1.8s ease-out infinite; will-change: transform, opacity;
 }
 @keyframes pingT { from { transform: scale(1); opacity: 0.55; } 70%, to { transform: scale(2.6); opacity: 0; } }
-.is-covered #hud *, .is-covered #hud *::before, .is-covered #hud *::after,
-.is-covered #dock *, .is-covered #minimap, .is-covered #bubbles * { animation-play-state: paused; }
+.is-covered i::after { animation-play-state: paused; }

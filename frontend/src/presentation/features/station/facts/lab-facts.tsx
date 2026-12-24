@@ -1,3 +1,4 @@
+import { Fragment } from 'preact';
 import { useState } from 'preact/hooks';
 import { useI18n, useResume } from '../../../app-context.ts';
 import { ExternalLink, withoutProtocol } from '../../../components/external-link.tsx';
@@ -24,10 +25,10 @@ export function LabFacts() {
             <h3>{t('facts.aiSkills')}</h3>
             <div class="ai-grid">{aiSkills.map(({ name, text }) => <div class="ai-item" key={name}><strong>{name}</strong><span>{text}</span></div>)}</div>
             {skills.map(({ name, items, note }) => (
-                <section key={name}>
+                <Fragment key={name}>
                     <h3>{name}{note && <> <small class="h-note">{note}</small></>}</h3>
                     <div class="chips">{items.map((item) => <span class="chip" key={item}>{item}</span>)}</div>
-                </section>
+                </Fragment>
             ))}
             <h3>{t('facts.workingOn')}</h3>
             <GithubActivity onLoaded={() => setActivityLoaded(true)} />

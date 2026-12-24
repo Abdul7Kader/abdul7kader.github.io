@@ -24,6 +24,7 @@ import { stopWalking, updatePlayer } from './simulation/player.ts';
 import { updateResidents } from './simulation/residents.ts';
 import { SpeechBubbles } from './speech-bubbles.ts';
 import { ACTIVITY_WEEKS } from './sprites/buildings/lab.ts';
+import { FONT } from '../canvas/shapes.ts';
 import { createState, type Station } from './state.ts';
 
 const FACT_BUBBLE_MS = 4200;
@@ -33,6 +34,7 @@ const FADE = { in: 0.12, out: 0.08, side: 24, front: 4 };
 /** Unsichtbare Zone um ein Gebäude, in der ein Klick es ansteuert */
 const HIT_AREA = { side: 10, above: 60, below: 40 };
 const AT_THE_DOOR = 60;
+const SIGN_FONT = `700 16px ${FONT}`;
 
 export interface WorldOptions {
     services: Services;
@@ -262,6 +264,8 @@ export function createWorld({ services, onEnterChapter, onLockedChapter, onFirst
             activityLevels = recentLevels(report.days, ACTIVITY_WEEKS);
             refreshSigns();
         });
+        // Bis die Schrift da ist, zeichnet die Leinwand mit einer Ersatzschrift.
+        void document.fonts.load(SIGN_FONT).then(() => { renderer?.refreshText(); loop.wake(); });
         window.addEventListener('resize', () => { viewport.measure(); renderer?.resize(); wake(); });
     }
 
