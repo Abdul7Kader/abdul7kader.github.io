@@ -28,7 +28,6 @@
     justify-content: center;
     padding: 14px;
     background: radial-gradient(ellipse at center, rgba(10, 16, 36, 0.55), rgba(10, 16, 36, 0.78));
-    backdrop-filter: blur(2px);
 }
 .arc-ov.show {
     display: flex;

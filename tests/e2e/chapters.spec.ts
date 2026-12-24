@@ -38,6 +38,21 @@ for (const chapter of EXPLORABLE_CHAPTERS) {
     });
 }
 
+test('Wer auf Start tippt, bevor das Spiel geladen ist, spielt trotzdem', async ({ site }) => {
+    let deliver = (): void => undefined;
+    const isDelivered = new Promise<void>((resolve) => (deliver = resolve));
+    await site.page.route('**/assets/stamp-jet-*.js', async (route) => {
+        await isDelivered;
+        await route.continue();
+    });
+    await site.open();
+    await site.call('start');
+    await site.openStation('arrival');
+    await site.startGame();
+    deliver();
+    await site.finishGame();
+});
+
 test('Ein Klick neben das Fenster schließt es, aber nicht während eines Spiels', async ({ site, isMobile }) => {
     test.skip(isMobile, 'Auf dem Handy füllt das Fenster den Bildschirm.');
     await site.open();

@@ -56,6 +56,7 @@ for (const chapter of EXPLORABLE_CHAPTERS) {
         window.cvApp?.openStation(id);
     }, chapter);
     for (const selector of ['.game-card .btn', '.arc-go']) await page.locator(selector).dispatchEvent('click');
+    await page.locator('.arc-ov').waitFor({ state: 'hidden' });
     await page.waitForTimeout(SETTLE_MS);
     report(chapter, await framesPerSecond(page));
 }

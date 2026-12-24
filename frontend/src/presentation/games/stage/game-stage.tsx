@@ -25,6 +25,7 @@ function useGameRunner(chapter: ExplorableChapterId, onFinish: (round: Round, ga
     const canvas = useRef<HTMLCanvasElement>(null);
     const stage = useRef<HTMLDivElement>(null);
     const runner = useRef<GameRunner | null>(null);
+    const isStartRequested = useRef(false);
 
     useEffect(() => {
         const { device, i18n, resume, sound, theme } = services;
@@ -59,6 +60,7 @@ function useGameRunner(chapter: ExplorableChapterId, onFinish: (round: Round, ga
                 }
             });
             flow.registerGame(() => runner.current?.finish());
+            if (isStartRequested.current) runner.current.start();
         });
         return () => {
             isCancelled = true;
@@ -66,7 +68,12 @@ function useGameRunner(chapter: ExplorableChapterId, onFinish: (round: Round, ga
             flow.registerGame(null);
         };
     }, [chapter]);
-    return { canvas, stage, runner };
+    /** Startet die Partie – oder merkt sich den Wunsch, solange das Spiel noch lädt. */
+    const startGame = () => {
+        isStartRequested.current = true;
+        runner.current?.start();
+    };
+    return { canvas, stage, startGame };
 }
 
 export function GameStage({ chapter, onDone }: GameStageProps) {
@@ -74,7 +81,7 @@ export function GameStage({ chapter, onDone }: GameStageProps) {
     const [outcome, setOutcome] = useState<Outcome | null>(null);
     const [isRunning, setRunning] = useState(false);
     const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-    const { canvas, stage, runner } = useGameRunner(chapter, (round, game) => {
+    const { canvas, stage, startGame } = useGameRunner(chapter, (round, game) => {
         const { score, stars, hits, missingToNextStar, notableBestCombo: bestCombo } = round.board;
         const previousBest = gameRecord(progress.get(), chapter).best;
         progress.recordGame(chapter, score, stars);
@@ -86,10 +93,9 @@ export function GameStage({ chapter, onDone }: GameStageProps) {
     useEffect(() => () => clearTimeout(timer.current), []);
 
     const start = () => {
-        if (!runner.current) return;
         setOutcome(null);
         setRunning(true);
-        runner.current.start();
+        startGame();
     };
     const leave = () => {
         if (!outcome) return;
