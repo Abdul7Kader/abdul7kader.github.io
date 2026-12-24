@@ -1,7 +1,7 @@
 // Vertrag zwischen Backend und Frontend: unter welcher Adresse welche Daten liegen.
 // Das Backend schreibt genau diese Pfade, das Frontend liest sie.
 import type { Language } from './languages.ts';
-import type { MapView } from './contracts/map.ts';
+import type { MapView } from './map-views.ts';
 
 const API_ROOT = 'api/v1';
 

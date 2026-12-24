@@ -24,7 +24,16 @@ function Result({ resume, base, language }: { resume: Resume; base: Resume; lang
     const [isCopied, setCopied] = useState(false);
     const problems = findProblems(resume);
     if (problems.length) {
-        return <section class="result"><h2>Noch zu korrigieren</h2><ul class="error">{problems.map((problem) => <li key={problem}>{problem}</li>)}</ul></section>;
+        return (
+            <section class="result">
+                <h2>Noch zu korrigieren</h2>
+                <ul class="error">
+                    {problems.map((problem) => (
+                        <li key={problem}>{problem}</li>
+                    ))}
+                </ul>
+            </section>
+        );
     }
     const content = language === BASE_LANGUAGE ? resume : translationDifference(base, resume);
     const json = `${JSON.stringify(content, null, INDENT)}\n`;
@@ -36,9 +45,14 @@ function Result({ resume, base, language }: { resume: Resume; base: Resume; lang
     return (
         <section class="result">
             <h2>Ergebnis für {fileOf(language)}</h2>
-            <p class="muted">Kopieren, den Inhalt der Datei damit ersetzen und committen. {language !== BASE_LANGUAGE && 'Enthalten ist nur, was von der deutschen Fassung abweicht.'}</p>
+            <p class="muted">
+                Kopieren, den Inhalt der Datei damit ersetzen und committen.{' '}
+                {language !== BASE_LANGUAGE && 'Enthalten ist nur, was von der deutschen Fassung abweicht.'}
+            </p>
             <textarea class="json" rows={12} readOnly value={json} aria-label="Ergebnis" />
-            <button type="button" onClick={() => void copy()}>{isCopied ? 'Kopiert ✓' : 'Kopieren'}</button>
+            <button type="button" onClick={() => void copy()}>
+                {isCopied ? 'Kopiert ✓' : 'Kopieren'}
+            </button>
         </section>
     );
 }
@@ -47,19 +61,31 @@ export function ResumeEditor({ resumes, siteUrl }: { resumes: Record<Language, R
     const [language, setLanguage] = useState<Language>(BASE_LANGUAGE);
     const [drafts, setDrafts] = useState(resumes);
     const resume = drafts[language];
-    const change = (key: keyof Resume, value: unknown) => setDrafts((current) => ({ ...current, [language]: { ...current[language], [key]: value } }));
+    const change = (key: keyof Resume, value: unknown) =>
+        setDrafts((current) => ({ ...current, [language]: { ...current[language], [key]: value } }));
     return (
         <>
             <h1>Inhalte bearbeiten</h1>
             <p class="muted">Diese Seite speichert nichts. Sie prüft die Eingaben und erzeugt die Datei, die ins Repository gehört.</p>
             <LinkBuilder siteUrl={siteUrl} />
             <div class="languages" role="group" aria-label="Sprache der Inhalte">
-                {LANGUAGES.map((option) => <button type="button" key={option} aria-pressed={option === language} onClick={() => setLanguage(option)}>{LANGUAGE_NAMES[option]}</button>)}
+                {LANGUAGES.map((option) => (
+                    <button type="button" key={option} aria-pressed={option === language} onClick={() => setLanguage(option)}>
+                        {LANGUAGE_NAMES[option]}
+                    </button>
+                ))}
             </div>
             {SECTIONS.map(({ title, fields }) => (
                 <section key={title}>
                     <h2>{title}</h2>
-                    {fields.map((field) => <FieldEditor key={`${language}-${field.key}`} field={field} value={resume[field.key]} onChange={(value) => change(field.key, value)} />)}
+                    {fields.map((field) => (
+                        <FieldEditor
+                            key={`${language}-${field.key}`}
+                            field={field}
+                            value={resume[field.key]}
+                            onChange={(value) => change(field.key, value)}
+                        />
+                    ))}
                 </section>
             ))}
             <Result resume={resume} base={drafts[BASE_LANGUAGE]} language={language} />

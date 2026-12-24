@@ -3,9 +3,9 @@
 //   SHOTS_LANGUAGE=en SHOTS_THEME=dark SHOTS_DIR=shots/en npm run screenshots
 import { expect, test, type Site } from './support/site.ts';
 
-const directory = process.env['SHOTS_DIR'] ?? 'shots';
-const language = process.env['SHOTS_LANGUAGE'] === 'en' ? 'en' : 'de';
-const theme = process.env['SHOTS_THEME'] === 'dark' ? 'dark' : 'light';
+const directory = process.env.SHOTS_DIR ?? 'shots';
+const language = process.env.SHOTS_LANGUAGE === 'en' ? 'en' : 'de';
+const theme = process.env.SHOTS_THEME === 'dark' ? 'dark' : 'light';
 const SETTLE_MS = 700;
 
 const facts = (chapter: 'arrival' | 'school' | 'career' | 'lab' | 'projects' | 'lake') => (site: Site) => site.openStation(chapter, true);
@@ -15,7 +15,7 @@ const finale = async (site: Site) => {
 };
 
 const SCENES: Record<string, (site: Site) => Promise<unknown>> = {
-    '02-welt': async () => undefined,
+    '02-welt': () => Promise.resolve(),
     '03-ankunft-story': (site) => site.openStation('arrival'),
     '03b-ankunft-antwort': async (site) => {
         await site.openStation('arrival');

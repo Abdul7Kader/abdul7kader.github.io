@@ -27,10 +27,17 @@ function StationHead({ chapter }: { chapter: ChapterId }) {
         <header class="sp-hero">
             <CloseButton onClick={() => flow.closeStation()} />
             <div class="sp-meta">
-                <span>{isExplorable(chapter) ? t('station.chapter', { n: EXPLORABLE_CHAPTERS.indexOf(chapter) + 1, total: CHAPTER_COUNT }) : t('station.finale')}</span>
+                <span>
+                    {isExplorable(chapter)
+                        ? t('station.chapter', { n: EXPLORABLE_CHAPTERS.indexOf(chapter) + 1, total: CHAPTER_COUNT })
+                        : t('station.finale')}
+                </span>
                 <span>{station.era}</span>
             </div>
-            <div class="sp-title"><span class="sp-emoji">{CHAPTER_APPEARANCE[chapter].emoji}</span><h2 id={TITLE_ID}>{station.title}</h2></div>
+            <div class="sp-title">
+                <span class="sp-emoji">{CHAPTER_APPEARANCE[chapter].emoji}</span>
+                <h2 id={TITLE_ID}>{station.title}</h2>
+            </div>
             <div class="sp-steps">
                 {EXPLORABLE_CHAPTERS.map((id) => {
                     if (id === chapter) return <i key={id} class="cur" />;
@@ -42,13 +49,18 @@ function StationHead({ chapter }: { chapter: ChapterId }) {
 }
 
 export function StationDialog({ chapter, showFacts }: DialogParams['station']) {
-    const { flow, services: { progress } } = useApp();
+    const {
+        flow,
+        services: { progress }
+    } = useApp();
     const [step, setStep] = useState<Step>(() => ({ name: showFacts || progress.get().visited.has(chapter) ? 'facts' : 'story' }));
     const panel = useRef<HTMLDivElement>(null);
     const playing = step.name === 'game';
     const showGame = useCallback(() => setStep({ name: 'game' }), []);
     const showResult = useCallback((result?: GameResult) => setStep({ name: 'facts', result }), []);
-    useEffect(() => { if (panel.current) panel.current.scrollTop = 0; }, [step]);
+    useEffect(() => {
+        if (panel.current) panel.current.scrollTop = 0;
+    }, [step]);
 
     const [c1, c2] = CHAPTER_APPEARANCE[chapter].colors;
     // Beim Spielen schließt ein Klick daneben nichts: Ein Wisch über den Rand soll kein Spiel abbrechen.
@@ -58,9 +70,13 @@ export function StationDialog({ chapter, showFacts }: DialogParams['station']) {
                 <StationHead chapter={chapter} />
                 <div id="station-body">
                     {chapter === FINALE && <Finale />}
-                    {isExplorable(chapter) && step.name === 'story' && <StoryStep chapter={chapter} onPlay={showGame} onSkip={() => showResult()} />}
+                    {isExplorable(chapter) && step.name === 'story' && (
+                        <StoryStep chapter={chapter} onPlay={showGame} onSkip={() => showResult()} />
+                    )}
                     {isExplorable(chapter) && step.name === 'game' && <GameStep chapter={chapter} onDone={showResult} />}
-                    {isExplorable(chapter) && step.name === 'facts' && <FactsStep chapter={chapter} result={step.result} onReplay={showGame} />}
+                    {isExplorable(chapter) && step.name === 'facts' && (
+                        <FactsStep chapter={chapter} result={step.result} onReplay={showGame} />
+                    )}
                 </div>
             </div>
         </Dialog>

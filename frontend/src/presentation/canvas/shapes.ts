@@ -24,7 +24,7 @@ export function starPath(c: Context, x: number, y: number, outer: number, inner:
     c.beginPath();
     for (let i = 0; i < points * 2; i++) {
         const radius = i % 2 ? inner : outer;
-        const angle = rotation + i * Math.PI / points;
+        const angle = rotation + (i * Math.PI) / points;
         c.lineTo(x + Math.cos(angle) * radius, y + Math.sin(angle) * radius);
     }
     c.closePath();
@@ -50,7 +50,15 @@ export function fillRect(c: Context, color: Paint, x: number, y: number, width: 
     c.fillRect(x, y, width, height);
 }
 
-export function fillRoundedRect(c: Context, color: Paint, x: number, y: number, width: number, height: number, radius: number | number[]): void {
+export function fillRoundedRect(
+    c: Context,
+    color: Paint,
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+    radius: number | number[]
+): void {
     c.fillStyle = color;
     roundedRect(c, x, y, width, height, radius);
     c.fill();
@@ -62,7 +70,16 @@ export function fillEllipse(c: Context, color: Paint, x: number, y: number, radi
     c.fill();
 }
 
-export function fillStar(c: Context, color: Paint, x: number, y: number, outer: number, inner: number, points?: number, rotation?: number): void {
+export function fillStar(
+    c: Context,
+    color: Paint,
+    x: number,
+    y: number,
+    outer: number,
+    inner: number,
+    points?: number,
+    rotation?: number
+): void {
     c.fillStyle = color;
     starPath(c, x, y, outer, inner, points, rotation);
     c.fill();

@@ -17,7 +17,12 @@ const YEAR_LENGTH = 4;
 type BackendReport = Extract<ActivityReport, { source: 'backend' }>;
 
 function Figure({ value, label }: { value: string; label: string }) {
-    return <div><b>{value}</b><span>{label}</span></div>;
+    return (
+        <div>
+            <b>{value}</b>
+            <span>{label}</span>
+        </div>
+    );
 }
 
 /** Commits gesamt, letzte Monate, davon privat, Projekte */
@@ -33,9 +38,14 @@ function Overview({ summary }: { summary: BackendReport['summary'] }) {
                 <Figure value={number(commits.total)} label={t('github.commitsTotal', { year: since.slice(0, YEAR_LENGTH) })} />
                 <Figure value={number(commits.months6)} label={t('github.commitsMonths', { n: OVERVIEW_MONTHS })} />
                 {includesPrivate && <Figure value={number(privateCommits.total)} label={t('github.commitsPrivate')} />}
-                {repos.private === null
-                    ? <Figure value={number(repos.public)} label={t('github.projectsPublic')} />
-                    : <Figure value={number(repos.public + repos.private)} label={t('github.projectsSplit', { pub: repos.public, priv: repos.private })} />}
+                {repos.private === null ? (
+                    <Figure value={number(repos.public)} label={t('github.projectsPublic')} />
+                ) : (
+                    <Figure
+                        value={number(repos.public + repos.private)}
+                        label={t('github.projectsSplit', { pub: repos.public, priv: repos.private })}
+                    />
+                )}
             </div>
         </>
     );
@@ -51,7 +61,12 @@ function LatestCommits({ commits }: Pick<ActivityReport, 'commits'>) {
             <ul class="gh-commits">
                 {commits.slice(0, MAX_COMMITS).map(({ url, message, repo, date }) => (
                     <li key={url + date}>
-                        <ExternalLink href={url}><span class="gh-msg">{message || t('github.pushed')}</span><span class="gh-meta">{repo} · {formatAgo(date, i18n)}</span></ExternalLink>
+                        <ExternalLink href={url}>
+                            <span class="gh-msg">{message || t('github.pushed')}</span>
+                            <span class="gh-meta">
+                                {repo} · {formatAgo(date, i18n)}
+                            </span>
+                        </ExternalLink>
                     </li>
                 ))}
             </ul>
@@ -72,9 +87,20 @@ function Report({ report, compact }: { report: ActivityReport; compact: boolean 
     return (
         <div class={`gh-act ${compact ? 'compact' : ''}`}>
             <div class="gh-head">
-                <span class="gh-logo"><Icon name="github" /></span>
-                <div><strong>{t('github.title')}</strong><small>{login} · {backend ? t('github.updated', { ago: formatAgo(backend.generated, i18n) }) : t('github.public')}</small></div>
-                {github && <ExternalLink class="gh-out" href={github}>{t('github.profile')} <Icon name="external" /></ExternalLink>}
+                <span class="gh-logo">
+                    <Icon name="github" />
+                </span>
+                <div>
+                    <strong>{t('github.title')}</strong>
+                    <small>
+                        {login} · {backend ? t('github.updated', { ago: formatAgo(backend.generated, i18n) }) : t('github.public')}
+                    </small>
+                </div>
+                {github && (
+                    <ExternalLink class="gh-out" href={github}>
+                        {t('github.profile')} <Icon name="external" />
+                    </ExternalLink>
+                )}
             </div>
             {backend && <Overview summary={backend.summary} />}
             <h4 class="gh-scope">{t(backend?.summary.includesPrivate ? 'github.scopeAll' : 'github.scopePublic')}</h4>
@@ -101,8 +127,15 @@ export function GithubActivity({ compact = false, onLoaded }: { compact?: boolea
             setReport(loaded);
             if (loaded) onLoaded?.();
         });
-        return () => { active = false; };
+        return () => {
+            active = false;
+        };
     }, []);
-    if (report === undefined) return <div class="gh-act loading"><span class="muted small">{t('github.loading')}</span></div>;
+    if (report === undefined)
+        return (
+            <div class="gh-act loading">
+                <span class="muted small">{t('github.loading')}</span>
+            </div>
+        );
     return report && <Report report={report} compact={compact} />;
 }

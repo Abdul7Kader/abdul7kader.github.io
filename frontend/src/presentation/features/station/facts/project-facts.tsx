@@ -24,7 +24,12 @@ function FounderCard() {
     );
 }
 
-interface ProjectCardProps { project: Project; selected: boolean; onSelect: () => void; cardRef: (element: HTMLElement | null) => void }
+interface ProjectCardProps {
+    project: Project;
+    selected: boolean;
+    onSelect: () => void;
+    cardRef: (element: HTMLElement | null) => void;
+}
 
 function ProjectCard({ project, selected, onSelect, cardRef }: ProjectCardProps) {
     const { t } = useI18n();
@@ -32,17 +37,29 @@ function ProjectCard({ project, selected, onSelect, cardRef }: ProjectCardProps)
     const label = project.stage ?? t(`projects.stage.${stage}`, { pct: project.progress });
     return (
         <article
-            class={`project pv-card ${selected ? 'sel' : ''}`} tabIndex={0} ref={cardRef} onClick={onSelect}
-            onKeyDown={(event) => { if (event.key === 'Enter' && event.target === event.currentTarget) onSelect(); }}
+            class={`project pv-card ${selected ? 'sel' : ''}`}
+            tabIndex={0}
+            ref={cardRef}
+            onClick={onSelect}
+            onKeyDown={(event) => {
+                if (event.key === 'Enter' && event.target === event.currentTarget) onSelect();
+            }}
         >
-            <div class="pv-head"><span class="kicker">{project.tag}</span><span class={`tag ${stage}`}>{label}</span></div>
+            <div class="pv-head">
+                <span class="kicker">{project.tag}</span>
+                <span class={`tag ${stage}`}>{label}</span>
+            </div>
             <strong>{project.title}</strong>
             <ProgressBar barClass="pv-bar" class={stage} percent={project.progress} />
             <p>{project.detail}</p>
             {project.tech && <small class="pv-tech">{project.tech}</small>}
-            {project.link
-                ? <ExternalLink class="pv-link" href={project.link}>{t('facts.view')} <Icon name="external" /></ExternalLink>
-                : <span class="pv-soon">{t('facts.linkSoon')}</span>}
+            {project.link ? (
+                <ExternalLink class="pv-link" href={project.link}>
+                    {t('facts.view')} <Icon name="external" />
+                </ExternalLink>
+            ) : (
+                <span class="pv-soon">{t('facts.linkSoon')}</span>
+            )}
         </article>
     );
 }
@@ -69,14 +86,27 @@ export function ProjectFacts({ rewarded }: FactsProps) {
     return (
         <>
             <FounderCard />
-            <h3>{t('facts.quarter')} <small class="h-note">{rewarded ? t('facts.quarterReward') : t('facts.quarterTap')}</small></h3>
+            <h3>
+                {t('facts.quarter')} <small class="h-note">{rewarded ? t('facts.quarterReward') : t('facts.quarterTap')}</small>
+            </h3>
             <ProjectQuarter projects={projects} animateConstruction={rewarded} controls={quarter} onSelect={showCard} />
-            <div class="pv-legend">{STAGES.map((stage) => <span class={stage} key={stage}>{t(`projects.legend.${stage}`)}</span>)}</div>
+            <div class="pv-legend">
+                {STAGES.map((stage) => (
+                    <span class={stage} key={stage}>
+                        {t(`projects.legend.${stage}`)}
+                    </span>
+                ))}
+            </div>
             <div class="projects">
                 {projects.map((project, index) => (
                     <ProjectCard
-                        key={project.title} project={project} selected={index === selected} onSelect={() => walkToBuilding(index)}
-                        cardRef={(element) => { cards.current[index] = element; }}
+                        key={project.title}
+                        project={project}
+                        selected={index === selected}
+                        onSelect={() => walkToBuilding(index)}
+                        cardRef={(element) => {
+                            cards.current[index] = element;
+                        }}
                     />
                 ))}
             </div>

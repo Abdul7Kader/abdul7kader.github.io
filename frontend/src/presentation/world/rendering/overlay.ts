@@ -11,12 +11,24 @@ import type { SpriteCache } from './sprite-cache.ts';
 import type { Viewport } from './viewport.ts';
 
 /** Höhe der Beschriftung über dem Dach (Türme und Kräne ragen darüber hinaus) */
-const LABEL_LIFT: Record<BuildingStyle, number> = { career: 100, airport: 30, school: 136, construction: 60, lab: 34, boathouse: 34, finale: 34 };
+const LABEL_LIFT: Record<BuildingStyle, number> = {
+    career: 100,
+    airport: 30,
+    school: 136,
+    construction: 60,
+    lab: 34,
+    boathouse: 34,
+    finale: 34
+};
 const LABEL = { size: 13, minZoom: 0.75, glowRoom: 22, room: 2, bounce: 8 };
 const HINT = { aboveDoor: 90, bob: 4 };
 const TAKEOFF = { start: 80, rollTime: 4, acceleration: 32, speed: 260, liftAt: 3.2, climbTime: 2.5, maxLift: 3 };
 const BIRD = { gapX: 18, gapY: 4, zigzag: 10, wing: 7, flap: 4, flapSpeed: 10 };
-const CLOUD_STOPS = [[0, 0.07], [0.6, 0.04], [1, 0]] as const;
+const CLOUD_STOPS = [
+    [0, 0.07],
+    [0.6, 0.04],
+    [1, 0]
+] as const;
 const EDGE_ARROW = { margin: 56, topBar: 40, radius: 24, color: 'rgba(255,138,61,0.95)', emojiSize: 20 };
 
 export class Overlay {
@@ -57,7 +69,13 @@ export class Overlay {
         const rolled = Math.min(flightTime, TAKEOFF.rollTime) ** 2 * TAKEOFF.acceleration;
         const flown = Math.max(0, flightTime - TAKEOFF.rollTime) * TAKEOFF.speed;
         const lift = Math.max(0, (flightTime - TAKEOFF.liftAt) / TAKEOFF.climbTime);
-        drawPlane(c, RUNWAY.x + TAKEOFF.start + rolled + flown, RUNWAY.y + RUNWAY.height / 2, 1 + lift * 0.4, Math.min(lift, TAKEOFF.maxLift));
+        drawPlane(
+            c,
+            RUNWAY.x + TAKEOFF.start + rolled + flown,
+            RUNWAY.y + RUNWAY.height / 2,
+            1 + lift * 0.4,
+            Math.min(lift, TAKEOFF.maxLift)
+        );
     }
 
     private drawCloud(c: Context, { x, y, radiusX, radiusY }: Cloud, index: number, { palette }: SceneInfo): void {
@@ -103,13 +121,21 @@ export class Overlay {
         const bounce = isNext && !info.still ? Math.abs(Math.sin(this.state.time * 3)) * LABEL.bounce : 0;
         this.sprites.draw(
             c,
-            { key: `label:${station.id}`, box: [-halfWidth - room, -size - room, halfWidth + room, size + room], paint, version: `${text}|${colors}|${hasGlow}` },
+            {
+                key: `label:${station.id}`,
+                box: [-halfWidth - room, -size - room, halfWidth + room, size + room],
+                paint,
+                version: `${text}|${colors}|${hasGlow}`
+            },
             station.x + station.width / 2,
             buildingEdges(station).roofTop - LABEL_LIFT[station.style] - bounce
         );
     }
 
-    private labelFor({ id, title }: Station, { isLocked, isVisited, nextStation, palette: { label } }: SceneInfo): { text: string; colors: string } {
+    private labelFor(
+        { id, title }: Station,
+        { isLocked, isVisited, nextStation, palette: { label } }: SceneInfo
+    ): { text: string; colors: string } {
         if (isLocked(id)) return { text: `🔒 ${title}`, colors: label.locked };
         const { emoji } = CHAPTER_APPEARANCE[id];
         if (isVisited(id)) return { text: `${emoji} ${title}  ✓`, colors: label.visited };

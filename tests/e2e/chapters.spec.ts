@@ -2,7 +2,14 @@ import { EXPLORABLE_CHAPTERS } from '#shared/contracts/chapters.ts';
 import { expect, test } from './support/site.ts';
 
 /** Was es nur in diesem Kapitel gibt */
-const SPECIALS = { arrival: '.wm-svg', school: '.timeline', career: '.timeline', lab: '.gh-grid', projects: '.pv-cnv', lake: '.vol' } as const;
+const SPECIALS = {
+    arrival: '.wm-svg',
+    school: '.timeline',
+    career: '.timeline',
+    lab: '.gh-grid',
+    projects: '.pv-cnv',
+    lake: '.vol'
+} as const;
 
 for (const chapter of EXPLORABLE_CHAPTERS) {
     test(`Kapitel ${chapter}: Frage, Minispiel, Fakten`, async ({ site }) => {
@@ -18,7 +25,9 @@ for (const chapter of EXPLORABLE_CHAPTERS) {
         await expect(site.station.locator('.quiz')).not.toContainText('{');
 
         await site.startGame();
-        await expect.poll(() => site.station.locator('canvas.arc-cnv').evaluate((canvas: HTMLCanvasElement) => canvas.width)).toBeGreaterThan(300);
+        await expect
+            .poll(() => site.station.locator('canvas.arc-cnv').evaluate((canvas: HTMLCanvasElement) => canvas.width))
+            .toBeGreaterThan(300);
         await site.page.waitForTimeout(1500); // nach dem Countdown läuft das Spiel
         await site.call('finishGame');
         await site.station.locator('.arc-next').click();

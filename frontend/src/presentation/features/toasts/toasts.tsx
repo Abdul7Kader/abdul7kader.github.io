@@ -4,7 +4,7 @@ import type { VisibleNotification } from '#application/notifications.ts';
 import { useApp, useStore } from '../../app-context.ts';
 import { Icon } from '../../components/icon.tsx';
 
-const FADE_MS = 450;   // so lange dauert der Übergang in hud.css
+const FADE_MS = 450; // so lange dauert der Übergang in hud.css
 const SYMBOLS = { star: '⭐', trophy: '🏆', check: <Icon name="check" /> };
 
 function Toast({ notification }: { notification: VisibleNotification }) {
@@ -22,12 +22,21 @@ function Toast({ notification }: { notification: VisibleNotification }) {
     return (
         <div class={`toast ${golden ? 'gold' : ''} ${visible ? 'show' : ''}`}>
             <span class="t-ic">{SYMBOLS[icon]}</span>
-            <span><small>{kicker}</small><strong>{title}</strong></span>
+            <span>
+                <small>{kicker}</small>
+                <strong>{title}</strong>
+            </span>
         </div>
     );
 }
 
 export function Toasts() {
     const visible = useStore(useApp().services.notifications);
-    return <div id="toasts" aria-live="polite">{visible.map((notification) => <Toast key={notification.key} notification={notification} />)}</div>;
+    return (
+        <div id="toasts" aria-live="polite">
+            {visible.map((notification) => (
+                <Toast key={notification.key} notification={notification} />
+            ))}
+        </div>
+    );
 }

@@ -6,7 +6,7 @@ import type { DocumentStore } from '../application/ports.ts';
 export function createFileDocumentStore(root: string, { indent = 0 } = {}): DocumentStore {
     return {
         async read(relativePath) {
-            return JSON.parse(await readFile(path.join(root, relativePath), 'utf8'));
+            return JSON.parse(await readFile(path.join(root, relativePath), 'utf8')) as unknown;
         },
         async write(relativePath, document) {
             const file = path.join(root, relativePath);

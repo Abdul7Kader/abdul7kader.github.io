@@ -6,10 +6,14 @@ const DRAG_START_PX = 14;
 const JOYSTICK = { rangePx: 52, knobTravelPx: 40 };
 const ENTER_KEYS = ['e', 'Enter', ' '];
 const DIRECTIONS: Record<string, Point> = {
-    ArrowUp: { x: 0, y: -1 }, w: { x: 0, y: -1 },
-    ArrowDown: { x: 0, y: 1 }, s: { x: 0, y: 1 },
-    ArrowLeft: { x: -1, y: 0 }, a: { x: -1, y: 0 },
-    ArrowRight: { x: 1, y: 0 }, d: { x: 1, y: 0 }
+    ArrowUp: { x: 0, y: -1 },
+    w: { x: 0, y: -1 },
+    ArrowDown: { x: 0, y: 1 },
+    s: { x: 0, y: 1 },
+    ArrowLeft: { x: -1, y: 0 },
+    a: { x: -1, y: 0 },
+    ArrowRight: { x: 1, y: 0 },
+    d: { x: 1, y: 0 }
 };
 
 export interface WorldElements {

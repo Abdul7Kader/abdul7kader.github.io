@@ -1,14 +1,13 @@
 # Alle sichtbaren Texte
 
-Automatisch erzeugt mit `node tools/texte.mjs` – nicht von Hand bearbeiten.
+Erzeugt mit `npm run texts` – nicht von Hand bearbeiten.
 Zweck: Wiederholungen zwischen Startseite, Stationen, Finale, Sprüchen und Lebenslauf finden.
 
-## Deutsch (646 Texte)
+## Deutsch (669 Texte)
 
 ### Doppelungen
 
 Keine in den Inhalten gefunden.
-
 
 Gewollt gleich (gleiche Aktion an mehreren Stellen):
 
@@ -24,6 +23,7 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 - „kapitelübersicht“: `ui.journey.title`, `ui.palette.journey`
 - „als pdf speichern“: `ui.palette.pdf`, `ui.cv.savePdf`
 - „offen für neue herausforderungen“: `cv.cardStatus`, `cv.availability`
+- „eigenes unternehmen“: `cv.strengths[0].title`, `cv.experience[0].company`
 
 ### Liste
 
@@ -86,7 +86,7 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.hud.enter` | Betreten |
 | `ui.hud.lockedOpen` | Noch {n} Kapitel offen |
 | `ui.hud.hintTouch` | Ziehen zum Laufen · Tippen, um hinzulaufen |
-| `ui.hud.hintKeys` | <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> laufen · Klick = hinlaufen · <kbd>Strg K</kbd> Suche |
+| `ui.hud.hintKeys` | [W][A][S][D] laufen · Klick = hinlaufen · [Strg K] Suche |
 | `ui.robot.dance` | Alle Sterne! Das muss gefeiert werden 🕺 |
 | `ui.robot.welcome` | Hi, ich bin Bit 🤖 – {name}s Assistent. In jedem Haus wartet eine Frage über ihn. Wie viele erraten Sie? Immer dem orangen Pfeil nach! |
 | `ui.robot.welcomeBack` | Willkommen zurück! {n} Kapitel kennen Sie schon. Weiter geht’s! 🤖 |
@@ -211,9 +211,9 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.backstage.kicker` | Easter Egg · alle Sterne gefunden |
 | `ui.backstage.title` | Hinter den Kulissen |
 | `ui.backstage.intro` | Respekt – Sie haben wirklich jeden Stern gefunden! Zur Belohnung ein Blick hinter die Kulissen dieser Seite: |
-| `ui.backstage.engine` | {games} Minispiele, {stars} Skill-Sterne und {chapters} Kapitel – in reinem JavaScript, ganz ohne Spiele-Engine. |
+| `ui.backstage.engine` | {games} Minispiele, {stars} Skill-Sterne und {chapters} Kapitel – in TypeScript, ganz ohne fertige Spiele-Engine. |
 | `ui.backstage.drawn` | Jedes Gebäude, jeder Baum und auch Bit sind mit Code gezeichnet. In der Welt steckt keine einzige Bilddatei. |
-| `ui.backstage.noBuild` | Kein Build-Schritt, kein Framework: Der Browser lädt die Dateien genau so, wie sie im Repository liegen. |
+| `ui.backstage.architecture` | Unter der Haube arbeiten Daten, Backend und Frontend getrennt, jedes in klaren Schichten. Der Code ist öffentlich – schauen Sie gern hinein. |
 | `ui.backstage.tests` | Automatische Tests prüfen jede Änderung in Chromium, Firefox und WebKit – hell, dunkel, deutsch und englisch. |
 | `ui.backstage.rest` | Gezeichnet wird nur, was sich bewegt. Steht Abdul still, macht die Welt kurz Pause – wie er selbst nach einem langen Commit. |
 | `ui.backstage.outro` | Bit tanzt übrigens nur für Menschen, die so gründlich sind wie Sie. |
@@ -334,6 +334,7 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.contact.name` | Name |
 | `ui.contact.company` | Unternehmen |
 | `ui.contact.companyPlaceholder` | Ihr Unternehmen |
+| `ui.contact.phone` | Telefon |
 | `ui.contact.phoneShort` | Tel. |
 | `ui.contact.optional` | (optional) |
 | `ui.contact.message` | Nachricht |
@@ -410,7 +411,6 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.games.career.result.other` | {n}× sicher ausgeliefert – mit Plan, Review und Tests. |
 | `ui.games.career.steps.requirement` | Anforderung |
 | `ui.games.career.steps.plan` | Plan prüfen |
-| `ui.games.career.steps.code` | Entwicklung |
 | `ui.games.career.steps.review` | Human in the Loop |
 | `ui.games.career.steps.tests` | Tests & QS |
 | `ui.games.career.traps.unchecked` | Ungeprüft übernehmen |
@@ -465,7 +465,6 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `cv.tagline` | 2014 habe ich in Deutschland neu angefangen. Heute entwickle ich Software. Was dazwischen passiert ist, steht in keinem normalen Lebenslauf – raten Sie mit! |
 | `cv.availability` | Offen für neue Herausforderungen |
 | `cv.summary` | Informatikstudent (B.Sc. Praktische Informatik, FH Dortmund) mit Schwerpunkt Prompt Engineering und agentischer Softwareentwicklung: Im eigenen Unternehmen Entwicklung von Software, unterstützt von KI-Agenten wie Claude Code und OpenAI Codex – von der präzisen Aufgabenbeschreibung bis zur geprüften Auslieferung. Dazu drei Jahre Werkstudent in der Softwareentwicklung bei PSI (Java, SQL). Verfolgt neue KI-Modelle und -Tools laufend und setzt sie direkt in der Praxis ein. |
-| `cv.intro` | Willkommen in meiner Welt! Laufen Sie mit WASD/Pfeiltasten oder per Klick. Jedes Gebäude ist eine Station meines Lebenslaufs. |
 | `cv.strengths[0].title` | Eigenes Unternehmen |
 | `cv.strengths[0].text` | Von der Idee bis zum Betrieb – KI-Agenten als Werkzeug, Qualität durch Review und Tests. |
 | `cv.strengths[1].title` | Praxis seit 2023 |
@@ -560,11 +559,11 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `cv.stations.finale.questions[1]` | Was hat Sie der Neustart 2014 gelehrt? |
 | `cv.stations.finale.questions[2]` | Was nehmen Sie aus dem Kundenservice in die Softwareentwicklung mit? |
 | `cv.stations.finale.questions[3]` | Ab wann und in welchem Umfang könnten Sie bei uns einsteigen? |
-| `cv.hobbies[0]` | Entwicklung von KI-Tools |
-| `cv.hobbies[1]` | Fitness |
-| `cv.hobbies[2]` | Schwimmen |
-| `cv.hobbies[3]` | Stand-up-Paddling |
-| `cv.hobbies[4]` | Reisen |
+| `cv.hobbies[0].name` | Entwicklung von KI-Tools |
+| `cv.hobbies[1].name` | Fitness |
+| `cv.hobbies[2].name` | Schwimmen |
+| `cv.hobbies[3].name` | Stand-up-Paddling |
+| `cv.hobbies[4].name` | Reisen |
 | `cv.volunteer[0].title` | Studentenverein KUMULI |
 | `cv.volunteer[0].role` | Mitglied |
 | `cv.volunteer[0].text` | Ich besuche mit dem Verein Kinder in der Kinderklinik des Klinikums Dortmund und mache Musik mit ihnen – ein bisschen Normalität und gute Laune im Klinikalltag. |
@@ -586,18 +585,37 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `cv.extras[0].name` | Führerschein |
 | `cv.extras[0].text` | Klasse B |
 | `cv.education[0].title` | Bachelor of Science Praktische Informatik |
-| `cv.education[0].detail` | Fachhochschule Dortmund · voraussichtlicher Abschluss: 08/2027 |
+| `cv.education[0].institution` | Fachhochschule Dortmund |
+| `cv.education[0].graduation` | voraussichtlicher Abschluss: 08/2027 |
 | `cv.education[0].bullets[0]` | Schwerpunkte: Programmierung, Softwaretechnik, Algorithmen und Datenstrukturen, Datenbanken, Betriebssysteme, Rechnernetze, Informationssicherheit. |
 | `cv.education[0].bullets[1]` | Projektarbeiten: IT-Service-Management mit BMC Helix ITSM (Incidents, Service und Change Requests); Scrum-basierte Website für Kinderaktivitäten der Stadt Herne; eigenständige Java-Verwaltungsanwendung. |
 | `cv.education[1].title` | Allgemeine Hochschulreife |
-| `cv.education[1].detail` | Westfalen-Kolleg Dortmund |
+| `cv.education[1].institution` | Westfalen-Kolleg Dortmund |
 | `cv.education[2].title` | Integrations- und Sprachkurse bis B1 |
-| `cv.education[2].detail` | VHS Marburg-Biedenkopf · Auslandsgesellschaft Dortmund |
-| `cv.travels[0].country` | Syrien & Deutschland |
-| `cv.travels[1].country` | Einreise nach Deutschland |
-| `cv.travels[2].country` | Spanien, Griechenland, Italien, Algerien, Marokko, Kroatien |
-| `cv.travels[3].country` | Dänemark, Belgien, Holland, Österreich, Schweiz, Luxemburg, Liechtenstein |
-| `cv.travels[4].country` | Polen, Schweden, Tschechien, Ungarn, Türkei, Libanon |
+| `cv.education[2].institution` | VHS Marburg-Biedenkopf · Auslandsgesellschaft Dortmund |
+| `cv.travels.home[0]` | Syrien |
+| `cv.travels.home[1]` | Deutschland |
+| `cv.travels.homeLabel` | Syrien & Deutschland |
+| `cv.travels.arrival.label` | Einreise nach Deutschland |
+| `cv.travels.visited[0]` | Spanien |
+| `cv.travels.visited[1]` | Griechenland |
+| `cv.travels.visited[2]` | Italien |
+| `cv.travels.visited[3]` | Algerien |
+| `cv.travels.visited[4]` | Marokko |
+| `cv.travels.visited[5]` | Kroatien |
+| `cv.travels.visited[6]` | Dänemark |
+| `cv.travels.visited[7]` | Belgien |
+| `cv.travels.visited[8]` | Holland |
+| `cv.travels.visited[9]` | Österreich |
+| `cv.travels.visited[10]` | Schweiz |
+| `cv.travels.visited[11]` | Luxemburg |
+| `cv.travels.visited[12]` | Liechtenstein |
+| `cv.travels.visited[13]` | Polen |
+| `cv.travels.visited[14]` | Schweden |
+| `cv.travels.visited[15]` | Tschechien |
+| `cv.travels.visited[16]` | Ungarn |
+| `cv.travels.visited[17]` | Türkei |
+| `cv.travels.visited[18]` | Libanon |
 | `cv.skills[0].name` | Programmierung |
 | `cv.skills[0].note` | Java sehr gut · C, C++, JavaScript gut · R Grundkenntnisse |
 | `cv.skills[1].name` | Datenbanken |
@@ -615,27 +633,32 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `cv.languages[2].name` | Englisch |
 | `cv.languages[3].name` | Französisch |
 | `cv.experience[0].role` | Mitgründer eines eigenen Unternehmens – Softwareentwicklung |
-| `cv.experience[0].company` | Eigenes Unternehmen, Dortmund (nebenberuflich) |
+| `cv.experience[0].company` | Eigenes Unternehmen |
+| `cv.experience[0].location` | Dortmund (nebenberuflich) |
 | `cv.experience[0].bullets[0]` | Konzeption und Entwicklung eigener Softwarelösungen – von der Anforderung über Prompt Engineering, UI/UX-Design und Programmentwicklung bis zu Qualitätssicherung, Deployment und Support; KI-Agenten (Claude Code, OpenAI Codex) unterstützen dabei. |
 | `cv.experience[0].bullets[1]` | Schrittweise Optimierung von Prompts und Projektanweisungen, damit die KI-Agenten verlässlich und nachvollziehbar unterstützen. |
 | `cv.experience[0].bullets[2]` | Qualitätssicherung vor jeder Auslieferung: Code-Reviews und Tests auf Korrektheit, Wartbarkeit und Sicherheit. |
 | `cv.experience[0].bullets[3]` | Kundenprojekt Werkzeugverleih-Software: React, Node.js, Express.js, SQLite; inklusive Kundenabstimmung, Aufwandsschätzung und Angebot. |
 | `cv.experience[1].role` | Werkstudent Softwareentwicklung |
-| `cv.experience[1].company` | PSI SE, Dortmund |
+| `cv.experience[1].company` | PSI SE |
+| `cv.experience[1].location` | Dortmund |
 | `cv.experience[1].bullets[0]` | Wartung und kundenspezifische Weiterentwicklung des PSI Logistics Warehouse Management Systems (WMS) auf Basis von Jira-Tickets. |
 | `cv.experience[1].bullets[1]` | Umsetzung funktionaler Erweiterungen: Benutzeroberflächen, Geschäftslogik in Java und SQL-Abfragen auf Microsoft SQL Server. |
 | `cv.experience[1].bullets[2]` | Konfiguration und serverseitige Anbindung von Schnittstellen; automatisierte und manuelle Tests; Versionsverwaltung mit GitLab. |
 | `cv.experience[1].bullets[3]` | Teilnahme an Kundenterminen zur Aufnahme und Abstimmung fachlicher Anforderungen. |
 | `cv.experience[1].badge` | 100 % ohne KI-Werkzeuge |
 | `cv.experience[2].role` | Kundenservice und Vertrieb – Telekom-Auftrag (Vollzeit) |
-| `cv.experience[2].company` | Amevida, Dortmund |
+| `cv.experience[2].company` | Amevida |
+| `cv.experience[2].location` | Dortmund |
 | `cv.experience[2].bullets[0]` | Beratung von Telekom-Kunden zu Tarifen, Verträgen und Produkten. |
 | `cv.experience[3].role` | Kundenservice und technische Beratung – Samsung-Auftrag |
-| `cv.experience[3].company` | TELUS Digital, Dortmund |
+| `cv.experience[3].company` | TELUS Digital |
+| `cv.experience[3].location` | Dortmund |
 | `cv.experience[3].bullets[0]` | Technische Beratung und Support zu Samsung-Geräten. |
 | `cv.experience[3].bullets[1]` | Strukturierte Fehleranalyse: Ermittlung der Fehlerursache und Erarbeitung passender Lösungen. |
 | `cv.experience[4].role` | Mitarbeit Reisekostenabrechnung |
-| `cv.experience[4].company` | adesso SE, Dortmund |
+| `cv.experience[4].company` | adesso SE |
+| `cv.experience[4].location` | Dortmund |
 | `cv.experience[4].bullets[0]` | Operative Bearbeitung und Begleitung der Prozesse zur Reisekostenerstattung. |
 | `cv.projects[0].title` | Werkzeugverleih-Software |
 | `cv.projects[0].tag` | Kundenprojekt |
@@ -676,12 +699,11 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `cv.traits[6]` | Neugier |
 | `cv.traits[7]` | Eigeninitiative |
 
-## Englisch (646 Texte)
+## Englisch (669 Texte)
 
 ### Doppelungen
 
 Keine in den Inhalten gefunden.
-
 
 Gewollt gleich (gleiche Aktion an mehreren Stellen):
 
@@ -757,7 +779,7 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.hud.enter` | Enter |
 | `ui.hud.lockedOpen` | {n} chapters still open |
 | `ui.hud.hintTouch` | Drag to walk · tap to walk there |
-| `ui.hud.hintKeys` | <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk · click = walk there · <kbd>Ctrl K</kbd> search |
+| `ui.hud.hintKeys` | [W][A][S][D] walk · click = walk there · [Ctrl K] search |
 | `ui.robot.dance` | All the stars! Time to celebrate 🕺 |
 | `ui.robot.welcome` | Hi, I’m Bit 🤖 – {name}’s assistant. Every building holds a question about him. How many can you guess? Just follow the orange arrow! |
 | `ui.robot.welcomeBack` | Welcome back! You already know {n} chapters. Let’s keep going! 🤖 |
@@ -882,9 +904,9 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.backstage.kicker` | Easter egg · all stars found |
 | `ui.backstage.title` | Behind the scenes |
 | `ui.backstage.intro` | Respect – you really found every single star! As a reward, a look behind the scenes of this site: |
-| `ui.backstage.engine` | {games} mini-games, {stars} skill stars and {chapters} chapters – in plain JavaScript, without any game engine. |
+| `ui.backstage.engine` | {games} mini-games, {stars} skill stars and {chapters} chapters – in TypeScript, without any ready-made game engine. |
 | `ui.backstage.drawn` | Every building, every tree, even Bit – all drawn with code. There is not a single image file in the world. |
-| `ui.backstage.noBuild` | No build step, no framework: the browser loads the files exactly as they sit in the repository. |
+| `ui.backstage.architecture` | Under the hood, data, backend and frontend are kept apart, each in clear layers. The code is public – feel free to take a look. |
 | `ui.backstage.tests` | Automated tests check every change in Chromium, Firefox and WebKit – light, dark, German and English. |
 | `ui.backstage.rest` | Only what moves gets redrawn. When Abdul stands still, the world takes a short break – just like he does after a long commit. |
 | `ui.backstage.outro` | By the way, Bit only dances for people who are as thorough as you. |
@@ -1005,6 +1027,7 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.contact.name` | Name |
 | `ui.contact.company` | Company |
 | `ui.contact.companyPlaceholder` | Your company |
+| `ui.contact.phone` | Phone |
 | `ui.contact.phoneShort` | Phone |
 | `ui.contact.optional` | (optional) |
 | `ui.contact.message` | Message |
@@ -1081,7 +1104,6 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `ui.games.career.result.other` | Shipped safely {n}× – with plan, review and tests. |
 | `ui.games.career.steps.requirement` | Requirement |
 | `ui.games.career.steps.plan` | Review plan |
-| `ui.games.career.steps.code` | Development |
 | `ui.games.career.steps.review` | Human in the Loop |
 | `ui.games.career.steps.tests` | Tests & QA |
 | `ui.games.career.traps.unchecked` | Accept unchecked |
@@ -1136,7 +1158,6 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `cv.tagline` | In 2014 I started over in Germany. Today I develop software. What happened in between isn’t in any ordinary CV – take a guess! |
 | `cv.availability` | Open to new challenges |
 | `cv.summary` | Computer science student (B.Sc. Applied Computer Science, FH Dortmund) focusing on prompt engineering and agentic software development: in my own company I develop software, supported by AI agents such as Claude Code and OpenAI Codex – from a precise task description to a reviewed delivery. Plus three years as a working student in software development at PSI (Java, SQL). I keep up with new AI models and tools and put them into practice right away. |
-| `cv.intro` | Welcome to my world! Walk with WASD/arrow keys or by clicking. Every building is a station of my CV. |
 | `cv.strengths[0].title` | Own company |
 | `cv.strengths[0].text` | From idea to operation – AI agents as tools, quality through review and tests. |
 | `cv.strengths[1].title` | Hands-on since 2023 |
@@ -1231,11 +1252,11 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `cv.stations.finale.questions[1]` | What did your fresh start in 2014 teach you? |
 | `cv.stations.finale.questions[2]` | What do you bring from customer service into software development? |
 | `cv.stations.finale.questions[3]` | When could you join us, and for how many hours? |
-| `cv.hobbies[0]` | Building AI tools |
-| `cv.hobbies[1]` | Fitness |
-| `cv.hobbies[2]` | Swimming |
-| `cv.hobbies[3]` | Stand-up paddling |
-| `cv.hobbies[4]` | Travelling |
+| `cv.hobbies[0].name` | Building AI tools |
+| `cv.hobbies[1].name` | Fitness |
+| `cv.hobbies[2].name` | Swimming |
+| `cv.hobbies[3].name` | Stand-up paddling |
+| `cv.hobbies[4].name` | Travelling |
 | `cv.volunteer[0].title` | Student association KUMULI |
 | `cv.volunteer[0].role` | Member |
 | `cv.volunteer[0].text` | With the association I visit children in the children’s hospital of Klinikum Dortmund and make music with them – a bit of normality and good spirits in everyday hospital life. |
@@ -1257,18 +1278,37 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `cv.extras[0].name` | Driving licence |
 | `cv.extras[0].text` | Category B |
 | `cv.education[0].title` | Bachelor of Science in Applied Computer Science |
-| `cv.education[0].detail` | Dortmund University of Applied Sciences and Arts · expected graduation: 08/2027 |
+| `cv.education[0].institution` | Dortmund University of Applied Sciences and Arts |
+| `cv.education[0].graduation` | expected graduation: 08/2027 |
 | `cv.education[0].bullets[0]` | Focus: programming, software engineering, algorithms and data structures, databases, operating systems, computer networks, information security. |
 | `cv.education[0].bullets[1]` | Projects: IT service management with BMC Helix ITSM (incidents, service and change requests); Scrum-based website for children’s activities of the city of Herne; standalone Java management application. |
 | `cv.education[1].title` | University entrance qualification (Abitur) |
-| `cv.education[1].detail` | Westfalen-Kolleg Dortmund |
+| `cv.education[1].institution` | Westfalen-Kolleg Dortmund |
 | `cv.education[2].title` | Integration and language courses up to B1 |
-| `cv.education[2].detail` | VHS Marburg-Biedenkopf · Auslandsgesellschaft Dortmund |
-| `cv.travels[0].country` | Syria & Germany |
-| `cv.travels[1].country` | Arrival in Germany |
-| `cv.travels[2].country` | Spain, Greece, Italy, Algeria, Morocco, Croatia |
-| `cv.travels[3].country` | Denmark, Belgium, Netherlands, Austria, Switzerland, Luxembourg, Liechtenstein |
-| `cv.travels[4].country` | Poland, Sweden, Czechia, Hungary, Turkey, Lebanon |
+| `cv.education[2].institution` | VHS Marburg-Biedenkopf · Auslandsgesellschaft Dortmund |
+| `cv.travels.home[0]` | Syria |
+| `cv.travels.home[1]` | Germany |
+| `cv.travels.homeLabel` | Syria & Germany |
+| `cv.travels.arrival.label` | Arrival in Germany |
+| `cv.travels.visited[0]` | Spain |
+| `cv.travels.visited[1]` | Greece |
+| `cv.travels.visited[2]` | Italy |
+| `cv.travels.visited[3]` | Algeria |
+| `cv.travels.visited[4]` | Morocco |
+| `cv.travels.visited[5]` | Croatia |
+| `cv.travels.visited[6]` | Denmark |
+| `cv.travels.visited[7]` | Belgium |
+| `cv.travels.visited[8]` | Netherlands |
+| `cv.travels.visited[9]` | Austria |
+| `cv.travels.visited[10]` | Switzerland |
+| `cv.travels.visited[11]` | Luxembourg |
+| `cv.travels.visited[12]` | Liechtenstein |
+| `cv.travels.visited[13]` | Poland |
+| `cv.travels.visited[14]` | Sweden |
+| `cv.travels.visited[15]` | Czechia |
+| `cv.travels.visited[16]` | Hungary |
+| `cv.travels.visited[17]` | Turkey |
+| `cv.travels.visited[18]` | Lebanon |
 | `cv.skills[0].name` | Programming |
 | `cv.skills[0].note` | Java very good · C, C++, JavaScript good · R basic |
 | `cv.skills[1].name` | Databases |
@@ -1286,27 +1326,32 @@ Gewollt gleich (gleiche Aktion an mehreren Stellen):
 | `cv.languages[2].name` | English |
 | `cv.languages[3].name` | French |
 | `cv.experience[0].role` | Co-founder of my own company – software development |
-| `cv.experience[0].company` | Own company, Dortmund (part-time) |
+| `cv.experience[0].company` | Own company |
+| `cv.experience[0].location` | Dortmund (part-time) |
 | `cv.experience[0].bullets[0]` | Design and development of own software solutions – from requirements via prompt engineering, UI/UX design and software development to quality assurance, deployment and support, supported by AI agents (Claude Code, OpenAI Codex). |
 | `cv.experience[0].bullets[1]` | Step-by-step optimisation of prompts and project instructions so that the AI agents provide reliable and traceable support. |
 | `cv.experience[0].bullets[2]` | Quality assurance before every delivery: code reviews and tests for correctness, maintainability and security. |
 | `cv.experience[0].bullets[3]` | Customer project tool rental software: React, Node.js, Express.js, SQLite; including customer coordination, effort estimation and quotation. |
 | `cv.experience[1].role` | Working student software development |
-| `cv.experience[1].company` | PSI SE, Dortmund |
+| `cv.experience[1].company` | PSI SE |
+| `cv.experience[1].location` | Dortmund |
 | `cv.experience[1].bullets[0]` | Maintenance and customer-specific development of the PSI Logistics Warehouse Management System (WMS) based on Jira tickets. |
 | `cv.experience[1].bullets[1]` | Implementation of functional extensions: user interfaces, business logic in Java and SQL queries on Microsoft SQL Server. |
 | `cv.experience[1].bullets[2]` | Configuration and server-side integration of interfaces; automated and manual tests; version control with GitLab. |
 | `cv.experience[1].bullets[3]` | Participation in customer meetings to gather and align functional requirements. |
 | `cv.experience[1].badge` | 100 % without AI tools |
 | `cv.experience[2].role` | Customer service and sales – Telekom account (full-time) |
-| `cv.experience[2].company` | Amevida, Dortmund |
+| `cv.experience[2].company` | Amevida |
+| `cv.experience[2].location` | Dortmund |
 | `cv.experience[2].bullets[0]` | Advising Telekom customers on tariffs, contracts and products. |
 | `cv.experience[3].role` | Customer service and technical support – Samsung account |
-| `cv.experience[3].company` | TELUS Digital, Dortmund |
+| `cv.experience[3].company` | TELUS Digital |
+| `cv.experience[3].location` | Dortmund |
 | `cv.experience[3].bullets[0]` | Technical advice and support for Samsung devices. |
 | `cv.experience[3].bullets[1]` | Structured troubleshooting: identifying the cause of faults and working out suitable solutions. |
 | `cv.experience[4].role` | Assistant in travel expense accounting |
-| `cv.experience[4].company` | adesso SE, Dortmund |
+| `cv.experience[4].company` | adesso SE |
+| `cv.experience[4].location` | Dortmund |
 | `cv.experience[4].bullets[0]` | Operational processing and support of travel expense reimbursement processes. |
 | `cv.projects[0].title` | Tool rental software |
 | `cv.projects[0].tag` | Customer project |

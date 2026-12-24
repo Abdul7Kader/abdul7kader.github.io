@@ -9,15 +9,17 @@ export function createLocalSettingsStorage(): SettingsStorage {
         load<K extends keyof Settings>(key: K) {
             try {
                 const saved = localStorage.getItem(PREFIX + KEYS[key]);
-                return saved === null ? undefined : JSON.parse(saved) as Settings[K];
+                return saved === null ? undefined : (JSON.parse(saved) as Settings[K]);
             } catch {
-                return undefined;   // privater Modus
+                return undefined; // privater Modus
             }
         },
         save(key, value) {
             try {
                 localStorage.setItem(PREFIX + KEYS[key], JSON.stringify(value));
-            } catch { /* privater Modus: Einstellung gilt nur für diesen Besuch */ }
+            } catch {
+                /* privater Modus: Einstellung gilt nur für diesen Besuch */
+            }
         }
     };
 }

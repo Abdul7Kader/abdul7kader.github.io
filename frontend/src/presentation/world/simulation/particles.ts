@@ -4,8 +4,28 @@ import { randomBetween } from '#domain/random.ts';
 import { ellipse, fillEllipse, fillRect, setStroke, signText, type Context } from '../../canvas/shapes.ts';
 import { PERFORMANCE } from '../config/performance.ts';
 
-const CONFETTI = { colors: ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93', '#ff924c'], minSpeed: 120, maxSpeed: 380, upward: 220, gravity: 420, maxFall: 90, drag: 0.985, life: 1.6 };
-const FIREWORK = { colors: ['#ffd166', '#ff6b6b', '#4cc9f0', '#80ed99', '#c77dff', '#ffffff'], rockets: 7, spread: 260, rise: 520, riseTime: 0.75, stagger: 0.45, sparks: 56, speed: 230, life: 1.4, gravity: 90 };
+const CONFETTI = {
+    colors: ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93', '#ff924c'],
+    minSpeed: 120,
+    maxSpeed: 380,
+    upward: 220,
+    gravity: 420,
+    maxFall: 90,
+    drag: 0.985,
+    life: 1.6
+};
+const FIREWORK = {
+    colors: ['#ffd166', '#ff6b6b', '#4cc9f0', '#80ed99', '#c77dff', '#ffffff'],
+    rockets: 7,
+    spread: 260,
+    rise: 520,
+    riseTime: 0.75,
+    stagger: 0.45,
+    sparks: 56,
+    speed: 230,
+    life: 1.4,
+    gravity: 90
+};
 const DROP = { color: 'rgba(180,230,255,0.85)', gravity: 420, life: 0.9 };
 const SPARKLE = { count: 14, speed: 90, life: 0.5 };
 const RING_LIFE = 0.6;
@@ -79,7 +99,18 @@ export class ParticleSystem {
 
     private add(particle: NewParticle): void {
         if (this.particles.length >= PERFORMANCE.maxParticles) return;
-        this.particles.push({ velocityX: 0, velocityY: 0, gravity: 0, age: 0, color: '', rotation: 0, spin: 0, text: '', floor: Infinity, ...particle });
+        this.particles.push({
+            velocityX: 0,
+            velocityY: 0,
+            gravity: 0,
+            age: 0,
+            color: '',
+            rotation: 0,
+            spin: 0,
+            text: '',
+            floor: Infinity,
+            ...particle
+        });
     }
 
     ring({ x, y }: Point): void {
@@ -94,7 +125,16 @@ export class ParticleSystem {
     drop({ x, y }: Point): void {
         const angle = Math.random() * TAU;
         const velocityX = Math.cos(angle) * randomBetween(30, 60);
-        this.add({ kind: 'drop', x, y: y - 38, velocityX, velocityY: -randomBetween(140, 200), gravity: DROP.gravity, life: DROP.life, floor: y + 6 + Math.sin(angle) * 18 });
+        this.add({
+            kind: 'drop',
+            x,
+            y: y - 38,
+            velocityX,
+            velocityY: -randomBetween(140, 200),
+            gravity: DROP.gravity,
+            life: DROP.life,
+            floor: y + 6 + Math.sin(angle) * 18
+        });
     }
 
     glint({ x, y }: Point): void {
@@ -105,7 +145,14 @@ export class ParticleSystem {
     collect({ x, y }: Point, text: string): void {
         for (let i = 0; i < SPARKLE.count; i++) {
             const angle = (i / SPARKLE.count) * TAU;
-            this.add({ kind: 'spark', x, y: y - 14, velocityX: Math.cos(angle) * SPARKLE.speed, velocityY: Math.sin(angle) * SPARKLE.speed, life: SPARKLE.life });
+            this.add({
+                kind: 'spark',
+                x,
+                y: y - 14,
+                velocityX: Math.cos(angle) * SPARKLE.speed,
+                velocityY: Math.sin(angle) * SPARKLE.speed,
+                life: SPARKLE.life
+            });
         }
         this.add({ kind: 'label', x, y: y - 30, text, life: LABEL.life });
     }
@@ -115,8 +162,16 @@ export class ParticleSystem {
             const angle = Math.random() * TAU;
             const speed = randomBetween(CONFETTI.minSpeed, CONFETTI.maxSpeed);
             this.add({
-                kind: 'confetti', x, y, velocityX: Math.cos(angle) * speed, velocityY: Math.sin(angle) * speed - CONFETTI.upward, gravity: CONFETTI.gravity,
-                life: CONFETTI.life + Math.random(), color: CONFETTI.colors[i % CONFETTI.colors.length], rotation: angle, spin: randomBetween(-6, 6)
+                kind: 'confetti',
+                x,
+                y,
+                velocityX: Math.cos(angle) * speed,
+                velocityY: Math.sin(angle) * speed - CONFETTI.upward,
+                gravity: CONFETTI.gravity,
+                life: CONFETTI.life + Math.random(),
+                color: CONFETTI.colors[i % CONFETTI.colors.length],
+                rotation: angle,
+                spin: randomBetween(-6, 6)
             });
         }
     }
@@ -125,8 +180,14 @@ export class ParticleSystem {
     fireworks({ x, y }: Point): void {
         for (let i = 0; i < FIREWORK.rockets; i++) {
             this.add({
-                kind: 'rocket', x: x + randomBetween(-FIREWORK.spread, FIREWORK.spread), y, velocityX: randomBetween(-20, 20), velocityY: -FIREWORK.rise,
-                age: -i * FIREWORK.stagger, life: FIREWORK.riseTime, color: FIREWORK.colors[i % FIREWORK.colors.length]
+                kind: 'rocket',
+                x: x + randomBetween(-FIREWORK.spread, FIREWORK.spread),
+                y,
+                velocityX: randomBetween(-20, 20),
+                velocityY: -FIREWORK.rise,
+                age: -i * FIREWORK.stagger,
+                life: FIREWORK.riseTime,
+                color: FIREWORK.colors[i % FIREWORK.colors.length]
             });
         }
     }
@@ -136,8 +197,14 @@ export class ParticleSystem {
             const angle = (i / FIREWORK.sparks) * TAU;
             const speed = FIREWORK.speed * randomBetween(0.6, 1.1);
             this.add({
-                kind: 'fireworkSpark', x, y, velocityX: Math.cos(angle) * speed, velocityY: Math.sin(angle) * speed, gravity: FIREWORK.gravity,
-                life: FIREWORK.life + Math.random() * 0.4, color: i % 3 ? color : '#ffffff'
+                kind: 'fireworkSpark',
+                x,
+                y,
+                velocityX: Math.cos(angle) * speed,
+                velocityY: Math.sin(angle) * speed,
+                gravity: FIREWORK.gravity,
+                life: FIREWORK.life + Math.random() * 0.4,
+                color: i % 3 ? color : '#ffffff'
             });
         }
     }

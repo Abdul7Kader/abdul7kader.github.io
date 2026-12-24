@@ -1,5 +1,5 @@
 // Eine Übersetzung enthält nur, was sie anders sagt als die Grundsprache.
-type JsonObject = { [key: string]: unknown };
+type JsonObject = Record<string, unknown>;
 
 const isObject = (value: unknown): value is JsonObject => typeof value === 'object' && value !== null && !Array.isArray(value);
 const isMissing = (value: unknown): boolean => value === undefined || value === null || value === '';

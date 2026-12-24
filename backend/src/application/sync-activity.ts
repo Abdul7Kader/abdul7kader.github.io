@@ -9,31 +9,44 @@ import type { ContributionWindow, DocumentStore, GithubCommit, GithubGateway, Gi
 const MAX_REPOSITORIES = 8;
 const MAX_COMMITS = 6;
 
-interface Dependencies { github: GithubGateway; database: DocumentStore; logger: Logger }
+interface Dependencies {
+    github: GithubGateway;
+    database: DocumentStore;
+    logger: Logger;
+}
 
 async function countCommitWindows(github: GithubGateway, login: string, createdAt: string, now: Date) {
     const inLastMonths = (months: number) => github.countCommits(login, monthsBefore(now, months), now);
-    const [months3, months6, months12, ...years] = await Promise.all([
-        inLastMonths(3), inLastMonths(6), inLastMonths(12),
-        ...yearsSince(new Date(createdAt), now).map(([from, to]) => github.countCommits(login, from, to))
-    ]) as [ContributionWindow, ContributionWindow, ContributionWindow, ...ContributionWindow[]];
+    const [months3, months6, months12, years] = await Promise.all([
+        inLastMonths(3),
+        inLastMonths(6),
+        inLastMonths(12),
+        Promise.all(yearsSince(new Date(createdAt), now).map(([from, to]) => github.countCommits(login, from, to)))
+    ]);
     const select = (field: keyof ContributionWindow): CommitWindows => ({
         total: years.reduce((sum, year) => sum + year[field], 0),
-        months3: months3[field], months6: months6[field], months12: months12[field]
+        months3: months3[field],
+        months6: months6[field],
+        months12: months12[field]
     });
     return { all: select('total'), private: select('private') };
 }
 
 async function loadRecentCommits({ github, logger }: Dependencies, profile: GithubProfile): Promise<GithubCommit[]> {
-    const perRepository = await Promise.all(profile.recentRepositories.slice(0, MAX_REPOSITORIES).map(async (repository) => {
-        try {
-            return await github.loadCommits(repository, profile.id);
-        } catch (error) {
-            logger.warn(`Übersprungen: ${repository} (${(error as Error).message})`);
-            return [];
-        }
-    }));
-    return perRepository.flat().sort((a, b) => b.date.localeCompare(a.date)).slice(0, MAX_COMMITS);
+    const perRepository = await Promise.all(
+        profile.recentRepositories.slice(0, MAX_REPOSITORIES).map(async (repository) => {
+            try {
+                return await github.loadCommits(repository, profile.id);
+            } catch (error) {
+                logger.warn(`Übersprungen: ${repository} (${(error as Error).message})`);
+                return [];
+            }
+        })
+    );
+    return perRepository
+        .flat()
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, MAX_COMMITS);
 }
 
 export async function syncActivity(login: string, dependencies: Dependencies, now = new Date()): Promise<Activity> {
@@ -63,6 +76,8 @@ export async function syncActivity(login: string, dependencies: Dependencies, no
         }
     });
     await database.write(DOCUMENTS.activity, activity);
-    logger.info(`${activity.total} Beiträge, Commits gesamt ${commitCounts.all.total} (davon privat ${commitCounts.private.total}${ownsToken ? '' : ', ohne persönliches Token'})`);
+    logger.info(
+        `${activity.total} Beiträge, Commits gesamt ${commitCounts.all.total} (davon privat ${commitCounts.private.total}${ownsToken ? '' : ', ohne persönliches Token'})`
+    );
     return activity;
 }

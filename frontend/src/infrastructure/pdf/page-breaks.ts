@@ -1,7 +1,8 @@
 // Seitenumbrüche liegen nur zwischen Einträgen, nie mitten in einem.
 
 /** Elemente, vor und nach denen umgebrochen werden darf (Klassen des kompakten Lebenslaufs) */
-const BREAKABLE = '.cv-tl > li, .cv-bullets > li, .cv-projects li, .cv-strengths, .cv-glance, .cv-summary, .cv-head, .cv-dl dd, .cv-lang, h2, h4, .cv-chips, .cv-note, .cv-travel, .cv-plain li, p';
+const BREAKABLE =
+    '.cv-tl > li, .cv-bullets > li, .cv-projects li, .cv-strengths, .cv-glance, .cv-summary, .cv-head, .cv-dl dd, .cv-lang, h2, h4, .cv-chips, .cv-note, .cv-travel, .cv-plain li, p';
 const CLEARANCE_PX = 2;
 /** So voll muss eine Seite mindestens sein. */
 const MIN_FILL = 0.55;
@@ -26,7 +27,7 @@ export function splitIntoPages(totalHeight: number, pageHeight: number, breakPoi
     while (from < totalHeight - NEGLIGIBLE_REST_PX) {
         const limit = Math.min(totalHeight, from + pageHeight);
         const earliest = from + pageHeight * MIN_FILL;
-        const to = limit === totalHeight ? limit : breakPoints.findLast((point) => point > earliest && point <= limit) ?? limit;
+        const to = limit === totalHeight ? limit : (breakPoints.findLast((point) => point > earliest && point <= limit) ?? limit);
         pages.push([from, to]);
         from = to;
     }

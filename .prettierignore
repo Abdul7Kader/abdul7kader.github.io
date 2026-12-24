@@ -1,0 +1,11 @@
+dist/
+test-results/
+package-lock.json
+# erzeugt
+frontend/public/api/
+docs/texte.md
+database/maps/
+database/activity/
+# eigenständige Seite, wird unverändert ausgeliefert
+frontend/public/leonai-explains/
+docs/archiv/

@@ -70,14 +70,37 @@ export class Effects {
             const angle = direction === undefined ? Math.random() * TAU : direction + randomBetween(-spread, spread);
             const velocity = speed * randomBetween(0.35, 1);
             this.particles.push({
-                x, y, shape, gravity, velocityX: Math.cos(angle) * velocity, velocityY: Math.sin(angle) * velocity, age: 0, life: life * randomBetween(0.6, 1.2),
-                color: pickRandom(colors), size: size * randomBetween(0.6, 1.3), rotation: Math.random() * TAU, spin: randomBetween(-8, 8)
+                x,
+                y,
+                shape,
+                gravity,
+                velocityX: Math.cos(angle) * velocity,
+                velocityY: Math.sin(angle) * velocity,
+                age: 0,
+                life: life * randomBetween(0.6, 1.2),
+                color: pickRandom(colors),
+                size: size * randomBetween(0.6, 1.3),
+                rotation: Math.random() * TAU,
+                spin: randomBetween(-8, 8)
             });
         }
     }
 
     ring(x: number, y: number, color: string, radius: number): void {
-        this.particles.push({ x, y, velocityX: 0, velocityY: 0, age: 0, life: RING_LIFE, color, size: radius, gravity: 0, shape: 'ring', rotation: 0, spin: 0 });
+        this.particles.push({
+            x,
+            y,
+            velocityX: 0,
+            velocityY: 0,
+            age: 0,
+            life: RING_LIFE,
+            color,
+            size: radius,
+            gravity: 0,
+            shape: 'ring',
+            rotation: 0,
+            spin: 0
+        });
     }
 
     /** Aufsteigender Text. Derselbe Text an derselben Stelle ersetzt den vorigen, statt ihn zu überdecken. */
@@ -112,7 +135,8 @@ export class Effects {
     }
 
     applyShake(c: Context): void {
-        if (this.shakeStrength > SHAKE.min) c.translate((Math.random() - 0.5) * this.shakeStrength, (Math.random() - 0.5) * this.shakeStrength);
+        if (this.shakeStrength > SHAKE.min)
+            c.translate((Math.random() - 0.5) * this.shakeStrength, (Math.random() - 0.5) * this.shakeStrength);
     }
 
     draw(c: Context): void {

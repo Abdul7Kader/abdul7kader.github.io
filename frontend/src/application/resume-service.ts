@@ -3,12 +3,15 @@ import type { Language } from '#shared/languages.ts';
 import { buildProfile, type Profile } from '#domain/resume/profile.ts';
 import type { ResumeRepository } from './ports.ts';
 
-export interface ResumeView { resume: Resume; profile: Profile }
+export interface ResumeView {
+    resume: Resume;
+    profile: Profile;
+}
 
 export interface ResumeService {
-    prepare(language: Language): Promise<void>;
+    prepare: (language: Language) => Promise<void>;
     /** Lebenslauf in einer Sprache, die mit prepare() geladen wurde */
-    get(language: Language): ResumeView;
+    get: (language: Language) => ResumeView;
 }
 
 export function createResumeService(repository: ResumeRepository): ResumeService {

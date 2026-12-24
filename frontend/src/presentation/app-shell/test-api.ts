@@ -21,7 +21,11 @@ export function createTestApi({ flow, services: { i18n, progress, theme }, world
         setTheme: (mode: Theme) => theme.choose(mode),
         theme: () => theme.get(),
         chapters: () => [...CHAPTERS],
-        state: () => ({ visited: progress.get().visited.size, all: allDiscovered(progress.get()), locked: isLocked(progress.get(), FINALE) }),
+        state: () => ({
+            visited: progress.get().visited.size,
+            all: allDiscovered(progress.get()),
+            locked: isLocked(progress.get(), FINALE)
+        }),
         frameCount: world.getFrameCount
     };
 }

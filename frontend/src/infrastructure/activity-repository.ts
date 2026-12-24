@@ -9,7 +9,9 @@ export function createActivityRepository(baseUrl: string): ActivityRepository {
             try {
                 const activity = await fetchActivity(baseUrl);
                 if (activity.days.length) return { source: 'backend', ...activity };
-            } catch { /* weiter mit den öffentlichen Ereignissen */ }
+            } catch {
+                /* weiter mit den öffentlichen Ereignissen */
+            }
             try {
                 return await loadPublicEvents(login);
             } catch {

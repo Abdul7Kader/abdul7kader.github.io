@@ -1,6 +1,9 @@
 // Kleine Rechenhelfer für Welt, Spiele und Oberfläche.
 
-export interface Point { x: number; y: number }
+export interface Point {
+    x: number;
+    y: number;
+}
 
 export const TAU = Math.PI * 2;
 export const clamp = (value: number, min: number, max: number): number => Math.max(min, Math.min(max, value));

@@ -21,7 +21,8 @@ export function formatPeriod({ start, end }: Period, { t }: I18nState): string {
 export const formatNumber = (value: number, { locale }: I18nState): string => value.toLocaleString(locale);
 
 /** „12. Okt.“ */
-export const formatShortDate = (isoDay: string, { locale }: I18nState): string => atNoon(isoDay).toLocaleDateString(locale, { day: 'numeric', month: 'short' });
+export const formatShortDate = (isoDay: string, { locale }: I18nState): string =>
+    atNoon(isoDay).toLocaleDateString(locale, { day: 'numeric', month: 'short' });
 export const formatMonthName = (date: Date, { locale }: I18nState): string => date.toLocaleDateString(locale, { month: 'short' });
 
 /** „vor 2 Tagen“ */

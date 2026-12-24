@@ -121,7 +121,11 @@ class PromptFactory implements MiniGame {
             const arc = Math.sin(share * Math.PI) * 60;
             drawCard(c, card, lerp(from.x, to.x, share), lerp(from.y, to.y, share) - arc, 1 - share * 0.2, t, 1 - share * 0.6);
         }
-        round.drawHint(c, t('games.career.hint'), field.centerX, beltY + 52 * cardScale + 34, { size: 16, color: isNight ? '#e7ebf7' : '#4b3fb0', outline: 0 });
+        round.drawHint(c, t('games.career.hint'), field.centerX, beltY + 52 * cardScale + 34, {
+            size: 16,
+            color: isNight ? '#e7ebf7' : '#4b3fb0',
+            outline: 0
+        });
     }
 
     private get mood(): Mood {
@@ -188,7 +192,11 @@ class PromptFactory implements MiniGame {
         const labelY = y - 46;
         if (card !== needed) {
             item.shake = 0.4;
-            round.miss(x, labelY, card.warning ? round.t(card.warning) : round.t('games.career.firstNeed', { step: round.t(needed.label) }));
+            round.miss(
+                x,
+                labelY,
+                card.warning ? round.t(card.warning) : round.t('games.career.firstNeed', { step: round.t(needed.label) })
+            );
             return;
         }
         item.isGone = true;
@@ -211,7 +219,11 @@ class PromptFactory implements MiniGame {
         round.addPoints(SHIPPING.bonus, round.field.centerX, workflowY + 82, round.t('games.career.shipped'), GOLD);
         round.play('bonus');
         round.effects.flash('#e9e3ff', 0.35);
-        round.effects.burst(LAYOUT.robotX, workflowY, 26, [GOLD, '#b9a8ff', '#fff', '#7ee8fa'], 300, { shape: 'star', size: 6, gravity: 120 });
+        round.effects.burst(LAYOUT.robotX, workflowY, 26, [GOLD, '#b9a8ff', '#fff', '#7ee8fa'], 300, {
+            shape: 'star',
+            size: 6,
+            gravity: 120
+        });
         this.happyLeft = SHIPPING.happySeconds;
         this.reports.push(0);
         this.filled = 0;

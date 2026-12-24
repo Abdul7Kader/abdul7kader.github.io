@@ -64,7 +64,9 @@ function drawTimer(c: Context, round: Round, duration: number): void {
     c.arc(-88, y, TIMER.radius, -TAU / 4, -TAU / 4 + (TAU * secondsLeft) / duration);
     c.stroke();
     const pulse = isLow ? 1 + Math.max(0, Math.sin(clock * 12)) * 0.15 : 1;
-    drawScaled(c, -48, y + 1, pulse, () => drawText(c, t('games.secondsShort', { n: Math.ceil(secondsLeft) }), 0, 0, 20, isLow ? '#ff9aa2' : '#fff'));
+    drawScaled(c, -48, y + 1, pulse, () =>
+        drawText(c, t('games.secondsShort', { n: Math.ceil(secondsLeft) }), 0, 0, 20, isLow ? '#ff9aa2' : '#fff')
+    );
 }
 
 function drawStatus(c: Context, status: string): void {
@@ -78,14 +80,18 @@ function drawCountdown(c: Context, { field, countdown }: Round): void {
     const progress = (countdown % COUNTDOWN.stepSeconds) / COUNTDOWN.stepSeconds;
     fillRect(c, `rgba(10,18,36,${0.35 * (1 - countdown / COUNTDOWN_SECONDS) + 0.1})`, 0, 0, field.width, field.height);
     c.globalAlpha = 1 - Math.max(0, progress - 0.7) / 0.3;
-    drawScaled(c, field.centerX, field.centerY, 1.7 - easeOut(progress) * 0.7, () => drawText(c, String(number), 0, 0, 96, '#fff', { outline: 10 }));
+    drawScaled(c, field.centerX, field.centerY, 1.7 - easeOut(progress) * 0.7, () =>
+        drawText(c, String(number), 0, 0, 96, '#fff', { outline: 10 })
+    );
     c.globalAlpha = 1;
 }
 
 function drawGo(c: Context, { field, goLeft, t }: Round): void {
     const progress = 1 - goLeft / GO_SECONDS;
     c.globalAlpha = Math.min(1, goLeft / 0.25);
-    drawScaled(c, field.centerX, field.centerY, 0.6 + easeOut(progress * 2) * 0.7, () => drawText(c, t('games.go'), 0, 0, 84, GOLD, { outline: 10 }));
+    drawScaled(c, field.centerX, field.centerY, 0.6 + easeOut(progress * 2) * 0.7, () =>
+        drawText(c, t('games.go'), 0, 0, 84, GOLD, { outline: 10 })
+    );
     c.globalAlpha = 1;
 }
 

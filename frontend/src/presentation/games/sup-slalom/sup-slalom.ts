@@ -30,7 +30,15 @@ const SIZE: Record<FindKind, { halfWidth: number; halfHeight: number }> = {
     ramp: { halfWidth: 40, halfHeight: 20 }
 };
 const POINTS = { star: 1, heart: 3, duck: 4, ramp: 2, closeCall: 1 };
-const BOARD = { fromBottom: 96, follow: 13, halfWidth: 14, halfHeight: 26, jumpSeconds: 0.85, invulnerableSeconds: 1.1, wobbleSeconds: 0.6 };
+const BOARD = {
+    fromBottom: 96,
+    follow: 13,
+    halfWidth: 14,
+    halfHeight: 26,
+    jumpSeconds: 0.85,
+    invulnerableSeconds: 1.1,
+    wobbleSeconds: 0.6
+};
 /** So knapp am Hindernis vorbei gibt es einen Bonuspunkt */
 const CLOSE_CALL_PX = 34;
 const BANK = { items: 18, gap: 60, treeShare: 0.7 };
@@ -61,7 +69,10 @@ class SupSlalom implements MiniGame {
         this.causes = shuffled(volunteering);
         this.board = { x: field.centerX, y: field.height - BOARD.fromBottom, lean: 0, invulnerable: 0, jump: 0, wobble: 0, paddle: 0 };
         this.banks = Array.from({ length: BANK.items }, (_, index) => ({
-            side: index % 2 ? 1 : -1, y: index * BANK.gap, size: randomBetween(0.8, 1.3), ...this.randomBankItem()
+            side: index % 2 ? 1 : -1,
+            y: index * BANK.gap,
+            size: randomBetween(0.8, 1.3),
+            ...this.randomBankItem()
         }));
     }
 

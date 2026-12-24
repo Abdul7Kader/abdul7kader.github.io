@@ -10,7 +10,14 @@ import type { Prop, Station, Tree, WorldState } from '../state.ts';
 import type { SceneInfo, SceneItem } from './scene.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
-const LAMP_GLOW = { radius: 26, stops: [[0, 0.9], [0.35, 0.35], [1, 0]] } as const;
+const LAMP_GLOW = {
+    radius: 26,
+    stops: [
+        [0, 0.9],
+        [0.35, 0.35],
+        [1, 0]
+    ]
+} as const;
 
 /** Nacht: nur dort abdunkeln, wo schon gemalt ist */
 function tint(c: Context, night: NightLight | null): void {
@@ -40,7 +47,12 @@ function lightLamp(c: Context, night: NightLight | null): void {
 
 export function buildingBox(station: Station): Box {
     const { padding } = BUILDINGS[station.style];
-    return [station.x - padding.left, buildingEdges(station).roofTop - padding.top, station.x + station.width + padding.right, station.base + padding.bottom];
+    return [
+        station.x - padding.left,
+        buildingEdges(station).roofTop - padding.top,
+        station.x + station.width + padding.right,
+        station.base + padding.bottom
+    ];
 }
 
 interface SceneryItem extends SceneItem {
@@ -59,7 +71,10 @@ export class Scenery {
             ...state.trees.map((tree) => this.treeItem(tree)),
             ...state.props.map((prop) => this.propItem(prop)),
             ...state.stations.map((station) => ({
-                station, depth: station.base, box: buildingBox(station), draw: (c: Context) => this.drawBuilding(c, station)
+                station,
+                depth: station.base,
+                box: buildingBox(station),
+                draw: (c: Context) => this.drawBuilding(c, station)
             }))
         ].sort((a, b) => a.depth - b.depth);
     }

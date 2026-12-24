@@ -10,7 +10,17 @@ import {
     type Context
 } from '../../../canvas/shapes.ts';
 import type { StationLayout } from '../../config/layout.ts';
-import { blink, centerX, drawDoor, drawWindowLights, drawWindows, groundShadow, linearGradient, type BuildingSprite, type WindowGrid } from './building.ts';
+import {
+    blink,
+    centerX,
+    drawDoor,
+    drawWindowLights,
+    drawWindows,
+    groundShadow,
+    linearGradient,
+    type BuildingSprite,
+    type WindowGrid
+} from './building.ts';
 
 const COLORS = {
     glassSide: ['#5b8fcc', '#3f6fae'],

@@ -9,9 +9,7 @@ const database = createFileDocumentStore(DATABASE_DIR);
 const checkOnly = process.argv.includes('--check');
 
 try {
-    const count = checkOnly
-        ? (await buildApi(database)).length
-        : await publishApi(database, createFileDocumentStore(API_OUTPUT_DIR));
+    const count = checkOnly ? (await buildApi(database)).length : await publishApi(database, createFileDocumentStore(API_OUTPUT_DIR));
     console.log(`API: ${count} Dokumente geprüft${checkOnly ? '' : ' und geschrieben'}`);
 } catch (error) {
     if (!(error instanceof InvalidDataError)) throw error;

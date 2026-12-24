@@ -1,5 +1,6 @@
 // Bereitet die Kartendaten auf: welche Länder bereist sind, welche Namen Platz haben, wo die Route verläuft.
-import type { MapCountry, MapData, MapView } from '#shared/contracts/map.ts';
+import type { MapCountry, MapData } from '#shared/contracts/map.ts';
+import type { MapView } from '#shared/map-views.ts';
 import type { Language } from '#shared/languages.ts';
 import { clamp, type Point } from '#domain/math.ts';
 
@@ -25,17 +26,37 @@ const HOME = 'Germany';
 const ORIGIN = 'Syria';
 /** Namen aus dem Lebenslauf, die in der Karte anders heißen */
 const ALIASES: Record<string, string> = {
-    holland: 'netherlands', 'the netherlands': 'netherlands', england: 'united kingdom', dubai: 'united arab emirates',
-    'tschechische republik': 'czechia', 'czech republic': 'czechia', türkiye: 'turkey'
+    holland: 'netherlands',
+    'the netherlands': 'netherlands',
+    england: 'united kingdom',
+    dubai: 'united arab emirates',
+    'tschechische republik': 'czechia',
+    'czech republic': 'czechia',
+    türkiye: 'turkey'
 };
 const LABEL = {
     font: { visited: { min: 8.5, max: 15 }, other: { min: 8, max: 12 } },
-    characterWidth: 0.56, lineHeight: 1.1, edgeMargin: 4, belowPin: 1.4
+    characterWidth: 0.56,
+    lineHeight: 1.1,
+    edgeMargin: 4,
+    belowPin: 1.4
 };
 
 export type CountryStatus = 'home' | 'origin' | 'visited' | 'other';
-export interface MapCountryView { country: MapCountry; name: string; status: CountryStatus; visited: boolean; isDot: boolean }
-export interface MapLabel { text: string; x: number; y: number; fontSize: number; visited: boolean }
+export interface MapCountryView {
+    country: MapCountry;
+    name: string;
+    status: CountryStatus;
+    visited: boolean;
+    isDot: boolean;
+}
+export interface MapLabel {
+    text: string;
+    x: number;
+    y: number;
+    fontSize: number;
+    visited: boolean;
+}
 export interface MapModel {
     width: number;
     height: number;
@@ -64,10 +85,14 @@ function placeLabels(countries: MapCountryView[], map: MapData, settings: ViewSe
         if (!center || view.country.a < minArea) continue;
         const { min, max } = view.visited ? LABEL.font.visited : LABEL.font.other;
         const fontSize = clamp(Math.sqrt(view.country.a) / settings.fontDivisor, min, max);
-        const halfWidth = view.name.length * fontSize * LABEL.characterWidth / 2;
-        const halfHeight = fontSize * LABEL.lineHeight / 2;
+        const halfWidth = (view.name.length * fontSize * LABEL.characterWidth) / 2;
+        const halfHeight = (fontSize * LABEL.lineHeight) / 2;
         const box: Box = [center.x - halfWidth, center.y - halfHeight, center.x + halfWidth, center.y + halfHeight];
-        const insideMap = box[0] >= LABEL.edgeMargin && box[1] >= LABEL.edgeMargin && box[2] <= map.w - LABEL.edgeMargin && box[3] <= map.h - LABEL.edgeMargin;
+        const insideMap =
+            box[0] >= LABEL.edgeMargin &&
+            box[1] >= LABEL.edgeMargin &&
+            box[2] <= map.w - LABEL.edgeMargin &&
+            box[3] <= map.h - LABEL.edgeMargin;
         if (!insideMap || taken.some((other) => overlaps(box, other))) continue;
         taken.push(box);
         const offsetY = view.status === 'home' && settings.homeTag ? fontSize * LABEL.belowPin : 0;
@@ -89,14 +114,24 @@ export function buildMapModel(map: MapData, view: MapView, visitedNames: readonl
         const visited = visitedKeys.has(country.n.toLowerCase()) || visitedKeys.has(country.en.toLowerCase());
         const special = country.en === HOME ? 'home' : country.en === ORIGIN ? 'origin' : null;
         return {
-            country, visited, name: language === 'en' ? country.en : country.n,
-            status: special ?? (visited ? 'visited' : 'other'), isDot: visited && country.a < settings.microStateArea
+            country,
+            visited,
+            name: language === 'en' ? country.en : country.n,
+            status: special ?? (visited ? 'visited' : 'other'),
+            isDot: visited && country.a < settings.microStateArea
         };
     });
     const pointOf = (name: string) => toPoint(map.countries.find((country) => country.en === name));
     const [home, origin] = [pointOf(HOME), pointOf(ORIGIN)];
     return {
-        width: map.w, height: map.h, sphere: map.sphere, countries, home, origin, settings,
-        labels: placeLabels(countries, map, settings), route: buildRoute(origin, home, settings.routeBend)
+        width: map.w,
+        height: map.h,
+        sphere: map.sphere,
+        countries,
+        home,
+        origin,
+        settings,
+        labels: placeLabels(countries, map, settings),
+        route: buildRoute(origin, home, settings.routeBend)
     };
 }

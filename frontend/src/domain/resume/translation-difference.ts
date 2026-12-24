@@ -9,10 +9,12 @@ const isSame = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.s
 /** Objekte werden Feld für Feld verglichen, Listen als Ganzes – genau so setzt das Backend sie wieder zusammen. */
 function difference(base: Fields, translation: Fields): Fields {
     const changed = Object.entries(translation).filter(([key, value]) => !isSame(base[key], value));
-    return Object.fromEntries(changed.map(([key, value]) => {
-        const original = base[key];
-        return [key, isObject(original) && isObject(value) ? difference(original, value) : value];
-    }));
+    return Object.fromEntries(
+        changed.map(([key, value]) => {
+            const original = base[key];
+            return [key, isObject(original) && isObject(value) ? difference(original, value) : value];
+        })
+    );
 }
 
 export const translationDifference = (base: Resume, translation: Resume): Fields => difference(base, translation);

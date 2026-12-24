@@ -59,7 +59,11 @@ class WordNinja implements MiniGame {
         this.homeLanguage = environment.language;
         this.foreignLanguages = (Object.keys(LANGUAGE_COLORS) as WordLanguage[]).filter((language) => language !== this.homeLanguage);
         this.letters = Array.from({ length: LETTERS }, () => ({
-            x: randomBetween(0, field.width), y: randomBetween(0, field.height), letter: pickRandom(BACKGROUND_LETTERS), size: randomBetween(26, 70), speed: randomBetween(4, 12)
+            x: randomBetween(0, field.width),
+            y: randomBetween(0, field.height),
+            letter: pickRandom(BACKGROUND_LETTERS),
+            size: randomBetween(26, 70),
+            speed: randomBetween(4, 12)
         }));
     }
 
@@ -68,7 +72,9 @@ class WordNinja implements MiniGame {
         if (this.stunLeft > 0) return;
         const touched = this.flyers.find((flyer) => {
             const reach = Math.max(0, flyer.width / 2 - ITEM_HEIGHT / 2);
-            return distanceToSegment(point.x, point.y, flyer.x - reach, flyer.y, flyer.x + reach, flyer.y) < ITEM_HEIGHT / 2 + HIT_PADDING.tap;
+            return (
+                distanceToSegment(point.x, point.y, flyer.x - reach, flyer.y, flyer.x + reach, flyer.y) < ITEM_HEIGHT / 2 + HIT_PADDING.tap
+            );
         });
         if (touched) this.slice(touched, -0.5);
     }
@@ -137,11 +143,15 @@ class WordNinja implements MiniGame {
         const textWidth = word && this.context ? measureText(this.context, word.text, WORD_SIZE) : 0;
         const x = randomBetween(90, field.width - 90);
         this.flyers.push({
-            x, y: field.height + 30, word, isGone: false,
+            x,
+            y: field.height + 30,
+            word,
+            isGone: false,
             width: word ? Math.max(WIDTH.minWord, textWidth + WIDTH.wordPadding) : WIDTH.bomb,
             velocityX: (field.centerX - x) * randomBetween(0.25, 0.6) + randomBetween(-40, 40),
             velocityY: -randomBetween(FLIGHT.minLaunch, FLIGHT.maxLaunch) * Math.sqrt(field.tallness),
-            rotation: randomBetween(-0.2, 0.2), spin: randomBetween(-1.2, 1.2)
+            rotation: randomBetween(-0.2, 0.2),
+            spin: randomBetween(-1.2, 1.2)
         });
     }
 
@@ -160,7 +170,8 @@ class WordNinja implements MiniGame {
         flyer.rotation += flyer.spin * dt * 0.3;
         if (flyer.velocityY <= 0 || flyer.y <= round.field.height + 50) return;
         flyer.isGone = true;
-        if (flyer.word && round.isPlaying && round.board.combo > 0) round.miss(flyer.x, round.field.height - 30, round.t('games.school.missed'), { quiet: true });
+        if (flyer.word && round.isPlaying && round.board.combo > 0)
+            round.miss(flyer.x, round.field.height - 30, round.t('games.school.missed'), { quiet: true });
     }
 
     // ---- Schneiden
@@ -199,7 +210,13 @@ class WordNinja implements MiniGame {
         this.splitInHalves(flyer, direction);
         const color = isGold ? GOLD : LANGUAGE_COLORS[language];
         effects.burst(x, y, 18, [color, '#fff', color], 300, { size: 6, gravity: 700 });
-        round.hit(isGold ? GOLDEN.points : 1, x, y - 36, language === this.homeLanguage ? text : `${text} = ${translation}`, isGold ? GOLD : '#fff');
+        round.hit(
+            isGold ? GOLDEN.points : 1,
+            x,
+            y - 36,
+            language === this.homeLanguage ? text : `${text} = ${translation}`,
+            isGold ? GOLD : '#fff'
+        );
         round.play(isGold ? 'bonus' : 'slice');
         if (isGold) {
             round.slowMotion(GOLDEN.slowMotion);
@@ -219,7 +236,10 @@ class WordNinja implements MiniGame {
         const normal = { x: Math.cos(direction + Math.PI / 2), y: Math.sin(direction + Math.PI / 2) };
         for (const side of [-1, 1] as const) {
             this.halves.push({
-                ...flyer, side, age: 0, spin: side * randomBetween(3, 6),
+                ...flyer,
+                side,
+                age: 0,
+                spin: side * randomBetween(3, 6),
                 velocityX: flyer.velocityX * 0.5 + normal.x * side * HALVES.push,
                 velocityY: Math.min(flyer.velocityY, 0) * 0.3 + normal.y * side * HALVES.push - 80
             });

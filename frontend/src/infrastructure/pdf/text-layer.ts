@@ -1,6 +1,13 @@
 // Unsichtbare Textebene des PDFs: macht den Text auswählbar und für Bewerbermanagement-Systeme lesbar.
 
-export interface TextLine { text: string; top: number; left: number; right: number; height: number; fontSize: number }
+export interface TextLine {
+    text: string;
+    top: number;
+    left: number;
+    right: number;
+    height: number;
+    fontSize: number;
+}
 
 const DEFAULT_FONT_SIZE = 12;
 const SAME_LINE_TOLERANCE_PX = 3;
@@ -9,12 +16,13 @@ const LATIN1_END = 256;
 const EXTRA_CHARACTERS = '–—„“”‚‘’•…€™';
 const WORD = /\S+/g;
 
-export const toPdfCharacters = (text: string): string => [...text]
-    .map((character) => {
-        if (character === '→') return '->';
-        return character.charCodeAt(0) < LATIN1_END || EXTRA_CHARACTERS.includes(character) ? character : '';
-    })
-    .join('');
+export const toPdfCharacters = (text: string): string =>
+    Array.from(text)
+        .map((character) => {
+            if (character === '→') return '->';
+            return character.charCodeAt(0) < LATIN1_END || EXTRA_CHARACTERS.includes(character) ? character : '';
+        })
+        .join('');
 
 function visibleTextNodes(root: HTMLElement): Text[] {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);

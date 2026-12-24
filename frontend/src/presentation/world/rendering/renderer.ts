@@ -101,7 +101,9 @@ export class Renderer {
         const candidates = this.scenery.visibleIn(view);
         const isInFront = (item: SceneItem, other: SceneItem) => item.depth > other.depth && overlaps(item.box, other.box);
         const covering = new Set(
-            candidates.filter((item) => onGround.some(({ box }) => overlaps(item.box, box)) || standing.some((other) => isInFront(item, other)))
+            candidates.filter(
+                (item) => onGround.some(({ box }) => overlaps(item.box, box)) || standing.some((other) => isInFront(item, other))
+            )
         );
         // Ein Set nimmt beim Durchlaufen neue Einträge auf – so zieht jede Verdeckung die nächste nach.
         for (const item of covering) for (const candidate of candidates) if (isInFront(candidate, item)) covering.add(candidate);

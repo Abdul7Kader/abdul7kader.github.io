@@ -18,7 +18,9 @@ interface GithubEvent {
 }
 
 const isoDay = (date: Date): string => date.toISOString().slice(0, ISO_DAY_LENGTH);
-const contributionsOf = (event: GithubEvent): number => (event.type === 'PushEvent' ? event.payload?.size || event.payload?.commits?.length || 1 : 1);
+/** Ein Push zählt so viel, wie er Commits enthält, alles andere einmal. */
+const contributionsOf = ({ type, payload }: GithubEvent): number =>
+    type === 'PushEvent' ? Math.max(1, payload?.size ?? payload?.commits?.length ?? 1) : 1;
 
 function emptyCalendar(now: Date): Map<string, number> {
     const calendar = new Map<string, number>();
@@ -47,6 +49,9 @@ export async function loadPublicEvents(login: string, now = new Date()): Promise
     const days: ActivityDay[] = [...calendar];
     const total = totalContributions(days);
     if (!total) return null;
-    const commits = events.filter((event) => event.type === 'PushEvent').slice(0, MAX_COMMITS).map(toCommit);
+    const commits = events
+        .filter((event) => event.type === 'PushEvent')
+        .slice(0, MAX_COMMITS)
+        .map(toCommit);
     return { source: 'public-events', login, days, commits, total, currentStreak: currentStreak(days), best: bestDay(days) };
 }

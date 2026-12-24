@@ -4,16 +4,23 @@ import type { ContactGateway } from './ports.ts';
 import type { ProgressService } from './progress-service.ts';
 
 export interface ContactService {
-    send(request: ContactRequest, subject: string): Promise<void>;
+    send: (request: ContactRequest, subject: string) => Promise<void>;
     /** Öffnet das E-Mail-Programm mit derselben Nachricht – falls das Senden nicht klappt. */
-    mailtoLink(request: ContactRequest, subject: string, phoneLabel: string): string | null;
+    mailtoLink: (request: ContactRequest, subject: string, phoneLabel: string) => string | null;
 }
 
-interface ContactAddresses { email: string; form: string }
+interface ContactAddresses {
+    email: string;
+    form: string;
+}
 
 const withCompany = (subject: string, company: string): string => (company ? `${subject} – ${company}` : subject);
 
-export function createContactService(gateway: ContactGateway, progress: ProgressService, addresses: () => ContactAddresses): ContactService {
+export function createContactService(
+    gateway: ContactGateway,
+    progress: ProgressService,
+    addresses: () => ContactAddresses
+): ContactService {
     return {
         async send(request, subject) {
             const message = trimRequest(request);

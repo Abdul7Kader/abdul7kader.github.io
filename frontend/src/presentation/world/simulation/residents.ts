@@ -40,7 +40,13 @@ function stroll(resident: Resident, dt: number, isBlocked: CollisionTest): void 
     Object.assign(resident, { x, y, dir: directionOf(dx, dy) });
 }
 
-export function updateResidents(state: WorldState, dt: number, isBlocked: CollisionTest, facts: readonly string[], say: (resident: Resident, text: string) => void): void {
+export function updateResidents(
+    state: WorldState,
+    dt: number,
+    isBlocked: CollisionTest,
+    facts: readonly string[],
+    say: (resident: Resident, text: string) => void
+): void {
     const { player, residents, isPreview } = state;
     for (const resident of residents) {
         resident.silentFor -= dt;
@@ -50,7 +56,7 @@ export function updateResidents(state: WorldState, dt: number, isBlocked: Collis
             const fact = facts[resident.nextFact % facts.length];
             if (resident.silentFor <= 0 && fact) {
                 say(resident, fact);
-                resident.nextFact += residents.length;   // jeder erzählt eine andere Tatsache
+                resident.nextFact += residents.length; // jeder erzählt eine andere Tatsache
                 resident.silentFor = TALK.silence;
             }
         } else {

@@ -22,7 +22,7 @@ const ROAD_SEGMENTS = (() => {
     let start = 0;
     return ROADS.flatMap((road, roadIndex) =>
         road.slice(1).map(([toX, toY], index) => {
-            const [fromX, fromY] = road[index] as readonly [number, number];
+            const [fromX, fromY] = road[index] ?? [toX, toY];
             const length = distance(fromX, fromY, toX, toY);
             const segment = { roadIndex, fromX, fromY, toX, toY, length, start };
             start += length;
@@ -37,7 +37,10 @@ const isNear = (point: { x: number; y: number }, x: number, y: number, reach: nu
 function plantForest(state: WorldState, random: RandomSource): void {
     const { width, height } = WORLD;
     const isOnRunway = (x: number, y: number, gap: number) =>
-        x > RUNWAY.x - gap && x < RUNWAY.x + RUNWAY.width + gap && y > RUNWAY.y - gap && y < RUNWAY.y + RUNWAY.height + gap + TREE_GAP.runway;
+        x > RUNWAY.x - gap &&
+        x < RUNWAY.x + RUNWAY.width + gap &&
+        y > RUNWAY.y - gap &&
+        y < RUNWAY.y + RUNWAY.height + gap + TREE_GAP.runway;
     const isAtStation = (station: Station, x: number, y: number, gap: number) => {
         const side = gap + TREE_GAP.building;
         const top = buildingEdges(station).roofTop - TREE_GAP.roof;
@@ -57,7 +60,13 @@ function plantForest(state: WorldState, random: RandomSource): void {
         const isPine = random() < TREE.pineShare;
         const color = random();
         const leafy = TREE_VARIANTS.leafy[Math.min(2, Math.floor(color / TREE.colorShare))] ?? 'olive';
-        state.trees.push({ x, y, size, trunkRadius: TREE.trunkRadius * size, variant: isPine ? 'pine' : color > TREE.fruitFrom ? 'fruit' : leafy });
+        state.trees.push({
+            x,
+            y,
+            size,
+            trunkRadius: TREE.trunkRadius * size,
+            variant: isPine ? 'pine' : color > TREE.fruitFrom ? 'fruit' : leafy
+        });
     };
     const jitter = () => random() * 20;
 
@@ -138,13 +147,27 @@ export function populateWorld(state: WorldState, { skills, collectedSkills }: Wo
         const look = RESIDENT_LOOKS[index % RESIDENT_LOOKS.length];
         if (!look) return;
         const home = { x, y };
-        state.residents.push({ ...home, home, target: home, look, dir: 'down', walk: 0, moving: false, pauseLeft: 1 + index, nextFact: index, silentFor: 0 });
+        state.residents.push({
+            ...home,
+            home,
+            target: home,
+            look,
+            dir: 'down',
+            walk: 0,
+            moving: false,
+            pauseLeft: 1 + index,
+            nextFact: index,
+            silentFor: 0
+        });
     });
     for (let i = 0; i < DUCKS; i++) state.ducks.push({ angle: i * 2.1, orbit: 0.55 + i * 0.12, speed: 0.06 + i * 0.015 });
     for (let i = 0; i < CLOUDS; i++) {
         state.clouds.push({
-            x: random() * WORLD.width, y: random() * WORLD.height,
-            radiusX: 160 + random() * 160, radiusY: 70 + random() * 60, speed: 6 + random() * 8
+            x: random() * WORLD.width,
+            y: random() * WORLD.height,
+            radiusX: 160 + random() * 160,
+            radiusY: 70 + random() * 60,
+            speed: 6 + random() * 8
         });
     }
     placeSkillStars(state, skills, collectedSkills, isBlocked);

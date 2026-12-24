@@ -21,12 +21,15 @@ export const preloadDialogs = (): Promise<unknown> => Promise.all(LIKELY_FIRST.m
 /** Merkt sich, wo der Fokus vor dem Öffnen war, und gibt ihn nach dem Schließen zurück. */
 function useFocusReturn(): void {
     const [previous] = useState(() => document.activeElement);
-    useEffect(() => () => {
-        requestAnimationFrame(() => {
-            const isFocusFree = !document.activeElement || document.activeElement === document.body;
-            if (isFocusFree && previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true });
-        });
-    }, []);
+    useEffect(
+        () => () => {
+            requestAnimationFrame(() => {
+                const isFocusFree = !document.activeElement || document.activeElement === document.body;
+                if (isFocusFree && previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true });
+            });
+        },
+        []
+    );
 }
 
 function DialogSlot({ id, params }: OpenDialog) {
@@ -38,5 +41,11 @@ function DialogSlot({ id, params }: OpenDialog) {
 
 export function DialogHost() {
     const dialogs = useStore(useApp().services.dialogs);
-    return <>{dialogs.map((dialog) => <DialogSlot key={dialog.opening} {...dialog} />)}</>;
+    return (
+        <>
+            {dialogs.map((dialog) => (
+                <DialogSlot key={dialog.opening} {...dialog} />
+            ))}
+        </>
+    );
 }

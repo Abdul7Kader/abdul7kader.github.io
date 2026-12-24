@@ -151,7 +151,10 @@ export function drawPerson(c: Context, x: number, y: number, { look, dir, moving
     drawBody(c, x, feet, look, swing);
     if (dir !== 'up') drawShirt(c, x + side * 2, feet, look);
     fillEllipse(c, look.skin, headX, headY, HEAD.radius, HEAD.radius);
-    if (dir === 'up') return fillEllipse(c, look.hair, headX, headY - 1, 13.8, 13);
+    if (dir === 'up') {
+        fillEllipse(c, look.hair, headX, headY - 1, 13.8, 13);
+        return;
+    }
     drawHair(c, headX, headY, look, side);
     drawFace(c, headX, headY, look, side, Math.sin(time * BLINK.speed + x) > BLINK.threshold);
 }

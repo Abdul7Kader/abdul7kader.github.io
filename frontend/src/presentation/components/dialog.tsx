@@ -28,8 +28,18 @@ export function Dialog({ id, label, labelledBy, onBackdropClick, children }: Dia
 
     return (
         <section
-            id={id} ref={section} class="overlay" role="dialog" aria-modal="true" aria-label={label} aria-labelledby={labelledBy} tabIndex={-1} inert={!isTop}
-            onPointerDown={(event) => { if (event.target === event.currentTarget) onBackdropClick?.(); }}
+            id={id}
+            ref={section}
+            class="overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-label={label}
+            aria-labelledby={labelledBy}
+            tabIndex={-1}
+            inert={!isTop}
+            onPointerDown={(event) => {
+                if (event.target === event.currentTarget) onBackdropClick?.();
+            }}
         >
             {children}
         </section>
@@ -38,10 +48,19 @@ export function Dialog({ id, label, labelledBy, onBackdropClick, children }: Dia
 
 export function CloseButton({ onClick }: { onClick: () => void }) {
     const { t } = useI18n();
-    return <button type="button" class="close" title={t('common.close')} aria-label={t('common.close')} onClick={onClick}>✕</button>;
+    return (
+        <button type="button" class="close" title={t('common.close')} aria-label={t('common.close')} onClick={onClick}>
+            ✕
+        </button>
+    );
 }
 
-interface DialogHeadProps { kicker: string; title: string; titleId?: string; children?: ComponentChildren }
+interface DialogHeadProps {
+    kicker: string;
+    title: string;
+    titleId?: string;
+    children?: ComponentChildren;
+}
 
 export function DialogHead({ kicker, title, titleId, children }: DialogHeadProps) {
     return (

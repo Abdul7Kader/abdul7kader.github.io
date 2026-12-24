@@ -5,7 +5,12 @@ import { PERFORMANCE } from './config/performance.ts';
 
 export type Pace = 'stopped' | 'idle' | 'preview' | 'smooth';
 
-const PAUSE_MS: Record<Pace, number | null> = { stopped: null, idle: 1000 / PERFORMANCE.idleFps, preview: 1000 / PERFORMANCE.previewFps, smooth: 0 };
+const PAUSE_MS: Record<Pace, number | null> = {
+    stopped: null,
+    idle: 1000 / PERFORMANCE.idleFps,
+    preview: 1000 / PERFORMANCE.previewFps,
+    smooth: 0
+};
 /** Gewicht des neuesten Bildes im gleitenden Mittel */
 const AVERAGE_WEIGHT = 0.05;
 

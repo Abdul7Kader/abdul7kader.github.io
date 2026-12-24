@@ -54,7 +54,11 @@ test('Unvollständige Angaben werden erklärt', async ({ site }) => {
 const ANSWERS: { name: string; respond: (route: Route) => Promise<void>; isSent: boolean }[] = [
     { name: 'Erfolg', respond: (route) => route.fulfill({ json: { success: 'true' } }), isSent: true },
     { name: 'Erfolg ohne JSON', respond: (route) => route.fulfill({ contentType: 'text/html', body: '<html>ok</html>' }), isSent: true },
-    { name: 'gemeldeter Fehler', respond: (route) => route.fulfill({ json: { success: 'false', message: 'This form needs Activation.' } }), isSent: false },
+    {
+        name: 'gemeldeter Fehler',
+        respond: (route) => route.fulfill({ json: { success: 'false', message: 'This form needs Activation.' } }),
+        isSent: false
+    },
     { name: 'Serverfehler', respond: (route) => route.fulfill({ status: 500, body: '' }), isSent: false },
     { name: 'keine Verbindung', respond: (route) => route.abort(), isSent: false }
 ];

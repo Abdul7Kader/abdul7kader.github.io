@@ -23,19 +23,19 @@ export interface MiniGame {
     readonly status?: string;
     /** Zahl im Ergebnistext; ohne Angabe die Treffer */
     readonly resultCount?: number;
-    update(dt: number): void;
-    draw(c: Context): void;
-    press?(point: Point): void;
-    move?(point: Point): void;
-    release?(): void;
+    update: (dt: number) => void;
+    draw: (c: Context) => void;
+    press?: (point: Point) => void;
+    move?: (point: Point) => void;
+    release?: () => void;
     /** Liefert true, wenn das Spiel die Taste benutzt. */
-    key?(key: string, isDown: boolean, isRepeat: boolean): boolean;
+    key?: (key: string, isDown: boolean, isRepeat: boolean) => boolean;
 }
 
 export interface GameDefinition {
-    create(round: Round, content: GameContent): MiniGame;
+    create: (round: Round, content: GameContent) => MiniGame;
     /** Unbewegter Hintergrund; wird je Größe nur einmal gezeichnet */
-    paintBackground?(c: Context, field: Field): void;
+    paintBackground?: (c: Context, field: Field) => void;
     /** Hier steht nachts der Mond – tagsüber die Sonne */
-    moon?(field: Field): Point;
+    moon?: (field: Field) => Point;
 }

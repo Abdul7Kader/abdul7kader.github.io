@@ -17,6 +17,21 @@ export default defineConfig({
                 links: page('links/index.html'),
                 privacy: page('datenschutz.html'),
                 admin: page('admin.html')
+            },
+            // Kleine gemeinsame Module zusammenfassen: Viele Mini-Dateien kosten mehr Anfragen, als sie sparen.
+            output: {
+                codeSplitting: {
+                    groups: [
+                        { name: 'preact', test: /node_modules[\\/](preact|@preact)/, priority: 2 },
+                        {
+                            name: 'shared',
+                            test: /[\\/](shared|frontend[\\/]src)[\\/]/,
+                            minShareCount: 3,
+                            maxModuleSize: 12_000,
+                            priority: 1
+                        }
+                    ]
+                }
             }
         }
     },

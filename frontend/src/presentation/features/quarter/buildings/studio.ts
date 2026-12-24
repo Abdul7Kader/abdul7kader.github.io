@@ -1,8 +1,25 @@
 // KI-Videos: Studio mit großem Bildschirm auf dem Dach und Sendemast
-import { ellipse, fillEllipse, fillPolygon, fillRect, fillRoundedRect, setStroke, strokeLine, type Context } from '../../../canvas/shapes.ts';
+import {
+    ellipse,
+    fillEllipse,
+    fillPolygon,
+    fillRect,
+    fillRoundedRect,
+    setStroke,
+    strokeLine,
+    type Context
+} from '../../../canvas/shapes.ts';
 import { drawFacade, type QuarterBuilding } from './building.ts';
 
-const MAST = { x: 282, y: 92, guyRopes: [[-26, -40], [26, -36], [0, 44]] } as const;
+const MAST = {
+    x: 282,
+    y: 92,
+    guyRopes: [
+        [-26, -40],
+        [26, -36],
+        [0, 44]
+    ]
+} as const;
 const WAVES = { count: 3, speed: 20, gap: 12, reach: 36 };
 
 function drawMast(c: Context): void {

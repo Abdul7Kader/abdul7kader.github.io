@@ -1,8 +1,14 @@
 // Regeln des Fortschritts: welches Kapitel als nächstes kommt und wann sich das Finale öffnet.
 import { EXPLORABLE_CHAPTERS, FINALE, type ChapterId, type ExplorableChapterId } from '#shared/contracts/chapters.ts';
 
-export interface Answer { choice: number; right: boolean }
-export interface GameRecord { stars: number; best: number }
+export interface Answer {
+    choice: number;
+    right: boolean;
+}
+export interface GameRecord {
+    stars: number;
+    best: number;
+}
 
 export interface Progress {
     started: boolean;

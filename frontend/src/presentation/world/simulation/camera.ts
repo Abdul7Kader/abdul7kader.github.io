@@ -23,13 +23,16 @@ export const centerOn = ({ x, y }: Point, view: VisibleSize): Point => ({
 /** Bewegt die Kamera und meldet, ob sie noch unterwegs ist. */
 export function updateCamera({ camera, player, time, isPreview }: WorldState, view: VisibleSize, dt: number): boolean {
     const focus = isPreview
-        ? { x: WORLD.width / 2 + Math.cos(time * PREVIEW.speedX) * PREVIEW.radiusX, y: WORLD.height / 2 + Math.sin(time * PREVIEW.speedY) * PREVIEW.radiusY }
+        ? {
+              x: WORLD.width / 2 + Math.cos(time * PREVIEW.speedX) * PREVIEW.radiusX,
+              y: WORLD.height / 2 + Math.sin(time * PREVIEW.speedY) * PREVIEW.radiusY
+          }
         : { x: player.x, y: player.y - CAMERA.lookAhead };
     const target = centerOn(focus, view);
     const share = Math.min(1, dt * (isPreview ? CAMERA.previewLerp : CAMERA.followLerp));
     camera.x = lerp(camera.x, target.x, share);
     camera.y = lerp(camera.y, target.y, share);
     const isMoving = isPreview || Math.abs(camera.x - target.x) + Math.abs(camera.y - target.y) > SETTLED;
-    if (!isMoving) Object.assign(camera, target);   // einrasten, damit die vorgezeichnete Umgebung gültig bleibt
+    if (!isMoving) Object.assign(camera, target); // einrasten, damit die vorgezeichnete Umgebung gültig bleibt
     return isMoving;
 }

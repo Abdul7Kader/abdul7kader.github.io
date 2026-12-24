@@ -64,9 +64,14 @@ export function ProjectQuarter({ projects, animateConstruction, controls, onSele
     useEffect(() => {
         if (!canvas.current) return;
         const quarter = new QuarterView(canvas.current, {
-            plots: createPlots(shown), animateConstruction, still: device.prefersReducedMotion,
-            getTheme: theme.get, getTranslator: () => i18n.get().t,
-            onNearbyChange: setNearby, onFirstMove: () => setHintVisible(false), onZoomChange: setZoom
+            plots: createPlots(shown),
+            animateConstruction,
+            still: device.prefersReducedMotion,
+            getTheme: theme.get,
+            getTranslator: () => i18n.get().t,
+            onNearbyChange: setNearby,
+            onFirstMove: () => setHintVisible(false),
+            onZoomChange: setZoom
         });
         connectInput(canvas.current, quarter, onSelect);
         view.current = quarter;
@@ -84,18 +89,45 @@ export function ProjectQuarter({ projects, animateConstruction, controls, onSele
     return (
         <>
             <div class="pv-tools">
-                <button type="button" aria-label={t('worldmap.zoomOut')} disabled={!zoom.canZoomOut} onClick={() => view.current?.zoomBy(1 / ZOOM_STEP)}>−</button>
-                <button type="button" aria-label={t('worldmap.zoomAllLabel')} onClick={() => view.current?.showAll()}>{t('worldmap.zoomAll')}</button>
-                <button type="button" aria-label={t('worldmap.zoomIn')} disabled={!zoom.canZoomIn} onClick={() => view.current?.zoomBy(ZOOM_STEP)}>+</button>
+                <button
+                    type="button"
+                    aria-label={t('worldmap.zoomOut')}
+                    disabled={!zoom.canZoomOut}
+                    onClick={() => view.current?.zoomBy(1 / ZOOM_STEP)}
+                >
+                    −
+                </button>
+                <button type="button" aria-label={t('worldmap.zoomAllLabel')} onClick={() => view.current?.showAll()}>
+                    {t('worldmap.zoomAll')}
+                </button>
+                <button
+                    type="button"
+                    aria-label={t('worldmap.zoomIn')}
+                    disabled={!zoom.canZoomIn}
+                    onClick={() => view.current?.zoomBy(ZOOM_STEP)}
+                >
+                    +
+                </button>
             </div>
             <div class="pv-wrap">
                 <canvas
-                    ref={canvas} class="pv-cnv" tabIndex={0} role="application" aria-roledescription={t('projects.walkRole')} onKeyDown={selectOnEnter}
-                    aria-label={t('projects.quarterAria', { list: shown.map((project) => `${project.title} (${stageLabel(project)})`).join(', ') })}
+                    ref={canvas}
+                    class="pv-cnv"
+                    tabIndex={0}
+                    role="application"
+                    aria-roledescription={t('projects.walkRole')}
+                    onKeyDown={selectOnEnter}
+                    aria-label={t('projects.quarterAria', {
+                        list: shown.map((project) => `${project.title} (${stageLabel(project)})`).join(', ')
+                    })}
                 />
                 {nearby !== null && nearbyProject && <NearbyProject project={nearbyProject} onSelect={() => onSelect(nearby)} />}
                 {isHintVisible && !nearbyProject && (
-                    <p class="pv-hint">{t(device.hasTouch || window.innerWidth < NARROW_PX ? 'projects.walkHintShort' : 'projects.walkHint', { name: firstName })}</p>
+                    <p class="pv-hint">
+                        {t(device.hasTouch || window.innerWidth < NARROW_PX ? 'projects.walkHintShort' : 'projects.walkHint', {
+                            name: firstName
+                        })}
+                    </p>
                 )}
             </div>
         </>

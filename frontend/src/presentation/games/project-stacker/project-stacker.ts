@@ -35,6 +35,8 @@ class ProjectStacker implements MiniGame {
     private readonly round: Round;
     private readonly labels: Label[];
     private readonly tower: Block[];
+    /** Oberster Block des Turms */
+    private top: Block;
     private current: Block | null = null;
     private direction = 1;
     private speed = SPEED.start;
@@ -50,9 +52,15 @@ class ProjectStacker implements MiniGame {
         this.labels = chooseLabels(content);
         const total = this.labels.length;
         this.starScores = [Math.round(total * one), Math.round(total * two), Math.round(total * three)];
-        this.tower = [{
-            x: round.field.centerX - BLOCK.baseWidth / 2, width: BLOCK.baseWidth, label: round.t('games.projects.base'), kind: null, hue: HUES.base, bounce: 0
-        }];
+        this.top = {
+            x: round.field.centerX - BLOCK.baseWidth / 2,
+            width: BLOCK.baseWidth,
+            label: round.t('games.projects.base'),
+            kind: null,
+            hue: HUES.base,
+            bounce: 0
+        };
+        this.tower = [this.top];
     }
 
     get resultCount(): number {
@@ -128,10 +136,6 @@ class ProjectStacker implements MiniGame {
         round.drawHint(c, t('games.projects.hint'), field.centerX, 92);
     }
 
-    private get top(): Block {
-        return this.tower.at(-1) as Block;
-    }
-
     /** Oberkante eines Stockwerks ohne Kamerafahrt */
     private levelY(level: number): number {
         return this.round.field.height - GROUND - level * BLOCK_HEIGHT;
@@ -146,7 +150,12 @@ class ProjectStacker implements MiniGame {
         this.direction = level % 2 ? 1 : -1;
         this.speed = Math.min(SPEED.max, SPEED.start + level * SPEED.gain) * pace;
         this.current = {
-            x: (this.direction > 0 ? 30 : field.width - 30) - width / 2, width, label: label.text, kind: label.kind, hue: HUES[label.kind] + (level % 3) * 8, bounce: 0
+            x: (this.direction > 0 ? 30 : field.width - 30) - width / 2,
+            width,
+            label: label.text,
+            kind: label.kind,
+            hue: HUES[label.kind] + (level % 3) * 8,
+            bounce: 0
         };
     }
 
@@ -219,8 +228,13 @@ class ProjectStacker implements MiniGame {
         const { round, tower } = this;
         block.bounce = 1;
         tower.push(block);
+        this.top = block;
         round.effects.shake(3);
-        round.effects.burst(block.x + block.width / 2, y + BLOCK_HEIGHT, 10, ['#fff', '#e5e7eb'], 140, { gravity: 200, life: 0.4, size: 4 });
+        round.effects.burst(block.x + block.width / 2, y + BLOCK_HEIGHT, 10, ['#fff', '#e5e7eb'], 140, {
+            gravity: 200,
+            life: 0.4,
+            size: 4
+        });
         if (this.resultCount < this.labels.length) return;
         round.addPoints(POINTS.allDone, round.field.centerX, round.field.centerY - 40, round.t('games.projects.allDone'), GOLD);
         round.play('fanfare');

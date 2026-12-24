@@ -3,7 +3,8 @@ import { CHAPTERS } from '#shared/contracts/chapters.ts';
 import { expect, test } from './support/site.ts';
 
 /** Typische Wörter der deutschen Oberfläche. Eigennamen wie „Westfalen-Kolleg“ sind erlaubt. */
-const GERMAN = /\b(Kapitel|Lebenslauf|Weiter|Zurück|Schließen|Spielen|Nächstes|Sterne|entdeckt|Fakten|Länder|Sprachen|Freizeit|Ehrenamt|Nachricht|bereist|Heimat|Bestwert|Punkte|Minispiel|Betreten|Suchen|gesperrt|Fertig|Fundament|Bitte|Ihr|Ihre|Sie|und|oder|mit|für|seit|heute|aktuell|Unternehmen|Kenntnisse|Berufserfahrung|Bildungsweg)\b/g;
+const GERMAN =
+    /\b(Kapitel|Lebenslauf|Weiter|Zurück|Schließen|Spielen|Nächstes|Sterne|entdeckt|Fakten|Länder|Sprachen|Freizeit|Ehrenamt|Nachricht|bereist|Heimat|Bestwert|Punkte|Minispiel|Betreten|Suchen|gesperrt|Fertig|Fundament|Bitte|Ihr|Ihre|Sie|und|oder|mit|für|seit|heute|aktuell|Unternehmen|Kenntnisse|Berufserfahrung|Bildungsweg)\b/g;
 
 /** Sichtbarer Text samt Beschriftungen für Vorleseprogramme; Elemente mit eigener Sprachangabe zählen nicht. */
 const germanWords = async (root: Locator): Promise<string[]> => {

@@ -5,9 +5,31 @@ import { fillEllipse, fillRect, type Context } from '../../canvas/shapes.ts';
 import { BONUS, GOLD } from '../engine/colors.ts';
 import type { GameContent, GameDefinition, MiniGame } from '../engine/game.ts';
 import type { Round } from '../engine/round.ts';
-import { drawCloud, drawHills, drawHome, drawPassport, drawPlane, drawStamp, drawStorm, drawTray, type Cloud, type Stamp } from './drawing.ts';
+import {
+    drawCloud,
+    drawHills,
+    drawHome,
+    drawPassport,
+    drawPlane,
+    drawStamp,
+    drawStorm,
+    drawTray,
+    type Cloud,
+    type Stamp
+} from './drawing.ts';
 
-const FLIGHT = { startSpeed: 230, speedGain: 7, lift: -1150, gravity: 680, maxRise: -330, maxFall: 370, top: 96, bottomGap: 74, bounce: 0.3, idleSpeed: 80 };
+const FLIGHT = {
+    startSpeed: 230,
+    speedGain: 7,
+    lift: -1150,
+    gravity: 680,
+    maxRise: -330,
+    maxFall: 370,
+    top: 96,
+    bottomGap: 74,
+    bounce: 0.3,
+    idleSpeed: 80
+};
 const SPAWN = { first: 0.9, min: 0.62, max: 0.95, stormShare: 0.24, stormAfter: 1.5, passportShare: 0.07, trioShare: 0.45, trioGap: 64 };
 const PLANE = { x: 130, stormReach: 18, pickupReach: 27 };
 const POINTS = { home: 3, stamp: 1, passport: 5, nearMiss: 1 };
@@ -62,7 +84,10 @@ class StampJet implements MiniGame {
         // Das erste Ziel ist sicher erreichbar: die Ankunft in Deutschland, genau auf Flughöhe
         this.items = [this.createItem('home', field.width + 60, field.centerY, 40, round.t('games.arrival.home'))];
         this.clouds = Array.from({ length: CLOUDS }, (_, index) => ({
-            x: randomBetween(0, field.width), y: this.randomCloudHeight(), size: randomBetween(0.5, 1.2), isFar: index % 2 === 0
+            x: randomBetween(0, field.width),
+            y: this.randomCloudHeight(),
+            size: randomBetween(0.5, 1.2),
+            isFar: index % 2 === 0
         }));
     }
 
@@ -105,28 +130,67 @@ class StampJet implements MiniGame {
         const { round, plane, scroll } = this;
         const { field, isNight } = round;
         for (const cloud of this.clouds) if (cloud.isFar) drawCloud(c, cloud, isNight ? 0.18 : 0.55);
-        drawHills(c, field, { scroll: scroll * 0.25, offset: 1, amplitude: 26, base: field.height - 70, color: isNight ? '#4d6f4a' : '#9fd88a' });
-        drawHills(c, field, { scroll: scroll * 0.6, offset: 4, amplitude: 18, base: field.height - 40, color: isNight ? '#3e6a3c' : '#6fbf5a' });
+        drawHills(c, field, {
+            scroll: scroll * 0.25,
+            offset: 1,
+            amplitude: 26,
+            base: field.height - 70,
+            color: isNight ? '#4d6f4a' : '#9fd88a'
+        });
+        drawHills(c, field, {
+            scroll: scroll * 0.6,
+            offset: 4,
+            amplitude: 18,
+            base: field.height - 40,
+            color: isNight ? '#3e6a3c' : '#6fbf5a'
+        });
         for (const cloud of this.clouds) if (!cloud.isFar) drawCloud(c, cloud, isNight ? 0.3 : 0.9);
         for (const item of this.items) this.drawItem(c, item);
         drawTray(c, this.tray, field.height - 22);
         drawPlane(c, plane, plane.spin / HURT.spin);
-        round.drawHint(c, round.t(this.isRising ? 'games.arrival.rising' : 'games.arrival.hint'), plane.x + 70, plane.y - 40, { size: 16, align: 'left' });
+        round.drawHint(c, round.t(this.isRising ? 'games.arrival.rising' : 'games.arrival.hint'), plane.x + 70, plane.y - 40, {
+            size: 16,
+            align: 'left'
+        });
     }
 
     private drawItem(c: Context, item: Item): void {
         const { clock } = this.round;
         const { x, y } = item;
         switch (item.kind) {
-            case 'stamp': return drawStamp(c, item, y + Math.sin(clock * 3 + x * 0.02) * 3, this.labelScale);
-            case 'home': return drawHome(c, x, y, item.radius, item.name, clock);
-            case 'passport': return drawPassport(c, x, y, clock);
-            case 'storm': return drawStorm(c, x, y, item.zap > 0 || Math.sin(clock * 9 + item.phase) > 0.92);
+            case 'stamp': {
+                drawStamp(c, item, y + Math.sin(clock * 3 + x * 0.02) * 3, this.labelScale);
+                return;
+            }
+            case 'home': {
+                drawHome(c, x, y, item.radius, item.name, clock);
+                return;
+            }
+            case 'passport': {
+                drawPassport(c, x, y, clock);
+                return;
+            }
+            case 'storm': {
+                drawStorm(c, x, y, item.zap > 0 || Math.sin(clock * 9 + item.phase) > 0.92);
+                return;
+            }
         }
     }
 
     private createItem(kind: Item['kind'], x: number, y: number, radius: number, name = ''): Item {
-        return { kind, x, y, radius, name, hue: hueOf(name), rotation: randomBetween(-0.3, 0.3), phase: Math.random() * TAU, isGone: false, zap: 0, wasNear: false };
+        return {
+            kind,
+            x,
+            y,
+            radius,
+            name,
+            hue: hueOf(name),
+            rotation: randomBetween(-0.3, 0.3),
+            phase: Math.random() * TAU,
+            isGone: false,
+            zap: 0,
+            wasNear: false
+        };
     }
 
     private randomCloudHeight(): number {
@@ -156,7 +220,12 @@ class StampJet implements MiniGame {
             plane.velocity = -Math.abs(plane.velocity) * FLIGHT.bounce;
         }
         if (Math.random() < 0.6) {
-            round.effects.burst(plane.x - 46, plane.y + 2, 1, ['rgba(255,255,255,0.85)'], 40, { direction: Math.PI, gravity: -30, life: 0.5, size: this.isRising ? 7 : 4 });
+            round.effects.burst(plane.x - 46, plane.y + 2, 1, ['rgba(255,255,255,0.85)'], 40, {
+                direction: Math.PI,
+                gravity: -30,
+                life: 0.5,
+                size: this.isRising ? 7 : 4
+            });
         }
     }
 

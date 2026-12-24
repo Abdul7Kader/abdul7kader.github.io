@@ -1,7 +1,8 @@
 // Zugriff auf die eigene API. baseUrl ist nötig, weil auch Unterseiten (/links/) sie benutzen.
 import { API_PATHS } from '#shared/api.ts';
 import type { Activity } from '#shared/contracts/activity.ts';
-import type { MapData, MapView } from '#shared/contracts/map.ts';
+import type { MapData } from '#shared/contracts/map.ts';
+import type { MapView } from '#shared/map-views.ts';
 import type { Resume } from '#shared/contracts/resume.ts';
 import type { MapRepository, ResumeRepository } from '#application/ports.ts';
 import { fetchJson } from './http.ts';
@@ -18,7 +19,7 @@ export function createMapRepository(baseUrl: string): MapRepository {
             if (!map) {
                 map = fetchJson<MapData>(baseUrl + API_PATHS.map(view));
                 cache.set(view, map);
-                map.catch(() => cache.delete(view));   // nach einem Fehler darf es ein neuer Versuch richten
+                map.catch(() => cache.delete(view)); // nach einem Fehler darf es ein neuer Versuch richten
             }
             return map;
         }
@@ -26,4 +27,5 @@ export function createMapRepository(baseUrl: string): MapRepository {
 }
 
 /** Immer beim Server nachfragen: Die Zahlen ändern sich täglich unter derselben Adresse. */
-export const fetchActivity = (baseUrl: string): Promise<Activity> => fetchJson<Activity>(baseUrl + API_PATHS.activity, { cache: 'no-cache' });
+export const fetchActivity = (baseUrl: string): Promise<Activity> =>
+    fetchJson<Activity>(baseUrl + API_PATHS.activity, { cache: 'no-cache' });

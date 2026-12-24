@@ -9,8 +9,12 @@ const MAX_PIXEL_RATIO = 2;
 const DOT_RADIUS = 9;
 const PULSE = { seconds: 1.2, growth: 10 };
 const COLORS = {
-    veil: 'rgba(255, 255, 255, 0.12)', visitedFill: '#fff', visitedStroke: '#16a34a', viewport: 'rgba(11, 18, 40, 0.55)',
-    player: '#ff7a3d', playerHalo: 'rgba(255, 122, 61, 0.35)'
+    veil: 'rgba(255, 255, 255, 0.12)',
+    visitedFill: '#fff',
+    visitedStroke: '#16a34a',
+    viewport: 'rgba(11, 18, 40, 0.55)',
+    player: '#ff7a3d',
+    playerHalo: 'rgba(255, 122, 61, 0.35)'
 };
 
 export interface MinimapState {
@@ -52,14 +56,23 @@ export function createMinimapPainter(canvas: HTMLCanvasElement, world: World): (
         const ground = prepareBackground();
         if (!ground) return;
         const seconds = performance.now() / 1000;
-        const toMap = ({ x, y }: Point): Point => ({ x: (x * canvas.width) / WORLD.width / pixelRatio, y: (y * canvas.height) / WORLD.height / pixelRatio });
+        const toMap = ({ x, y }: Point): Point => ({
+            x: (x * canvas.width) / WORLD.width / pixelRatio,
+            y: (y * canvas.height) / WORLD.height / pixelRatio
+        });
 
         c.setTransform(1, 0, 0, 1, 0, 0);
         c.drawImage(ground, 0, 0);
         c.scale(pixelRatio, pixelRatio);
         for (const station of world.stations) {
             const center = toMap({ x: station.x + station.width / 2, y: station.base - station.height / 2 });
-            drawStation(c, center, station.id, visited.has(station.id), station.id === next ? (seconds % PULSE.seconds) / PULSE.seconds : null);
+            drawStation(
+                c,
+                center,
+                station.id,
+                visited.has(station.id),
+                station.id === next ? (seconds % PULSE.seconds) / PULSE.seconds : null
+            );
         }
         const view = world.getView();
         const corner = toMap(view);
@@ -75,7 +88,10 @@ function circle(c: Context, { x, y }: Point, radius: number): void {
 }
 
 function drawStation(c: Context, center: Point, chapter: ChapterId, isVisited: boolean, pulse: number | null): void {
-    const { colors: [color], emoji } = CHAPTER_APPEARANCE[chapter];
+    const {
+        colors: [color],
+        emoji
+    } = CHAPTER_APPEARANCE[chapter];
     if (pulse !== null) {
         c.strokeStyle = color;
         c.lineWidth = 2;

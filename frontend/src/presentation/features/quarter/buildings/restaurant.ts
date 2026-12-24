@@ -9,7 +9,12 @@ const TABLES = [
     { x: 246, y: 150, hasParasol: true },
     { x: 282, y: 186, hasParasol: false }
 ];
-const CHAIRS = [[-13, 0], [13, 0], [0, -13], [0, 13]] as const;
+const CHAIRS = [
+    [-13, 0],
+    [13, 0],
+    [0, -13],
+    [0, 13]
+] as const;
 const PARASOL = { radius: 17, segments: 8 };
 const FLOWERS = ['#f472b6', '#facc15', '#fb7185', '#a78bfa'];
 

@@ -2,14 +2,22 @@
 import type { Dictionary, ListKey, TextKey } from './text-keys.ts';
 
 export type TextParams = Record<string, string | number>;
-interface PluralForms { zero?: string; one?: string; other: string }
+interface PluralForms {
+    zero?: string;
+    one?: string;
+    other: string;
+}
 
 export interface Translator {
     (key: TextKey, params?: TextParams): string;
-    list<K extends ListKey>(key: K): ListValue<K>;
+    list: <K extends ListKey>(key: K) => ListValue<K>;
 }
 type ListValue<K extends ListKey> = K extends `${infer Group}.${infer Rest}`
-    ? Group extends keyof Dictionary ? (Rest extends keyof Dictionary[Group] ? Dictionary[Group][Rest] : never) : never
+    ? Group extends keyof Dictionary
+        ? Rest extends keyof Dictionary[Group]
+            ? Dictionary[Group][Rest]
+            : never
+        : never
     : never;
 
 const PLACEHOLDER = /\{(\w+)\}/g;

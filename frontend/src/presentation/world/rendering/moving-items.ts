@@ -60,7 +60,11 @@ export class MovingItems {
         const items: SceneItem[] = [{ depth: 0, box: LAKE_BOX, draw: (c) => drawLakeLife(c, ducks, time, palette.waves) }];
         if (nextStation && !isPreview) {
             const { x, y } = nextStation.door;
-            items.push({ depth: 0, box: offsetBox(DOOR_RING.box, x, y), draw: (c) => drawPulseRing(c, x, y - 4, palette.nextRing, time, { ...DOOR_RING, alpha: 1 }, 4) });
+            items.push({
+                depth: 0,
+                box: offsetBox(DOOR_RING.box, x, y),
+                draw: (c) => drawPulseRing(c, x, y - 4, palette.nextRing, time, { ...DOOR_RING, alpha: 1 }, 4)
+            });
         }
         const open = skillStars.filter(({ collected }) => !collected);
         return items.concat(open.map((star) => this.skillStar(star, info, zoom)));
@@ -71,12 +75,18 @@ export class MovingItems {
         const { time, residents, player, stations, plane } = this.state;
         const items: SceneItem[] = [
             ...residents.map((resident) => ({
-                depth: resident.y, box: offsetBox(PERSON_BOX, resident.x, resident.y), draw: (c: Context) => drawPerson(c, resident.x, resident.y, resident, time)
+                depth: resident.y,
+                box: offsetBox(PERSON_BOX, resident.x, resident.y),
+                draw: (c: Context) => drawPerson(c, resident.x, resident.y, resident, time)
             })),
             this.player(player, info),
             this.robot(),
             ...stations.flatMap((station) => this.stationDetails(station, info)),
-            { depth: FOUNTAIN.y + 30, box: offsetBox(FOUNTAIN_BOX, FOUNTAIN.x, FOUNTAIN.y), draw: (c) => drawFountain(c, FOUNTAIN.x, FOUNTAIN.y, FOUNTAIN.radius, time) }
+            {
+                depth: FOUNTAIN.y + 30,
+                box: offsetBox(FOUNTAIN_BOX, FOUNTAIN.x, FOUNTAIN.y),
+                draw: (c) => drawFountain(c, FOUNTAIN.x, FOUNTAIN.y, FOUNTAIN.radius, time)
+            }
         ];
         if (plane.flightTime === null) {
             const { x, y } = PROPS.parkedPlane;
@@ -118,7 +128,11 @@ export class MovingItems {
         const { robot, time } = this.state;
         const [left, top, right, bottom] = ROBOT_BOX;
         const box: Box = [left - DANCE_ROOM.side, top - DANCE_ROOM.above, right + DANCE_ROOM.side, bottom];
-        return { depth: robot.y, box: offsetBox(box, robot.x, robot.y), draw: (c) => drawRobot(c, robot.x + robot.sway, robot.y, time, robot.hop, robot.tilt) };
+        return {
+            depth: robot.y,
+            box: offsetBox(box, robot.x, robot.y),
+            draw: (c) => drawRobot(c, robot.x + robot.sway, robot.y, time, robot.hop, robot.tilt)
+        };
     }
 
     private stationDetails(station: Station, { still, isVisited }: SceneInfo): SceneItem[] {
@@ -138,7 +152,11 @@ export class MovingItems {
                 }
             });
         } else if (animation) {
-            items.push({ depth: station.base + JUST_IN_FRONT, box: animation.box(station), draw: (c) => animation.draw(c, station, time, still) });
+            items.push({
+                depth: station.base + JUST_IN_FRONT,
+                box: animation.box(station),
+                draw: (c) => animation.draw(c, station, time, still)
+            });
         }
         if (isVisited(station.id)) {
             const x = station.door.x + FLAG_OFFSET.x;

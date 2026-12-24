@@ -92,7 +92,10 @@ export class GameRunner {
 
     /** Größtes Feld im richtigen Seitenverhältnis, das auf die Bühne passt */
     private fit(): void {
-        const { canvas, round: { field } } = this;
+        const {
+            canvas,
+            round: { field }
+        } = this;
         const { width, height } = this.available;
         const cssWidth = Math.floor(Math.min(width, (height * field.width) / field.height));
         const cssHeight = Math.round((cssWidth * field.height) / field.width);
@@ -136,17 +139,25 @@ export class GameRunner {
     private listen(): void {
         const { signal } = this.listeners;
         const { canvas } = this;
-        canvas.addEventListener('pointerdown', (event) => {
-            event.preventDefault();
-            canvas.setPointerCapture(event.pointerId);
-            this.round.pointer.isDown = true;
-            this.round.movePointer(this.toField(event));
-            if (this.round.isPlaying) this.game.press?.(this.round.pointer);
-        }, { signal });
-        canvas.addEventListener('pointermove', (event) => {
-            this.round.movePointer(this.toField(event));
-            if (this.round.isPlaying) this.game.move?.(this.round.pointer);
-        }, { signal });
+        canvas.addEventListener(
+            'pointerdown',
+            (event) => {
+                event.preventDefault();
+                canvas.setPointerCapture(event.pointerId);
+                this.round.pointer.isDown = true;
+                this.round.movePointer(this.toField(event));
+                if (this.round.isPlaying) this.game.press?.(this.round.pointer);
+            },
+            { signal }
+        );
+        canvas.addEventListener(
+            'pointermove',
+            (event) => {
+                this.round.movePointer(this.toField(event));
+                if (this.round.isPlaying) this.game.move?.(this.round.pointer);
+            },
+            { signal }
+        );
         const release = () => {
             if (this.round.pointer.isDown && this.round.isPlaying) this.game.release?.();
             this.round.pointer.isDown = false;

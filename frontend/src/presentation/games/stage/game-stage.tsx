@@ -42,11 +42,20 @@ function useGameRunner(chapter: ExplorableChapterId, onFinish: (round: Round, ga
         void GAMES[chapter].load().then((definition) => {
             if (isCancelled || !canvas.current || !stage.current) return;
             runner.current = new GameRunner(canvas.current, stage.current, {
-                definition, content, onFinish, duration: GAMES[chapter].seconds,
+                definition,
+                content,
+                onFinish,
+                duration: GAMES[chapter].seconds,
                 environment: {
-                    t, language, hasTouch: device.hasTouch, still: device.prefersReducedMotion,
-                    isNight: () => theme.get() === 'dark', playSound: sound.play,
-                    vibrate: (milliseconds) => { if (!device.prefersReducedMotion) navigator.vibrate?.(milliseconds); }
+                    t,
+                    language,
+                    hasTouch: device.hasTouch,
+                    still: device.prefersReducedMotion,
+                    isNight: () => theme.get() === 'dark',
+                    playSound: sound.play,
+                    vibrate: (milliseconds) => {
+                        if (!device.prefersReducedMotion) device.vibrate(milliseconds);
+                    }
                 }
             });
             flow.registerGame(() => runner.current?.finish());
@@ -66,11 +75,11 @@ export function GameStage({ chapter, onDone }: GameStageProps) {
     const [isRunning, setRunning] = useState(false);
     const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
     const { canvas, stage, runner } = useGameRunner(chapter, (round, game) => {
-        const { score, stars, hits, missingToNextStar } = round.board;
+        const { score, stars, hits, missingToNextStar, notableBestCombo: bestCombo } = round.board;
         const previousBest = gameRecord(progress.get(), chapter).best;
         progress.recordGame(chapter, score, stars);
         timer.current = setTimeout(() => {
-            setOutcome({ score, stars, missingToNextStar, previousBest, count: game.resultCount ?? hits });
+            setOutcome({ score, stars, missingToNextStar, bestCombo, previousBest, count: game.resultCount ?? hits });
             setRunning(false);
         }, RESULT_DELAY_MS);
     });
@@ -109,7 +118,11 @@ export function GameStage({ chapter, onDone }: GameStageProps) {
                 <canvas class="arc-cnv" ref={canvas} />
                 {!isRunning && (
                     <div class="arc-ov show">
-                        {outcome ? <ResultCard chapter={chapter} outcome={outcome} onAgain={start} onNext={leave} /> : <IntroCard chapter={chapter} onStart={start} />}
+                        {outcome ? (
+                            <ResultCard chapter={chapter} outcome={outcome} onAgain={start} onNext={leave} />
+                        ) : (
+                            <IntroCard chapter={chapter} onStart={start} />
+                        )}
                     </div>
                 )}
             </div>

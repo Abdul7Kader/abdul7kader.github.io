@@ -2,7 +2,11 @@
 import type { ChapterId } from '#shared/contracts/chapters.ts';
 import type { IconName } from '../components/icon.tsx';
 
-export interface ChapterAppearance { colors: readonly [string, string]; icon: IconName; emoji: string }
+export interface ChapterAppearance {
+    colors: readonly [string, string];
+    icon: IconName;
+    emoji: string;
+}
 
 export const CHAPTER_APPEARANCE: Record<ChapterId, ChapterAppearance> = {
     arrival: { colors: ['#3a86ff', '#22b8e6'], icon: 'globe', emoji: '✈️' },

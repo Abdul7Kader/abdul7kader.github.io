@@ -18,7 +18,10 @@ export function FieldEditor({ field, value, onChange }: FieldEditorProps) {
 
     const edit = (text: string) => {
         setDraft(text);
-        if (isText) return onChange(text);
+        if (isText) {
+            onChange(text);
+            return;
+        }
         try {
             onChange(JSON.parse(text));
             setBroken(false);
@@ -29,7 +32,14 @@ export function FieldEditor({ field, value, onChange }: FieldEditorProps) {
     return (
         <label>
             {field.label}
-            <textarea class={isText ? '' : 'json'} rows={isText ? ROWS.text : ROWS.json} spellcheck={isText} aria-invalid={isBroken} value={draft} onInput={(event) => edit(event.currentTarget.value)} />
+            <textarea
+                class={isText ? '' : 'json'}
+                rows={isText ? ROWS.text : ROWS.json}
+                spellcheck={isText}
+                aria-invalid={isBroken}
+                value={draft}
+                onInput={(event) => edit(event.currentTarget.value)}
+            />
             {isBroken && <span class="error">Kein gültiges JSON – diese Änderung ist noch nicht übernommen.</span>}
         </label>
     );

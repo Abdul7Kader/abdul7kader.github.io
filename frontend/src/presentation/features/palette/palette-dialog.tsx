@@ -12,38 +12,98 @@ const optionId = (index: number) => `pal-option-${index}`;
 
 function Highlighted({ text, query }: { text: string; query: string }) {
     const [before, match, after] = splitAtMatch(text, query);
-    return <>{before}{match && <mark>{match}</mark>}{after}</>;
+    return (
+        <>
+            {before}
+            {match && <mark>{match}</mark>}
+            {after}
+        </>
+    );
 }
 
-interface EntryProps { entry: PaletteEntry; index: number; query: string; selected: boolean; onHover: () => void; onRun: () => void }
+interface EntryProps {
+    entry: PaletteEntry;
+    index: number;
+    query: string;
+    selected: boolean;
+    onHover: () => void;
+    onRun: () => void;
+}
 
 function Entry({ entry, index, query, selected, onHover, onRun }: EntryProps) {
     const element = useRef<HTMLLIElement>(null);
-    useEffect(() => { if (selected) element.current?.scrollIntoView({ block: 'nearest' }); }, [selected]);
+    useEffect(() => {
+        if (selected) element.current?.scrollIntoView({ block: 'nearest' });
+    }, [selected]);
     return (
-        <li id={optionId(index)} ref={element} class={`pal-item ${selected ? 'sel' : ''}`} role="option" aria-selected={selected} onMouseMove={onHover} onClick={onRun}>
+        <li
+            id={optionId(index)}
+            ref={element}
+            class={`pal-item ${selected ? 'sel' : ''}`}
+            role="option"
+            aria-selected={selected}
+            onMouseMove={onHover}
+            onClick={onRun}
+        >
             <span class="pi-ic">{entry.symbol}</span>
-            <span class="pi-t"><strong><Highlighted text={entry.title} query={query} /></strong><small>{entry.subtitle}</small></span>
+            <span class="pi-t">
+                <strong>
+                    <Highlighted text={entry.title} query={query} />
+                </strong>
+                <small>{entry.subtitle}</small>
+            </span>
             {entry.shortcut ? <kbd>{entry.shortcut}</kbd> : <span class="pi-k">↵</span>}
         </li>
     );
 }
 
-function Results({ entries, query, selected, onSelect, onRun }: { entries: PaletteEntry[]; query: string; selected: number; onSelect: (index: number) => void; onRun: (index: number) => void }) {
+function Results({
+    entries,
+    query,
+    selected,
+    onSelect,
+    onRun
+}: {
+    entries: PaletteEntry[];
+    query: string;
+    selected: number;
+    onSelect: (index: number) => void;
+    onRun: (index: number) => void;
+}) {
     const { t } = useI18n();
-    if (!entries.length) return <ul id={LIST_ID}><li class="pal-empty">{t('palette.empty', { q: query })}</li></ul>;
+    if (!entries.length)
+        return (
+            <ul id={LIST_ID}>
+                <li class="pal-empty">{t('palette.empty', { q: query })}</li>
+            </ul>
+        );
     return (
         <ul id={LIST_ID} role="listbox" aria-label={t('palette.aria')}>
             {entries.map((entry, index) => [
-                entry.group !== entries[index - 1]?.group && <li class="pal-group" role="presentation" key={`group-${index}`}>{t(`palette.group.${entry.group}`)}</li>,
-                <Entry key={entry.group + entry.title + entry.subtitle} entry={entry} index={index} query={query} selected={index === selected} onHover={() => onSelect(index)} onRun={() => onRun(index)} />
+                entry.group !== entries[index - 1]?.group && (
+                    <li class="pal-group" role="presentation" key={`group-${index}`}>
+                        {t(`palette.group.${entry.group}`)}
+                    </li>
+                ),
+                <Entry
+                    key={entry.group + entry.title + entry.subtitle}
+                    entry={entry}
+                    index={index}
+                    query={query}
+                    selected={index === selected}
+                    onHover={() => onSelect(index)}
+                    onRun={() => onRun(index)}
+                />
             ])}
         </ul>
     );
 }
 
 export function PaletteDialog() {
-    const { flow, services: { sound } } = useApp();
+    const {
+        flow,
+        services: { sound }
+    } = useApp();
     const { t } = useI18n();
     const allEntries = usePaletteEntries();
     const [query, setQuery] = useState('');
@@ -79,17 +139,37 @@ export function PaletteDialog() {
                 <label class="pal-input">
                     <span aria-hidden="true">🔎</span>
                     <input
-                        ref={input} id="pal-q" type="text" role="combobox" autoComplete="off" spellcheck={false} placeholder={t('palette.placeholder')} value={query}
-                        aria-expanded="true" aria-controls={LIST_ID} aria-activedescendant={entries.length ? optionId(selected) : undefined}
-                        onInput={(event) => { setQuery(event.currentTarget.value); setSelected(0); }} onKeyDown={onKeyDown}
+                        ref={input}
+                        id="pal-q"
+                        type="text"
+                        role="combobox"
+                        autoComplete="off"
+                        spellcheck={false}
+                        placeholder={t('palette.placeholder')}
+                        value={query}
+                        aria-expanded="true"
+                        aria-controls={LIST_ID}
+                        aria-activedescendant={entries.length ? optionId(selected) : undefined}
+                        onInput={(event) => {
+                            setQuery(event.currentTarget.value);
+                            setSelected(0);
+                        }}
+                        onKeyDown={onKeyDown}
                     />
                     <kbd>Esc</kbd>
                 </label>
                 <Results entries={entries} query={trimmed} selected={selected} onSelect={setSelected} onRun={run} />
                 <div class="pal-foot">
-                    <span><kbd>↑</kbd><kbd>↓</kbd> <span>{t('palette.select')}</span></span>
-                    <span><kbd>↵</kbd> <span>{t('palette.open')}</span></span>
-                    <span><kbd>M</kbd> <span>{t('palette.map')}</span> · <kbd>L</kbd> <span>{t('palette.cvShort')}</span></span>
+                    <span>
+                        <kbd>↑</kbd>
+                        <kbd>↓</kbd> <span>{t('palette.select')}</span>
+                    </span>
+                    <span>
+                        <kbd>↵</kbd> <span>{t('palette.open')}</span>
+                    </span>
+                    <span>
+                        <kbd>M</kbd> <span>{t('palette.map')}</span> · <kbd>L</kbd> <span>{t('palette.cvShort')}</span>
+                    </span>
                 </div>
             </div>
         </Dialog>

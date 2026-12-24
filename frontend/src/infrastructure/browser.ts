@@ -8,7 +8,11 @@ const MAX_PARAMETER_LENGTH = 40;
 export function readDevice(): Device {
     return {
         hasTouch: 'ontouchstart' in window || navigator.maxTouchPoints > 0,
-        prefersReducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches
+        prefersReducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+        // Safari und Firefox kennen navigator.vibrate nicht.
+        vibrate: (milliseconds) => {
+            if ('vibrate' in navigator) navigator.vibrate(milliseconds);
+        }
     };
 }
 

@@ -7,13 +7,17 @@ import { findBreakPoints, splitIntoPages } from './page-breaks.ts';
 import { readTextLines, toPdfCharacters, type TextLine } from './text-layer.ts';
 
 const MARGIN_PT = 30;
-const IMAGE_SCALE = 2;                // scharf auf hochauflösenden Bildschirmen, Datei bleibt klein
+const IMAGE_SCALE = 2; // scharf auf hochauflösenden Bildschirmen, Datei bleibt klein
 const JPEG_QUALITY = 0.92;
 const PAPER_COLOR = '#ffffff';
 const MIN_FONT_PT = 4;
-const BASELINE = 0.78;                // Grundlinie innerhalb der Zeilenhöhe
+const BASELINE = 0.78; // Grundlinie innerhalb der Zeilenhöhe
 
-interface PageArea { from: number; to: number; pointsPerPixel: number }
+interface PageArea {
+    from: number;
+    to: number;
+    pointsPerPixel: number;
+}
 
 /** Kopie in Druckbreite; steht außerhalb des Bildschirms und bekommt dort ihr endgültiges Layout */
 async function mountPrintCopy(element: HTMLElement): Promise<{ page: HTMLElement; remove: () => void }> {
@@ -31,7 +35,8 @@ function cropToJpeg(image: HTMLCanvasElement, { from, to }: PageArea, pixelRatio
     const part = document.createElement('canvas');
     part.width = image.width;
     part.height = Math.ceil((to - from) * pixelRatio);
-    const context = part.getContext('2d') as CanvasRenderingContext2D;
+    const context = part.getContext('2d');
+    if (!context) throw new Error('Canvas 2D wird nicht unterstützt');
     context.fillStyle = PAPER_COLOR;
     context.fillRect(0, 0, part.width, part.height);
     context.drawImage(image, 0, Math.floor(from * pixelRatio), image.width, part.height, 0, 0, image.width, part.height);
@@ -47,13 +52,11 @@ function addTextLayer(pdf: jsPDF, lines: readonly TextLine[], area: PageArea): v
         if (middle < from || middle >= to || !text.trim()) continue;
         pdf.setFontSize(Math.max(MIN_FONT_PT, line.fontSize * pointsPerPixel));
         const naturalWidth = pdf.getTextWidth(text);
-        const horizontalScale = naturalWidth ? (line.right - line.left) * pointsPerPixel / naturalWidth : 1;
-        pdf.text(
-            text,
-            MARGIN_PT + line.left * pointsPerPixel,
-            MARGIN_PT + (line.top - from + line.height * BASELINE) * pointsPerPixel,
-            { renderingMode: 'invisible', horizontalScale }
-        );
+        const horizontalScale = naturalWidth ? ((line.right - line.left) * pointsPerPixel) / naturalWidth : 1;
+        pdf.text(text, MARGIN_PT + line.left * pointsPerPixel, MARGIN_PT + (line.top - from + line.height * BASELINE) * pointsPerPixel, {
+            renderingMode: 'invisible',
+            horizontalScale
+        });
     }
 }
 
@@ -65,8 +68,11 @@ function addLinks(pdf: jsPDF, page: HTMLElement, area: PageArea): void {
         const top = box.top - origin.top;
         if (top < from || top >= to || !box.width) continue;
         pdf.link(
-            MARGIN_PT + (box.left - origin.left) * pointsPerPixel, MARGIN_PT + (top - from) * pointsPerPixel,
-            box.width * pointsPerPixel, box.height * pointsPerPixel, { url: link.href }
+            MARGIN_PT + (box.left - origin.left) * pointsPerPixel,
+            MARGIN_PT + (top - from) * pointsPerPixel,
+            box.width * pointsPerPixel,
+            box.height * pointsPerPixel,
+            { url: link.href }
         );
     }
 }
@@ -77,7 +83,13 @@ async function render(page: HTMLElement, info: PdfDocumentInfo): Promise<void> {
     const height = page.scrollHeight;
     const lines = readTextLines(page);
     const breakPoints = findBreakPoints(page);
-    const image = await html2canvas(page, { scale: IMAGE_SCALE, useCORS: true, backgroundColor: PAPER_COLOR, logging: false, windowWidth: width });
+    const image = await html2canvas(page, {
+        scale: IMAGE_SCALE,
+        useCORS: true,
+        backgroundColor: PAPER_COLOR,
+        logging: false,
+        windowWidth: width
+    });
 
     const pdf = new jsPDF({ unit: 'pt', format: 'a4', compress: true });
     const contentWidth = pdf.internal.pageSize.getWidth() - MARGIN_PT * 2;
@@ -86,7 +98,16 @@ async function render(page: HTMLElement, info: PdfDocumentInfo): Promise<void> {
     splitIntoPages(height, contentHeight / pointsPerPixel, breakPoints).forEach(([from, to], index) => {
         const area = { from, to, pointsPerPixel };
         if (index) pdf.addPage();
-        pdf.addImage(cropToJpeg(image, area, image.width / width), 'JPEG', MARGIN_PT, MARGIN_PT, contentWidth, (to - from) * pointsPerPixel, undefined, 'FAST');
+        pdf.addImage(
+            cropToJpeg(image, area, image.width / width),
+            'JPEG',
+            MARGIN_PT,
+            MARGIN_PT,
+            contentWidth,
+            (to - from) * pointsPerPixel,
+            undefined,
+            'FAST'
+        );
         addTextLayer(pdf, lines, area);
         addLinks(pdf, page, area);
     });

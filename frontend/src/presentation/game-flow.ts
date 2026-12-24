@@ -8,33 +8,39 @@ import { createWorld, type World } from './world/world.ts';
 
 const BUBBLE_MS = { robotGreeting: 5600, playerGreeting: 3800, locked: 4200, idleHint: 5200, dance: 4500 };
 const DELAY_MS = {
-    robotGreeting: 700, playerGreeting: 6600, allDiscovered: 400, collector: 300, backstage: 4800,
-    hintAfterFirstMove: 2500, walkAfterDialog: 200, idleHint: 22_000
+    robotGreeting: 700,
+    playerGreeting: 6600,
+    allDiscovered: 400,
+    collector: 300,
+    backstage: 4800,
+    hintAfterFirstMove: 2500,
+    walkAfterDialog: 200,
+    idleHint: 22_000
 };
 const LOCK_MESSAGE_GAP_MS = 2500;
 const GOLDEN_TOAST_MS = 4200;
 const CONFETTI = { firstVisit: 60, collector: 120 };
 
 export interface GameFlow {
-    start(): void;
+    start: () => void;
     /** Steuerungshinweis unten im Bild, bis sich die Spielfigur bewegt */
     controlsHint: ReadableStore<boolean>;
-    openStation(chapter: ChapterId, options?: { showFacts?: boolean }): void;
+    openStation: (chapter: ChapterId, options?: { showFacts?: boolean }) => void;
     /** Schließt das Kapitel; mit walkTo läuft die Spielfigur danach weiter. */
-    closeStation(walkTo?: ChapterId | null): void;
+    closeStation: (walkTo?: ChapterId | null) => void;
     /** Merkt das Kapitel als entdeckt und feiert den ersten Besuch. */
-    discover(chapter: ChapterId): void;
+    discover: (chapter: ChapterId) => void;
     /** Schließt alle Dialoge und läuft zum Kapitel. */
-    walkTo(chapter: ChapterId): void;
-    walkToNext(): void;
-    open<K extends DialogId>(dialog: K, params: DialogParams[K]): void;
-    close(dialog: DialogId): void;
-    enterNearby(): void;
-    foundAllSkills(): boolean;
+    walkTo: (chapter: ChapterId) => void;
+    walkToNext: () => void;
+    open: <K extends DialogId>(dialog: K, params: DialogParams[K]) => void;
+    close: (dialog: DialogId) => void;
+    enterNearby: () => void;
+    foundAllSkills: () => boolean;
     /** Meldet das laufende Minispiel an (null = keines mehr). */
-    registerGame(finish: (() => void) | null): void;
+    registerGame: (finish: (() => void) | null) => void;
     /** Beendet das laufende Minispiel vorzeitig (für die Tests). */
-    finishGame(): void;
+    finishGame: () => void;
 }
 
 export function createGameFlow(services: Services): { flow: GameFlow; world: World } {
@@ -50,7 +56,9 @@ export function createGameFlow(services: Services): { flow: GameFlow; world: Wor
         services,
         onEnterChapter: (chapter) => flow.openStation(chapter),
         onLockedChapter: sayLocked,
-        onFirstMove: () => { setTimeout(() => controlsHint.set(false), DELAY_MS.hintAfterFirstMove); },
+        onFirstMove: () => {
+            setTimeout(() => controlsHint.set(false), DELAY_MS.hintAfterFirstMove);
+        },
         onSkillCollected(collected, total) {
             sound.play('coin');
             progress.collectSkills(collected);
@@ -64,22 +72,39 @@ export function createGameFlow(services: Services): { flow: GameFlow; world: Wor
         if (now - lastLockMessage < LOCK_MESSAGE_GAP_MS) return;
         lastLockMessage = now;
         sound.play('bad');
-        world.sayRobot(text()('robot.locked', { total: CHAPTER_COUNT, n: CHAPTER_COUNT - discoveredCount(progress.get()) }), BUBBLE_MS.locked);
+        world.sayRobot(
+            text()('robot.locked', { total: CHAPTER_COUNT, n: CHAPTER_COUNT - discoveredCount(progress.get()) }),
+            BUBBLE_MS.locked
+        );
     }
 
     function celebrateCollector(): void {
         const t = text();
-        notifications.show({ icon: 'star', kicker: t('toast.collector'), title: t('toast.collectorTitle', { n: world.skillCount }), golden: true, durationMs: GOLDEN_TOAST_MS });
+        notifications.show({
+            icon: 'star',
+            kicker: t('toast.collector'),
+            title: t('toast.collectorTitle', { n: world.skillCount }),
+            golden: true,
+            durationMs: GOLDEN_TOAST_MS
+        });
         world.throwConfetti(CONFETTI.collector);
         world.celebrate();
         world.sayRobot(t('robot.dance'), BUBBLE_MS.dance);
         sound.play('fanfare');
-        setTimeout(() => { if (!dialogs.top()) dialogs.open('backstage', {}); }, DELAY_MS.backstage);
+        setTimeout(() => {
+            if (!dialogs.top()) dialogs.open('backstage', {});
+        }, DELAY_MS.backstage);
     }
 
     function announceAllDiscovered(): void {
         const t = text();
-        notifications.show({ icon: 'trophy', kicker: t('toast.allDone'), title: t('toast.allDoneTitle'), golden: true, durationMs: GOLDEN_TOAST_MS });
+        notifications.show({
+            icon: 'trophy',
+            kicker: t('toast.allDone'),
+            title: t('toast.allDoneTitle'),
+            golden: true,
+            durationMs: GOLDEN_TOAST_MS
+        });
         world.celebrate();
         sound.play('fanfare');
     }
@@ -89,7 +114,8 @@ export function createGameFlow(services: Services): { flow: GameFlow; world: Wor
         clearTimeout(idleTimer);
         if (!progress.get().started) return;
         idleTimer = setTimeout(() => {
-            if (!dialogs.top() && nextChapter(progress.get())) world.sayRobot(text()(device.hasTouch ? 'robot.idleTouch' : 'robot.idleKeys'), BUBBLE_MS.idleHint);
+            if (!dialogs.top() && nextChapter(progress.get()))
+                world.sayRobot(text()(device.hasTouch ? 'robot.idleTouch' : 'robot.idleKeys'), BUBBLE_MS.idleHint);
             restartIdleHint();
         }, DELAY_MS.idleHint);
     }
@@ -112,7 +138,10 @@ export function createGameFlow(services: Services): { flow: GameFlow; world: Wor
             restartIdleHint();
         },
         openStation(chapter, { showFacts } = {}) {
-            if (isLocked(progress.get(), chapter)) return sayLocked();
+            if (isLocked(progress.get(), chapter)) {
+                sayLocked();
+                return;
+            }
             dialogs.open('station', { chapter, showFacts });
             sound.play('open');
         },
@@ -152,7 +181,9 @@ export function createGameFlow(services: Services): { flow: GameFlow; world: Wor
             sound.play('click');
             world.enterChapter(nearby);
         },
-        registerGame(finish) { finishRunningGame = finish; },
+        registerGame(finish) {
+            finishRunningGame = finish;
+        },
         finishGame: () => finishRunningGame?.(),
         foundAllSkills: () => world.skillCount > 0 && progress.get().collectedSkills.length >= world.skillCount
     };
@@ -160,4 +191,3 @@ export function createGameFlow(services: Services): { flow: GameFlow; world: Wor
     for (const input of ['keydown', 'pointerdown']) window.addEventListener(input, restartIdleHint, { passive: true });
     return { flow, world };
 }
-

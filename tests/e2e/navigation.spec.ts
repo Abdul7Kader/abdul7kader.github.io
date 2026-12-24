@@ -7,7 +7,12 @@ test('Start mit der Eingabetaste, Kürzel in der Welt, Esc schließt', async ({ 
     await expect(site.page.locator('.cta-btn.primary')).toBeFocused();
     await keyboard.press('Enter');
     await expect(site.page.locator('#hud')).toBeVisible();
-    for (const [key, dialog] of [['m', 'journey'], ['l', 'cv'], ['/', 'palette'], ['Control+k', 'palette']] as const) {
+    for (const [key, dialog] of [
+        ['m', 'journey'],
+        ['l', 'cv'],
+        ['/', 'palette'],
+        ['Control+k', 'palette']
+    ] as const) {
         await keyboard.press(key);
         await expect(site.dialog(dialog)).toBeVisible();
         await keyboard.press('Escape');
@@ -58,7 +63,10 @@ test('„Hinter den Kulissen“ zeigt fünf Fakten', async ({ site }) => {
     await expect(site.page.locator('.bs-facts li')).toHaveCount(5);
 });
 
-for (const [address, dialog] of [['#lebenslauf', 'cv'], ['#kontakt', 'contact']] as const) {
+for (const [address, dialog] of [
+    ['#lebenslauf', 'cv'],
+    ['#kontakt', 'contact']
+] as const) {
     test(`Direktlink ${address}`, async ({ site }) => {
         await site.open({ hash: address });
         await expect(site.dialog(dialog)).toBeVisible();

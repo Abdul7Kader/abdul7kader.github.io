@@ -24,7 +24,7 @@ interface PropSprite {
     /** Umriss relativ zum Fußpunkt – für Bildgröße und Verdeckung */
     box: Box;
     /** Zeichnet mit dem Fußpunkt im Ursprung */
-    paint(c: Context, t: Translator): void;
+    paint: (c: Context, t: Translator) => void;
 }
 
 /** Lichtpunkt der Laterne (für den Nachtmodus) relativ zum Fußpunkt */

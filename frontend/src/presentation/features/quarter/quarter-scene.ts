@@ -4,7 +4,18 @@ import type { Project } from '#shared/contracts/resume.ts';
 import type { Translator } from '#application/i18n/translator.ts';
 import type { Point } from '#domain/math.ts';
 import { stageOf } from '#domain/resume/ratings.ts';
-import { createLayer, FONT, fillEllipse, fillRect, fillRoundedRect, roundedRect, setStroke, signText, strokeLine, type Context } from '../../canvas/shapes.ts';
+import {
+    createLayer,
+    FONT,
+    fillEllipse,
+    fillRect,
+    fillRoundedRect,
+    roundedRect,
+    setStroke,
+    signText,
+    strokeLine,
+    type Context
+} from '../../canvas/shapes.ts';
 import type { QuarterBuilding } from './buildings/building.ts';
 import { drawGlow, drawTree, drawVisitor } from './buildings/building.ts';
 import { QUARTER_BUILDINGS } from './buildings/index.ts';
@@ -86,7 +97,9 @@ function drawStreets(c: Context, palette: QuarterPalette): void {
 
 function drawTitle(c: Context, { title, area }: Plot, palette: QuarterPalette): void {
     const maxWidth = PLOT.width - TITLE.padding;
-    const setSize = (size: number) => { c.font = `800 ${size}px ${FONT}`; };
+    const setSize = (size: number) => {
+        c.font = `800 ${size}px ${FONT}`;
+    };
     setSize(TITLE.size);
     const size = Math.max(TITLE.minSize, Math.min(TITLE.size, (TITLE.size * maxWidth) / c.measureText(title).width));
     setSize(size);
@@ -151,7 +164,14 @@ function drawPlot(c: Context, plot: Plot, progress: number, palette: QuarterPale
 }
 
 /** Alles Unbewegte; wird einmal vorgezeichnet. progress: angezeigter Baufortschritt je Projekt */
-export function drawTown(c: Context, plots: readonly Plot[], progress: readonly number[], palette: QuarterPalette, t: Translator, resolution: number): void {
+export function drawTown(
+    c: Context,
+    plots: readonly Plot[],
+    progress: readonly number[],
+    palette: QuarterPalette,
+    t: Translator,
+    resolution: number
+): void {
     drawStreets(c, palette);
     plots.forEach((plot, index) => drawPlot(c, plot, progress[index] ?? 0, palette, t, resolution));
 }

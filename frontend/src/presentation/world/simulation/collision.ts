@@ -40,7 +40,9 @@ export function createCollisionTest(state: WorldState): CollisionTest {
     const hitsTree = (x: number, y: number, radius: number) =>
         state.trees.some(
             (tree) =>
-                Math.abs(tree.x - x) < TREE_REACH && Math.abs(tree.y - y) < TREE_REACH && distance(x, y, tree.x, tree.y) < tree.trunkRadius + radius
+                Math.abs(tree.x - x) < TREE_REACH &&
+                Math.abs(tree.y - y) < TREE_REACH &&
+                distance(x, y, tree.x, tree.y) < tree.trunkRadius + radius
         );
     const hitsProp = (x: number, y: number, radius: number) =>
         state.props.some((prop) => prop.solidRadius > 0 && distance(x, y, prop.x, prop.y) < prop.solidRadius + radius);

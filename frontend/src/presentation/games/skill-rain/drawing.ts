@@ -53,18 +53,37 @@ export function drawBug(c: Context, phase: number): void {
     fillEllipse(c, BUG.body, 0, 2, 13, 16);
     fillEllipse(c, BUG.dark, 0, -13, 8, 6);
     fillRect(c, BUG.dark, -1, -10, 2, 27);
-    for (const [x, y] of [[-6, -1], [6, 3], [-5, 9]] as const) fillEllipse(c, BUG.dark, x, y, 2.6, 2.6);
+    for (const [x, y] of [
+        [-6, -1],
+        [6, 3],
+        [-5, 9]
+    ] as const)
+        fillEllipse(c, BUG.dark, x, y, 2.6, 2.6);
     for (const x of [-3, 3]) fillEllipse(c, '#fff', x, -14, 1.8, 1.8);
 }
 
-export function drawPill(c: Context, { label, color, isGold }: { label: string; color: string; isGold: boolean }, width: number, rotation: number, clock: number): void {
+export function drawPill(
+    c: Context,
+    { label, color, isGold }: { label: string; color: string; isGold: boolean },
+    width: number,
+    rotation: number,
+    clock: number
+): void {
     const { height } = PILL;
     const left = -width / 2;
     const top = -height / 2;
     c.rotate(rotation);
     if (isGold) {
         const glow = `rgba(255,209,102,${0.45 + Math.sin(clock * 8) * 0.15})`;
-        fillRoundedRect(c, glow, left - GLOW_PADDING, top - GLOW_PADDING, width + GLOW_PADDING * 2, height + GLOW_PADDING * 2, height / 2 + GLOW_PADDING);
+        fillRoundedRect(
+            c,
+            glow,
+            left - GLOW_PADDING,
+            top - GLOW_PADDING,
+            width + GLOW_PADDING * 2,
+            height + GLOW_PADDING * 2,
+            height / 2 + GLOW_PADDING
+        );
     }
     fillRoundedRect(c, 'rgba(10,30,60,0.16)', left + 1, top + 4, width, height, height / 2);
     fillRoundedRect(c, isGold ? '#fff3cf' : '#fff', left, top, width, height, height / 2);

@@ -13,8 +13,15 @@ export function PreferenceButtons() {
         <div class="start-tools" role="group" aria-label={t('start.langGroup')}>
             {LANGUAGES.map((option) => (
                 <button
-                    type="button" key={option} class="seg-btn" lang={option} aria-pressed={option === language}
-                    onClick={() => { sound.play('click'); void i18n.setLanguage(option); }}
+                    type="button"
+                    key={option}
+                    class="seg-btn"
+                    lang={option}
+                    aria-pressed={option === language}
+                    onClick={() => {
+                        sound.play('click');
+                        void i18n.setLanguage(option);
+                    }}
                 >
                     {option.toUpperCase()}
                 </button>
@@ -22,8 +29,16 @@ export function PreferenceButtons() {
             <span class="seg-sep" aria-hidden="true" />
             {THEMES.map((option) => (
                 <button
-                    type="button" key={option} class="seg-btn icon" title={t(`theme.${option}`)} aria-label={t(`theme.${option}`)} aria-pressed={option === currentTheme}
-                    onClick={() => { sound.play('click'); theme.choose(option); }}
+                    type="button"
+                    key={option}
+                    class="seg-btn icon"
+                    title={t(`theme.${option}`)}
+                    aria-label={t(`theme.${option}`)}
+                    aria-pressed={option === currentTheme}
+                    onClick={() => {
+                        sound.play('click');
+                        theme.choose(option);
+                    }}
                 >
                     <Icon name={THEME_ICON[option]} />
                 </button>

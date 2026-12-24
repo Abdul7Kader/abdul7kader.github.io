@@ -46,19 +46,19 @@ export interface WorldOptions {
 
 export interface World {
     /** Startet die Welt in den Elementen der Seite. */
-    mount(elements: WorldElements): void;
+    mount: (elements: WorldElements) => void;
     /** Beendet die Vorschau; ab jetzt steuert der Besucher. */
-    begin(): void;
-    sayRobot(text: string, durationMs: number): void;
-    sayPlayer(text: string, durationMs: number): void;
-    throwConfetti(count: number): void;
+    begin: () => void;
+    sayRobot: (text: string, durationMs: number) => void;
+    sayPlayer: (text: string, durationMs: number) => void;
+    throwConfetti: (count: number) => void;
     /** Feuerwerk über der Spielfigur, der Roboter tanzt */
-    celebrate(): void;
-    walkToChapter(chapter: ChapterId): void;
+    celebrate: () => void;
+    walkToChapter: (chapter: ChapterId) => void;
     /** Läuft zu einem Punkt der Welt oder zum Kapitel, das dort in der Nähe steht (Minimap). */
-    walkNear(point: Point): void;
-    placePlayerAt(chapter: ChapterId): void;
-    enterChapter(chapter: ChapterId): void;
+    walkNear: (point: Point) => void;
+    placePlayerAt: (chapter: ChapterId) => void;
+    enterChapter: (chapter: ChapterId) => void;
     /** Kapitel, vor dessen Tür die Spielfigur steht */
     nearbyChapter: ReadableStore<ChapterId | null>;
     /** Zahl der Skill-Sterne in der Welt */
@@ -66,9 +66,9 @@ export interface World {
     stations: readonly Station[];
     player: Readonly<Point>;
     /** Sichtbarer Ausschnitt */
-    getView(): Point & { width: number; height: number };
-    getGround(): HTMLCanvasElement | null;
-    getFrameCount(): number;
+    getView: () => Point & { width: number; height: number };
+    getGround: () => HTMLCanvasElement | null;
+    getFrameCount: () => number;
 }
 
 export function createWorld({ services, onEnterChapter, onLockedChapter, onFirstMove, onSkillCollected }: WorldOptions): World {
@@ -78,7 +78,14 @@ export function createWorld({ services, onEnterChapter, onLockedChapter, onFirst
     const viewport = new Viewport();
     const isBlocked = createCollisionTest(state);
     const nearbyChapter = createStore<ChapterId | null>(null);
-    const loop = new FrameLoop({ pace: choosePace, draw: drawFrame, onOverload: () => { viewport.reduceQuality(); renderer?.resize(); } });
+    const loop = new FrameLoop({
+        pace: choosePace,
+        draw: drawFrame,
+        onOverload: () => {
+            viewport.reduceQuality();
+            renderer?.resize();
+        }
+    });
     const content = () => resume.get(i18n.get().language);
 
     let renderer: Renderer | undefined;
@@ -113,7 +120,7 @@ export function createWorld({ services, onEnterChapter, onLockedChapter, onFirst
     function choosePace(): Pace {
         if (state.isCovered) return 'stopped';
         if (state.isPreview) return 'preview';
-        const isBusy = state.player.moving || state.player.path !== null || input?.isSteering || particles.isLively || isCameraMoving;
+        const isBusy = [state.player.moving, state.player.path, input?.isSteering, particles.isLively, isCameraMoving].some(Boolean);
         return isBusy || performance.now() < awakeUntil ? 'smooth' : 'idle';
     }
 
@@ -131,14 +138,17 @@ export function createWorld({ services, onEnterChapter, onLockedChapter, onFirst
         const { language, t } = i18n.get();
         const current = progress.get();
         return {
-            t, activityLevels, company: current.company,
+            t,
+            activityLevels,
+            company: current.company,
             signVersion: `${language}|${current.company}|${activityLevels.join('')}`,
             palette: WORLD_PALETTES[theme.get()],
             nextStation: stationOf(nextChapter(current)),
             nearbyStation: stationOf(nearbyChapter.get()),
             isVisited: (chapter) => current.visited.has(chapter),
             isLocked: (chapter) => isLocked(current, chapter),
-            hasTouch: device.hasTouch, still: device.prefersReducedMotion
+            hasTouch: device.hasTouch,
+            still: device.prefersReducedMotion
         };
     }
 
@@ -165,7 +175,8 @@ export function createWorld({ services, onEnterChapter, onLockedChapter, onFirst
         const { x, y } = state.player;
         for (const station of state.stations) {
             const { roofTop } = buildingEdges(station);
-            const isBehind = y < station.base + FADE.front && y > roofTop && x > station.x - FADE.side && x < station.x + station.width + FADE.side;
+            const isBehind =
+                y < station.base + FADE.front && y > roofTop && x > station.x - FADE.side && x < station.x + station.width + FADE.side;
             station.fade = isBehind ? Math.min(1, station.fade + FADE.in) : Math.max(0, station.fade - FADE.out);
         }
     }
@@ -185,7 +196,10 @@ export function createWorld({ services, onEnterChapter, onLockedChapter, onFirst
             if (star.collected || distance(player.x, player.y - 10, star.x, star.y) >= SKILL_STARS.pickupRadius) continue;
             star.collected = true;
             particles.collect(star, `+ ${star.label}`);
-            onSkillCollected(skillStars.filter(({ collected }) => collected).map(({ label }) => label), skillStars.length);
+            onSkillCollected(
+                skillStars.filter(({ collected }) => collected).map(({ label }) => label),
+                skillStars.length
+            );
         }
     }
 
@@ -230,8 +244,10 @@ export function createWorld({ services, onEnterChapter, onLockedChapter, onFirst
 
     function stationAt({ x, y }: Point): Station | null {
         const isHit = (station: Station) =>
-            x > station.x - HIT_AREA.side && x < station.x + station.width + HIT_AREA.side &&
-            y > buildingEdges(station).roofTop - HIT_AREA.above && y < station.base + HIT_AREA.below;
+            x > station.x - HIT_AREA.side &&
+            x < station.x + station.width + HIT_AREA.side &&
+            y > buildingEdges(station).roofTop - HIT_AREA.above &&
+            y < station.base + HIT_AREA.below;
         return state.stations.find(isHit) ?? null;
     }
 
@@ -256,17 +272,30 @@ export function createWorld({ services, onEnterChapter, onLockedChapter, onFirst
             if (state.isCovered) input?.release();
             wake();
         });
-        i18n.subscribe(() => { updateTitles(); refreshSigns(); });
+        i18n.subscribe(() => {
+            updateTitles();
+            refreshSigns();
+        });
         progress.subscribe(refreshSigns);
-        theme.subscribe(() => { renderer?.refreshPalette(); loop.wake(); });
+        theme.subscribe(() => {
+            renderer?.refreshPalette();
+            loop.wake();
+        });
         void activity.load().then((report) => {
             if (!report) return;
             activityLevels = recentLevels(report.days, ACTIVITY_WEEKS);
             refreshSigns();
         });
         // Bis die Schrift da ist, zeichnet die Leinwand mit einer Ersatzschrift.
-        void document.fonts.load(SIGN_FONT).then(() => { renderer?.refreshText(); loop.wake(); });
-        window.addEventListener('resize', () => { viewport.measure(); renderer?.resize(); wake(); });
+        void document.fonts.load(SIGN_FONT).then(() => {
+            renderer?.refreshText();
+            loop.wake();
+        });
+        window.addEventListener('resize', () => {
+            viewport.measure();
+            renderer?.resize();
+            wake();
+        });
     }
 
     return {
@@ -279,7 +308,10 @@ export function createWorld({ services, onEnterChapter, onLockedChapter, onFirst
             input = new WorldInput(elements, {
                 isActive: isPlayable,
                 onActivity: () => wake(),
-                onEnter: () => { const chapter = nearbyChapter.get(); if (chapter) enterChapter(chapter); },
+                onEnter: () => {
+                    const chapter = nearbyChapter.get();
+                    if (chapter) enterChapter(chapter);
+                },
                 onTap: (screen) => walkToPoint(toWorld(screen)),
                 onHover(screen) {
                     const station = isPlayable() ? stationAt(toWorld(screen)) : null;
@@ -297,7 +329,9 @@ export function createWorld({ services, onEnterChapter, onLockedChapter, onFirst
         },
         sayRobot: (text, durationMs) => say(state.robot, text, durationMs),
         sayPlayer: (text, durationMs) => say(state.player, text, durationMs),
-        throwConfetti(count) { particles.confetti({ x: state.player.x, y: state.player.y - 60 }, count); },
+        throwConfetti(count) {
+            particles.confetti({ x: state.player.x, y: state.player.y - 60 }, count);
+        },
         celebrate() {
             particles.fireworks({ x: state.player.x, y: state.player.y + FIREWORK_BELOW_PLAYER });
             startDance(state);
@@ -305,7 +339,9 @@ export function createWorld({ services, onEnterChapter, onLockedChapter, onFirst
         },
         walkToChapter,
         walkNear(point) {
-            const near = state.stations.find((station) => distance(station.x + station.width / 2, station.base - station.height / 2, point.x, point.y) < MINIMAP_SNAP);
+            const near = state.stations.find(
+                (station) => distance(station.x + station.width / 2, station.base - station.height / 2, point.x, point.y) < MINIMAP_SNAP
+            );
             if (near) walkToChapter(near.id);
             else walkToPoint(point);
         },

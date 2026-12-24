@@ -3,14 +3,14 @@
 export type Unsubscribe = () => void;
 
 export interface ReadableStore<T> {
-    get(): T;
+    get: () => T;
     /** listener wird nach jeder Änderung aufgerufen */
-    subscribe(listener: (value: T) => void): Unsubscribe;
+    subscribe: (listener: (value: T) => void) => Unsubscribe;
 }
 
 export interface Store<T> extends ReadableStore<T> {
-    set(next: T): void;
-    update(change: (current: T) => T): void;
+    set: (next: T) => void;
+    update: (change: (current: T) => T) => void;
 }
 
 export function createStore<T>(initial: T): Store<T> {

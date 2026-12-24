@@ -19,17 +19,28 @@ export function detectLanguage(requested: string, storage: SettingsStorage, brow
     return candidates.find(isLanguage) ?? BASE_LANGUAGE;
 }
 
-export const otherLanguage = (language: Language): Language => LANGUAGES[(LANGUAGES.indexOf(language) + 1) % LANGUAGES.length] as Language;
+export const otherLanguage = (language: Language): Language =>
+    LANGUAGES[(LANGUAGES.indexOf(language) + 1) % LANGUAGES.length] ?? BASE_LANGUAGE;
 
-export interface I18nState { language: Language; locale: string; t: Translator }
+export interface I18nState {
+    language: Language;
+    locale: string;
+    t: Translator;
+}
 
-export interface I18n extends ReadableStore<I18nState> { setLanguage(language: Language): Promise<void> }
+export interface I18n extends ReadableStore<I18nState> {
+    setLanguage: (language: Language) => Promise<void>;
+}
 
 /**
  * beforeSwitch lädt, was die neue Sprache außerdem braucht (den Lebenslauf).
  * Gewechselt wird erst, wenn alles da ist – so ist nie eine halb übersetzte Seite zu sehen.
  */
-export async function createI18n(initial: Language, storage: SettingsStorage, beforeSwitch: (language: Language) => Promise<void>): Promise<I18n> {
+export async function createI18n(
+    initial: Language,
+    storage: SettingsStorage,
+    beforeSwitch: (language: Language) => Promise<void>
+): Promise<I18n> {
     const load = async (language: Language): Promise<I18nState> => {
         const [t] = await Promise.all([loadTranslator(language), beforeSwitch(language)]);
         return { language, locale: LOCALES[language], t };
@@ -43,7 +54,7 @@ export async function createI18n(initial: Language, storage: SettingsStorage, be
             latestRequest = language;
             if (language === store.get().language) return;
             const next = await load(language);
-            if (latestRequest !== language) return;   // inzwischen wurde noch einmal umgeschaltet
+            if (latestRequest !== language) return; // inzwischen wurde noch einmal umgeschaltet
             storage.save('language', language);
             store.set(next);
         }

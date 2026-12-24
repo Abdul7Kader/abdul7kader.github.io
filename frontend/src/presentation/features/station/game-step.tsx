@@ -8,7 +8,11 @@ export function GameStep({ chapter, onDone }: { chapter: ExplorableChapterId; on
     return (
         <>
             <GameStage chapter={chapter} onDone={onDone} />
-            <div class="mg-foot"><button type="button" class="linkbtn" onClick={() => onDone()}>{t('station.skipGame')}</button></div>
+            <div class="mg-foot">
+                <button type="button" class="linkbtn" onClick={() => onDone()}>
+                    {t('station.skipGame')}
+                </button>
+            </div>
         </>
     );
 }

@@ -2,7 +2,8 @@
 import type { ZodType } from 'zod';
 import { API_PATHS } from '#shared/api.ts';
 import { activitySchema } from '#shared/contracts/activity.ts';
-import { MAP_VIEWS, mapSchema } from '#shared/contracts/map.ts';
+import { mapSchema } from '#shared/contracts/map.ts';
+import { MAP_VIEWS } from '#shared/map-views.ts';
 import { resumeSchema, type Resume } from '#shared/contracts/resume.ts';
 import { BASE_LANGUAGE, LANGUAGES, type Language } from '#shared/languages.ts';
 import { mergeTranslation } from '../domain/merge-translation.ts';
@@ -23,11 +24,13 @@ function validate<T>(schema: ZodType<T>, document: unknown, source: string): T {
 
 async function loadResumes(database: DocumentStore): Promise<Record<Language, Resume>> {
     const base = await database.read(DOCUMENTS.resume(BASE_LANGUAGE));
-    const entries = await Promise.all(LANGUAGES.map(async (language) => {
-        const source = DOCUMENTS.resume(language);
-        const document = language === BASE_LANGUAGE ? base : mergeTranslation(base, await database.read(source));
-        return [language, validate(resumeSchema, document, source)] as const;
-    }));
+    const entries = await Promise.all(
+        LANGUAGES.map(async (language) => {
+            const source = DOCUMENTS.resume(language);
+            const document = language === BASE_LANGUAGE ? base : mergeTranslation(base, await database.read(source));
+            return [language, validate(resumeSchema, document, source)] as const;
+        })
+    );
     const resumes = Object.fromEntries(entries) as Record<Language, Resume>;
     for (const language of LANGUAGES) {
         const gaps = findTranslationGaps(resumes[BASE_LANGUAGE], resumes[language]);
@@ -41,7 +44,15 @@ export async function buildApi(database: DocumentStore): Promise<[path: string, 
     const [resumes, activity, maps] = await Promise.all([
         loadResumes(database),
         database.read(DOCUMENTS.activity).then((document) => validate(activitySchema, document, DOCUMENTS.activity)),
-        Promise.all(MAP_VIEWS.map(async (view) => [API_PATHS.map(view), validate(mapSchema, await database.read(DOCUMENTS.map(view)), DOCUMENTS.map(view))] as [string, unknown]))
+        Promise.all(
+            MAP_VIEWS.map(
+                async (view) =>
+                    [API_PATHS.map(view), validate(mapSchema, await database.read(DOCUMENTS.map(view)), DOCUMENTS.map(view))] as [
+                        string,
+                        unknown
+                    ]
+            )
+        )
     ]);
     return [
         ...LANGUAGES.map((language) => [API_PATHS.resume(language), resumes[language]] as [string, unknown]),

@@ -7,7 +7,10 @@ const TITLE_ID = 'contact-title';
 const CONFIRMATION_MS = 5200;
 
 export function ContactDialog({ question }: DialogParams['contact']) {
-    const { flow, services: { notifications, sound } } = useApp();
+    const {
+        flow,
+        services: { notifications, sound }
+    } = useApp();
     const { t } = useI18n();
     const close = () => flow.close('contact');
     const confirm = () => {
@@ -19,7 +22,9 @@ export function ContactDialog({ question }: DialogParams['contact']) {
         <Dialog id="contact" labelledBy={TITLE_ID} onBackdropClick={close}>
             <div class="panel narrow contact-panel">
                 <CloseButton onClick={close} />
-                <DialogHead kicker={t('contact.kicker')} title={t('contact.title')} titleId={TITLE_ID}>{t('contact.intro')}</DialogHead>
+                <DialogHead kicker={t('contact.kicker')} title={t('contact.title')} titleId={TITLE_ID}>
+                    {t('contact.intro')}
+                </DialogHead>
                 <ContactForm question={question} onSent={confirm} />
             </div>
         </Dialog>

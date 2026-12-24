@@ -7,7 +7,10 @@ const QUARTILES = [0.25, 0.5, 0.75];
 
 /** Liefert eine Funktion Anzahl → Stufe, passend zu den Tagen */
 export function createLevelScale(days: readonly ActivityDay[]): (count: number) => number {
-    const active = days.map(([, count]) => count).filter(Boolean).sort((a, b) => a - b);
+    const active = days
+        .map(([, count]) => count)
+        .filter(Boolean)
+        .sort((a, b) => a - b);
     const limits = QUARTILES.map((share) => active[Math.min(active.length - 1, Math.floor(share * active.length))] ?? 1);
     return (count) => (count ? 1 + limits.filter((limit) => count > limit).length : 0);
 }
@@ -23,5 +26,7 @@ export function toWeeks(days: readonly ActivityDay[]): (ActivityDay | null)[][] 
     if (!days[0]) return [];
     const leadingGaps = new Date(`${days[0][0]}T12:00:00`).getDay();
     const cells = [...Array<null>(leadingGaps).fill(null), ...days];
-    return Array.from({ length: Math.ceil(cells.length / DAYS_PER_WEEK) }, (_, week) => cells.slice(week * DAYS_PER_WEEK, (week + 1) * DAYS_PER_WEEK));
+    return Array.from({ length: Math.ceil(cells.length / DAYS_PER_WEEK) }, (_, week) =>
+        cells.slice(week * DAYS_PER_WEEK, (week + 1) * DAYS_PER_WEEK)
+    );
 }

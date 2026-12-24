@@ -22,7 +22,14 @@ export function AppShell() {
         <>
             <div class={isCovered ? 'is-covered' : ''} inert={isCovered}>
                 <WorldView />
-                {started && <><Hud /><Minimap paused={isCovered} /><Dock /><Hints /></>}
+                {started && (
+                    <>
+                        <Hud />
+                        <Minimap paused={isCovered} />
+                        <Dock />
+                        <Hints />
+                    </>
+                )}
                 {!started && !openDialogs.some(replacesStart) && <StartScreen />}
             </div>
             <DialogHost />

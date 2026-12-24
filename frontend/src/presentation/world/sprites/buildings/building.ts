@@ -16,13 +16,13 @@ export interface BuildingSprite {
     /** Platz um das Gebäude, den die Zeichnung zusätzlich braucht */
     padding: { left: number; right: number; top: number; bottom: number };
     /** Unbewegliche Teile – werden einmal in ein Bild gezeichnet */
-    paint(c: Context, station: StationLayout, signs: SignContent): void;
+    paint: (c: Context, station: StationLayout, signs: SignContent) => void;
     /** Leuchtendes – kommt nach der Nacht-Abdunklung und bleibt deshalb hell */
-    glow?(c: Context, station: StationLayout, signs: SignContent): void;
+    glow?: (c: Context, station: StationLayout, signs: SignContent) => void;
     /** Kleine bewegte Details, in jedem Bild gezeichnet; box begrenzt sie für die Verdeckung */
     animation?: {
-        box(station: StationLayout): Box;
-        draw(c: Context, station: StationLayout, time: number, still: boolean): void;
+        box: (station: StationLayout) => Box;
+        draw: (c: Context, station: StationLayout, time: number, still: boolean) => void;
     };
 }
 

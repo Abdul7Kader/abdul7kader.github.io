@@ -10,7 +10,15 @@ interface TextStyle {
     outline?: number;
 }
 
-export function drawText(c: Context, text: string, x: number, y: number, size: number, color: string, { align = 'center', weight = 800, outline = 0 }: TextStyle = {}): void {
+export function drawText(
+    c: Context,
+    text: string,
+    x: number,
+    y: number,
+    size: number,
+    color: string,
+    { align = 'center', weight = 800, outline = 0 }: TextStyle = {}
+): void {
     c.font = `${weight} ${size}px ${FONT}`;
     c.textAlign = align;
     c.textBaseline = 'middle';

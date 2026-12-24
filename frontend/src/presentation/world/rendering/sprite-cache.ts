@@ -38,7 +38,13 @@ export class SpriteCache {
     draw(c: Context, source: SpriteSource, x: number, y: number): void {
         const { scale } = this.viewport;
         const { canvas, left, top } = this.get(source, scale);
-        c.drawImage(canvas, Math.round((x + left) * scale) / scale, Math.round((y + top) * scale) / scale, canvas.width / scale, canvas.height / scale);
+        c.drawImage(
+            canvas,
+            Math.round((x + left) * scale) / scale,
+            Math.round((y + top) * scale) / scale,
+            canvas.width / scale,
+            canvas.height / scale
+        );
     }
 
     private get({ key, box, paint, version = '' }: SpriteSource, scale: number): Sprite {

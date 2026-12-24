@@ -14,7 +14,9 @@
 @import './animations.css';
 @import './responsive.css';
 @import './print.css';
-@import './components.css';
+@import './icons.css';
+@import './volunteering.css';
+@import './project-quarter.css';
 @import './worldmap.css';
 @import './contact.css';
 @import './pdf.css';

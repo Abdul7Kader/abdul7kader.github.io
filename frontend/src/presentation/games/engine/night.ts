@@ -6,7 +6,11 @@ import type { Field } from './field.ts';
 const SHADE = 'rgb(118,132,190)';
 const STARS = { count: 46, skyShare: 0.62, small: 1.6, large: 2.6 };
 const MOON = { radius: 26, glowRadius: 52, color: '#f6f1dc', glow: 'rgba(246,241,220,0.16)', crater: 'rgba(170,165,140,0.35)' };
-const CRATERS = [[-8, -6, 5], [7, 4, 6], [-3, 10, 3.5]] as const;
+const CRATERS = [
+    [-8, -6, 5],
+    [7, 4, 6],
+    [-3, 10, 3.5]
+] as const;
 
 export function shadeBackground(c: Context, { width, height }: Field): void {
     c.save();

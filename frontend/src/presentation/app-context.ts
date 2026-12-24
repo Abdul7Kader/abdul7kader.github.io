@@ -9,7 +9,11 @@ import type { ReadableStore } from '#application/store.ts';
 import type { GameFlow } from './game-flow.ts';
 import type { World } from './world/world.ts';
 
-export interface App { services: Services; world: World; flow: GameFlow }
+export interface App {
+    services: Services;
+    world: World;
+    flow: GameFlow;
+}
 
 export const AppContext = createContext<App | null>(null);
 

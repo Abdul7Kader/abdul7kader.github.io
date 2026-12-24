@@ -10,6 +10,7 @@ export class Scoreboard {
     score = 0;
     hits = 0;
     combo = 0;
+    bestCombo = 0;
     pace = 1;
     /** Punkte je Stern */
     starScores: readonly number[] = [];
@@ -20,6 +21,10 @@ export class Scoreboard {
     /** Ist die Combo so lang, dass ihr Verlust eine Meldung wert ist? */
     get hasNotableCombo(): boolean {
         return this.combo >= HITS_PER_MULTIPLIER;
+    }
+    /** Längste Combo der Partie; 0, wenn sie nicht der Rede wert war */
+    get notableBestCombo(): number {
+        return this.bestCombo >= HITS_PER_MULTIPLIER ? this.bestCombo : 0;
     }
     get stars(): number {
         return this.starScores.filter((needed) => this.score >= needed).length;
@@ -38,6 +43,7 @@ export class Scoreboard {
 
     countHit(): void {
         this.combo++;
+        this.bestCombo = Math.max(this.bestCombo, this.combo);
         this.hits++;
         this.pace = Math.min(PACE.max, this.pace + PACE.perHit);
     }

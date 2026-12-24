@@ -22,10 +22,16 @@ const icon = z.enum(CONTENT_ICONS);
 
 const questionSchema = z
     .strictObject({ question: text, options: z.array(text).min(2).max(4), right: z.int().nonnegative(), reveal: text })
-    .refine((ask) => ask.right < ask.options.length, { message: 'right zeigt auf keine vorhandene Antwort', path: ['right'] });
+    .refine((ask) => ask.right < ask.options.length, { error: 'right zeigt auf keine vorhandene Antwort', path: ['right'] });
 
 const chapterSchema = z.strictObject({
-    title: text, era: text, badge: text, story: text, ask: questionSchema.optional(), value: text.optional(), teaser: text.optional()
+    title: text,
+    era: text,
+    badge: text,
+    story: text,
+    ask: questionSchema.optional(),
+    value: text.optional(),
+    teaser: text.optional()
 });
 const finaleSchema = z.strictObject({ title: text, era: text, story: text, teaser: text.optional(), questions: z.array(text) });
 
@@ -45,32 +51,61 @@ export const resumeSchema = z.strictObject({
     aiSkills: z.array(z.strictObject({ name: text, text })),
     facts: z.array(text),
     stations: z.strictObject({
-        ...(Object.fromEntries(EXPLORABLE_CHAPTERS.map((id) => [id, chapterSchema])) as Record<(typeof EXPLORABLE_CHAPTERS)[number], typeof chapterSchema>),
+        ...(Object.fromEntries(EXPLORABLE_CHAPTERS.map((id) => [id, chapterSchema])) as Record<
+            (typeof EXPLORABLE_CHAPTERS)[number],
+            typeof chapterSchema
+        >),
         [FINALE]: finaleSchema
     }),
     hobbies: z.array(z.strictObject({ name: text, icon })),
     volunteer: z.array(z.strictObject({ date: text, title: text, role: text, icon, text })),
     extras: z.array(z.strictObject({ name: text, text })),
-    education: z.array(z.strictObject({ period: periodSchema, title: text, institution: text, graduation: text.optional(), bullets: z.array(text).optional(), languageCourse: z.boolean().optional() })),
+    education: z.array(
+        z.strictObject({
+            period: periodSchema,
+            title: text,
+            institution: text,
+            graduation: text.optional(),
+            bullets: z.array(text).optional(),
+            languageCourse: z.boolean().optional()
+        })
+    ),
     travels: z.strictObject({
         /** Heimatländer, einzeln und als Beschriftung */
-        home: z.array(text), homeLabel: text,
+        home: z.array(text),
+        homeLabel: text,
         arrival: z.strictObject({ date: text, label: text }),
         visited: z.array(text)
     }),
     skills: z.array(z.strictObject({ name: text, items: z.array(text), strongest: z.array(text), note: optionalText })),
     languages: z.array(z.strictObject({ name: text, level: text, cefr: z.enum(LANGUAGE_LEVELS) })),
-    experience: z.array(z.strictObject({
-        period: periodSchema, role: text, company: text, location: text, bullets: z.array(text).optional(),
-        /** Hinweis unter der Stelle, z. B. „100 % ohne KI-Werkzeuge“ */
-        badge: text.optional(), note: text.optional(),
-        /** eigenes Unternehmen · zählt als Softwareentwicklung (für „seit X Jahren Entwickler“) */
-        founder: z.boolean().optional(), development: z.boolean().optional()
-    })),
-    projects: z.array(z.strictObject({
-        title: text, tag: text, tech: optionalText, detail: text, stage: text.optional(), link: optionalText,
-        progress: z.number().min(0).max(MAX_PROGRESS_PERCENT), building: z.enum(BUILDING_TYPES)
-    })),
+    experience: z.array(
+        z.strictObject({
+            period: periodSchema,
+            role: text,
+            company: text,
+            location: text,
+            bullets: z.array(text).optional(),
+            /** Hinweis unter der Stelle, z. B. „100 % ohne KI-Werkzeuge“ */
+            badge: text.optional(),
+            note: text.optional(),
+            /** eigenes Unternehmen · zählt als Softwareentwicklung (für „seit X Jahren Entwickler“) */
+            founder: z.boolean().optional(),
+            development: z.boolean().optional()
+        })
+    ),
+    projects: z.array(
+        z.strictObject({
+            title: text,
+            tag: text,
+            tech: optionalText,
+            detail: text,
+            stage: text.optional(),
+            link: optionalText,
+            progress: z.number().min(0).max(MAX_PROGRESS_PERCENT),
+            building: z.enum(BUILDING_TYPES)
+        })
+    ),
     links: z.array(z.strictObject({ title: text, note: text, url: optionalText, icon })),
     traits: z.array(text),
     profileImage: text,

@@ -18,7 +18,9 @@ export function WorldView() {
             <canvas id="world" ref={canvas} role="img" aria-label={t('hud.worldAria')} />
             <div id="vignette" aria-hidden="true" />
             <div id="bubbles" ref={bubbles} aria-hidden="true" />
-            <div id="joystick" ref={joystick} class="hidden"><div id="joystick-knob" ref={knob} /></div>
+            <div id="joystick" ref={joystick} class="hidden">
+                <div id="joystick-knob" ref={knob} />
+            </div>
         </>
     );
 }

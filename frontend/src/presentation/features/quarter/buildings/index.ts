@@ -7,4 +7,11 @@ import { shop } from './shop.ts';
 import { stadium } from './stadium.ts';
 import { studio } from './studio.ts';
 
-export const QUARTER_BUILDINGS: Record<BuildingType, QuarterBuilding> = { shop, studio, refinery, stadium, restaurant, drivingschool: drivingSchool };
+export const QUARTER_BUILDINGS: Record<BuildingType, QuarterBuilding> = {
+    shop,
+    studio,
+    refinery,
+    stadium,
+    restaurant,
+    drivingschool: drivingSchool
+};

@@ -15,7 +15,7 @@ export function useCardTilt({ hasTouch, prefersReducedMotion }: Device) {
     if (hasTouch || prefersReducedMotion) return { cardRef };
     return {
         cardRef,
-        onPointerMove(event: PointerEvent) {
+        onPointerMove: (event: PointerEvent) => {
             const box = cardRef.current?.getBoundingClientRect();
             if (!box) return;
             const x = (event.clientX - box.left) / box.width;

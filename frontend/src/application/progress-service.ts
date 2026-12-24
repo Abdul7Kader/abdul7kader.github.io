@@ -7,18 +7,23 @@ const MAX_COMPANY_LENGTH = 40;
 const cleanCompany = (name: string): string => name.trim().slice(0, MAX_COMPANY_LENGTH);
 
 export interface ProgressService extends ReadableStore<Progress> {
-    start(): void;
-    setCompany(name: string): void;
-    answer(chapter: ExplorableChapterId, choice: number, right: boolean): void;
-    recordGame(chapter: ExplorableChapterId, score: number, stars: number): GameRecord;
-    collectSkills(names: readonly string[]): void;
+    start: () => void;
+    setCompany: (name: string) => void;
+    answer: (chapter: ExplorableChapterId, choice: number, right: boolean) => void;
+    recordGame: (chapter: ExplorableChapterId, score: number, stars: number) => GameRecord;
+    collectSkills: (names: readonly string[]) => void;
     /** Meldet zurück, ob damit gerade das letzte Kapitel vor dem Finale entdeckt wurde. */
-    visit(chapter: ChapterId): { completedAll: boolean };
+    visit: (chapter: ChapterId) => { completedAll: boolean };
 }
 
 export function createProgressService(company: string): ProgressService {
     const store = createStore<Progress>({
-        started: false, visited: new Set(), answers: {}, records: {}, collectedSkills: [], company: cleanCompany(company)
+        started: false,
+        visited: new Set(),
+        answers: {},
+        records: {},
+        collectedSkills: [],
+        company: cleanCompany(company)
     });
     const patch = (change: Partial<Progress>) => store.update((progress) => ({ ...progress, ...change }));
     return {

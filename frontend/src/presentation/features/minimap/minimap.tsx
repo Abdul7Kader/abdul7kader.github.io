@@ -9,7 +9,10 @@ import { createMinimapPainter } from './draw-minimap.ts';
 const REDRAW_MS = 200;
 
 export function Minimap({ paused }: { paused: boolean }) {
-    const { services: { progress, sound }, world } = useApp();
+    const {
+        services: { progress, sound },
+        world
+    } = useApp();
     const { t } = useI18n();
     const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -30,5 +33,9 @@ export function Minimap({ paused }: { paused: boolean }) {
     };
 
     // Reine Zusatzhilfe für Maus und Finger; mit der Tastatur führt „M“ zur Kapitelübersicht.
-    return <aside id="minimap" class="glass" title={t('hud.minimap')} onClick={walkTo}><canvas id="minimap-cnv" ref={canvas} /></aside>;
+    return (
+        <aside id="minimap" class="glass" title={t('hud.minimap')} onClick={walkTo}>
+            <canvas id="minimap-cnv" ref={canvas} />
+        </aside>
+    );
 }

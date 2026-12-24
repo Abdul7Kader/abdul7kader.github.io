@@ -79,7 +79,15 @@ export function drawReport(c: Context, { x, y }: Point, age: number, life: numbe
     c.restore();
 }
 
-function drawSlot(c: Context, { label, icon, color }: Card, x: number, y: number, state: 'done' | 'next' | 'open', clock: number, t: Translator): void {
+function drawSlot(
+    c: Context,
+    { label, icon, color }: Card,
+    x: number,
+    y: number,
+    state: 'done' | 'next' | 'open',
+    clock: number,
+    t: Translator
+): void {
     const { width, height } = SLOT;
     const isDone = state === 'done';
     c.globalAlpha = state === 'open' ? 0.45 : 1;

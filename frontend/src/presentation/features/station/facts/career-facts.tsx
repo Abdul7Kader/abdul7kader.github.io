@@ -7,7 +7,17 @@ export function CareerFacts() {
     const i18n = useI18n();
     const { t } = i18n;
     const entries = useResume().profile.experience.map((job) => ({
-        date: formatPeriod(job.period, i18n), title: job.role, subtitle: formatEmployer(job), current: isCurrent(job.period), badge: job.badge, bullets: job.bullets
+        date: formatPeriod(job.period, i18n),
+        title: job.role,
+        subtitle: formatEmployer(job),
+        current: isCurrent(job.period),
+        badge: job.badge,
+        bullets: job.bullets
     }));
-    return <><h3>{t('facts.experience')}</h3><Timeline entries={entries} currentLabel={t('facts.current')} /></>;
+    return (
+        <>
+            <h3>{t('facts.experience')}</h3>
+            <Timeline entries={entries} currentLabel={t('facts.current')} />
+        </>
+    );
 }

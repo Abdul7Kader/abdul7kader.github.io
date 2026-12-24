@@ -1,5 +1,5 @@
 // Wo die Dokumente innerhalb von database/ liegen.
-import type { MapView } from '#shared/contracts/map.ts';
+import type { MapView } from '#shared/map-views.ts';
 import type { Language } from '#shared/languages.ts';
 
 export const DOCUMENTS = {

@@ -37,7 +37,12 @@ export interface BankItem {
     offset: number;
 }
 
-export function drawRiver(c: Context, { centerX, width, height, tallness }: Field, lanes: readonly [number, number, number], scroll: number): void {
+export function drawRiver(
+    c: Context,
+    { centerX, width, height, tallness }: Field,
+    lanes: readonly [number, number, number],
+    scroll: number
+): void {
     const left = centerX - RIVER.halfWidth;
     const right = centerX + RIVER.halfWidth;
     const water = c.createLinearGradient(left, 0, right, 0);

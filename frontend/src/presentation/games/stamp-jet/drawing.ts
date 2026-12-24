@@ -50,7 +50,11 @@ export function drawHills(c: Context, { width, height }: Field, { scroll, offset
 }
 
 /** spin: 1 → 0, eine volle Drehung nach einem Blitz */
-export function drawPlane(c: Context, { x, y, velocity, invulnerable }: { x: number; y: number; velocity: number; invulnerable: number }, spin: number): void {
+export function drawPlane(
+    c: Context,
+    { x, y, velocity, invulnerable }: { x: number; y: number; velocity: number; invulnerable: number },
+    spin: number
+): void {
     c.save();
     c.translate(x, y);
     c.rotate(velocity * 0.0013 + (spin > 0 ? (1 - spin) * TAU : 0));

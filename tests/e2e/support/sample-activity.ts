@@ -32,6 +32,13 @@ export function sampleActivity(): Activity {
             privateCommits: { total: 1210, months3: 150, months6: 301, months12: 640 },
             repos: { public: 6, private: 9 }
         },
-        commits: [{ repo: 'Abdul7Kader/abdul7kader.github.io', message: 'Beispiel-Commit', date: hoursAgo(2), url: 'https://github.com/Abdul7Kader' }]
+        commits: [
+            {
+                repo: 'Abdul7Kader/abdul7kader.github.io',
+                message: 'Beispiel-Commit',
+                date: hoursAgo(2),
+                url: 'https://github.com/Abdul7Kader'
+            }
+        ]
     };
 }

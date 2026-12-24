@@ -136,11 +136,16 @@ export class QuarterView {
     private get corner(): Point {
         const along = (center: number, visible: number, total: number) =>
             visible >= total ? (total - visible) / 2 : clamp(center - visible / 2, 0, total - visible);
-        return { x: along(this.camera.x, this.width / this.scale, TOWN.width), y: along(this.camera.y, this.height / this.scale, TOWN.height) };
+        return {
+            x: along(this.camera.x, this.width / this.scale, TOWN.width),
+            y: along(this.camera.y, this.height / this.scale, TOWN.height)
+        };
     }
 
     private observe(): { disconnect: () => void }[] {
-        const resizeObserver = new ResizeObserver(() => { if (this.canvas.parentElement?.clientWidth !== this.width) this.resize(); });
+        const resizeObserver = new ResizeObserver(() => {
+            if (this.canvas.parentElement?.clientWidth !== this.width) this.resize();
+        });
         if (this.canvas.parentElement) resizeObserver.observe(this.canvas.parentElement);
         const visibility = new IntersectionObserver(([entry]) => {
             this.isVisible = entry?.isIntersecting ?? true;

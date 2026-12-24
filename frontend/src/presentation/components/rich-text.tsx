@@ -10,5 +10,11 @@ export function TextWithKeys({ text }: { text: string }) {
 /** Setzt ein Element an die Stelle eines Platzhalters, z. B. den hervorgehobenen Namen in „Hallo, ich bin {name}.“ */
 export function TextWithElement({ text, placeholder, children }: { text: string; placeholder: string; children: ComponentChildren }) {
     const [before, after] = text.split(placeholder);
-    return <>{before}{children}{after}</>;
+    return (
+        <>
+            {before}
+            {children}
+            {after}
+        </>
+    );
 }

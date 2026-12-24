@@ -23,12 +23,25 @@ export function drawBomb(c: Context, clock: number): void {
     fillEllipse(c, '#ff6b35', 15, -31, 2.5, 2.5);
 }
 
-export function drawWord(c: Context, { text, language, isGold }: { text: string; language: WordLanguage; isGold: boolean }, width: number, clock: number): void {
+export function drawWord(
+    c: Context,
+    { text, language, isGold }: { text: string; language: WordLanguage; isGold: boolean },
+    width: number,
+    clock: number
+): void {
     const left = -width / 2;
     const top = -ITEM_HEIGHT / 2;
     if (isGold) {
         const glow = `rgba(255,209,102,${0.35 + Math.sin(clock * 8) * 0.15})`;
-        fillRoundedRect(c, glow, left - GLOW_PADDING, top - GLOW_PADDING, width + GLOW_PADDING * 2, ITEM_HEIGHT + GLOW_PADDING * 2, ITEM_HEIGHT / 2 + GLOW_PADDING);
+        fillRoundedRect(
+            c,
+            glow,
+            left - GLOW_PADDING,
+            top - GLOW_PADDING,
+            width + GLOW_PADDING * 2,
+            ITEM_HEIGHT + GLOW_PADDING * 2,
+            ITEM_HEIGHT / 2 + GLOW_PADDING
+        );
     }
     fillRoundedRect(c, 'rgba(0,0,0,0.25)', left + 2, top + 5, width, ITEM_HEIGHT, ITEM_HEIGHT / 2);
     fillRoundedRect(c, isGold ? '#fff3cf' : '#fff', left, top, width, ITEM_HEIGHT, ITEM_HEIGHT / 2);

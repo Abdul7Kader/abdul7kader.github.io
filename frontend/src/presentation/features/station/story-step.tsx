@@ -25,10 +25,16 @@ function Story({ text }: { text: string }) {
     );
 }
 
-interface StoryStepProps { chapter: ExplorableChapterId; onPlay: () => void; onSkip: () => void }
+interface StoryStepProps {
+    chapter: ExplorableChapterId;
+    onPlay: () => void;
+    onSkip: () => void;
+}
 
 export function StoryStep({ chapter, onPlay, onSkip }: StoryStepProps) {
-    const { services: { device, sound } } = useApp();
+    const {
+        services: { device, sound }
+    } = useApp();
     const { t } = useI18n();
     const progress = useProgress();
     const { story, ask } = useResume().resume.stations[chapter];
@@ -47,7 +53,10 @@ export function StoryStep({ chapter, onPlay, onSkip }: StoryStepProps) {
         playButton.current?.scrollIntoView({ block: 'nearest', behavior: device.prefersReducedMotion ? 'auto' : 'smooth' });
         focusTimer.current = setTimeout(() => playButton.current?.focus({ preventScroll: true }), REVEAL_READING_MS);
     };
-    const withClick = (action: () => void) => () => { sound.play('click'); action(); };
+    const withClick = (action: () => void) => () => {
+        sound.play('click');
+        action();
+    };
 
     return (
         <>
@@ -56,13 +65,25 @@ export function StoryStep({ chapter, onPlay, onSkip }: StoryStepProps) {
             <div class="game-card">
                 <div class="gc-icon">{icon}</div>
                 <div class="gc-txt">
-                    <span class="kicker">{t('station.minigame')} · {seconds ? t('station.seconds', { n: seconds }) : t('games.noLimit')}</span>
+                    <span class="kicker">
+                        {t('station.minigame')} · {seconds ? t('station.seconds', { n: seconds }) : t('games.noLimit')}
+                    </span>
                     <strong>{t(`games.${chapter}.name`)}</strong>
-                    {record.best > 0 && <span class="gc-best">{t('games.best', { n: record.best })} · {starText(record.stars)}</span>}
+                    {record.best > 0 && (
+                        <span class="gc-best">
+                            {t('games.best', { n: record.best })} · {starText(record.stars)}
+                        </span>
+                    )}
                 </div>
-                <button type="button" ref={playButton} class={`btn primary ${answered ? 'pulse' : ''}`} onClick={withClick(onPlay)}>▶ {t('games.play')}</button>
+                <button type="button" ref={playButton} class={`btn primary ${answered ? 'pulse' : ''}`} onClick={withClick(onPlay)}>
+                    ▶ {t('games.play')}
+                </button>
             </div>
-            <div class="skipline"><button type="button" class="linkbtn" onClick={withClick(onSkip)}>{t('station.skipToFacts')}</button></div>
+            <div class="skipline">
+                <button type="button" class="linkbtn" onClick={withClick(onSkip)}>
+                    {t('station.skipToFacts')}
+                </button>
+            </div>
         </>
     );
 }

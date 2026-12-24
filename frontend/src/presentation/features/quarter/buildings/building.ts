@@ -11,13 +11,13 @@ export interface QuarterBuilding {
     /** Grundstück aus Sand statt Wiese */
     onSand?: boolean;
     /** Fertiges Gebäude samt Hof (unbewegt) */
-    paint(c: Context, t: Translator): void;
+    paint: (c: Context, t: Translator) => void;
     /** Bewegte Kleinigkeiten */
-    animate?(c: Context, time: number): void;
+    animate?: (c: Context, time: number) => void;
     /** Leuchtendes; wird nach der Abdunklung gezeichnet und bleibt deshalb nachts hell */
-    lights?(c: Context, time: number, isNight: boolean): void;
+    lights?: (c: Context, time: number, isNight: boolean) => void;
     /** Was schon vor dem Bau auf dem Grundstück steht */
-    prepare?(c: Context): void;
+    prepare?: (c: Context) => void;
 }
 
 export const GLASS = '#9fd4f5';
@@ -76,7 +76,15 @@ export function drawAwning(c: Context, { x, y, width, height }: Area, stripes: n
     for (let i = 0; i < stripes; i++) fillRect(c, colors[i % 2 ? 1 : 0], x + i * stripe, y, stripe, height);
 }
 
-export function drawRoofSign(c: Context, text: string, x: number, y: number, size: number, background = '#1f2a44', color = '#ffd166'): void {
+export function drawRoofSign(
+    c: Context,
+    text: string,
+    x: number,
+    y: number,
+    size: number,
+    background = '#1f2a44',
+    color = '#ffd166'
+): void {
     c.font = `800 ${size}px ${FONT}`;
     const width = c.measureText(text).width + 16;
     fillRoundedRect(c, background, x - width / 2, y - size * 0.85, width, size * 1.7, 5);

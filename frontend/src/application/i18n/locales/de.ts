@@ -4,7 +4,8 @@
 export default {
     meta: {
         title: 'Abdul Kader Sabouni – Interaktiver Lebenslauf',
-        description: 'Softwareentwickler und Informatikstudent aus Dortmund. Sechs Fragen, sechs Minispiele, ein Lebenslauf zum Durchlaufen – oder alles auf einer Seite in 30 Sekunden.'
+        description:
+            'Softwareentwickler und Informatikstudent aus Dortmund. Sechs Fragen, sechs Minispiele, ein Lebenslauf zum Durchlaufen – oder alles auf einer Seite in 30 Sekunden.'
     },
     common: { close: 'Schließen' },
     theme: { light: 'Hell', dark: 'Dunkel' },
@@ -69,7 +70,8 @@ export default {
 
     robot: {
         dance: 'Alle Sterne! Das muss gefeiert werden 🕺',
-        welcome: 'Hi, ich bin Bit 🤖 – {name}s Assistent. In jedem Haus wartet eine Frage über ihn. Wie viele erraten Sie? Immer dem orangen Pfeil nach!',
+        welcome:
+            'Hi, ich bin Bit 🤖 – {name}s Assistent. In jedem Haus wartet eine Frage über ihn. Wie viele erraten Sie? Immer dem orangen Pfeil nach!',
         welcomeBack: 'Willkommen zurück! {n} Kapitel kennen Sie schon. Weiter geht’s! 🤖',
         playerHello: 'Kommen Sie mit – hier beginnt mein Weg! 👋',
         locked: '🔒 Das letzte Kapitel öffnet sich erst, wenn Sie alle {total} Gebäude besucht haben – noch {n} offen.',
@@ -212,7 +214,8 @@ export default {
         intro: 'Respekt – Sie haben wirklich jeden Stern gefunden! Zur Belohnung ein Blick hinter die Kulissen dieser Seite:',
         engine: '{games} Minispiele, {stars} Skill-Sterne und {chapters} Kapitel – in TypeScript, ganz ohne fertige Spiele-Engine.',
         drawn: 'Jedes Gebäude, jeder Baum und auch Bit sind mit Code gezeichnet. In der Welt steckt keine einzige Bilddatei.',
-        architecture: 'Unter der Haube arbeiten Daten, Backend und Frontend getrennt, jedes in klaren Schichten. Der Code ist öffentlich – schauen Sie gern hinein.',
+        architecture:
+            'Unter der Haube arbeiten Daten, Backend und Frontend getrennt, jedes in klaren Schichten. Der Code ist öffentlich – schauen Sie gern hinein.',
         tests: 'Automatische Tests prüfen jede Änderung in Chromium, Firefox und WebKit – hell, dunkel, deutsch und englisch.',
         rest: 'Gezeichnet wird nur, was sich bewegt. Steht Abdul still, macht die Welt kurz Pause – wie er selbst nach einem langen Commit.',
         outro: 'Bit tanzt übrigens nur für Menschen, die so gründlich sind wie Sie.'
@@ -226,7 +229,10 @@ export default {
         firmHint: 'Er erscheint auf dem Aufkleber auf meinem T-Shirt.',
         contactName: '{name} kontaktieren',
         allExplored: 'Jetzt kennen Sie meinen Weg.',
-        guessed: { zero: 'Keine Frage erraten? Dann gibt es im Gespräch umso mehr zu entdecken.', other: '{n} von {total} Fragen richtig beantwortet. Den Rest erzähle ich Ihnen gern persönlich.' },
+        guessed: {
+            zero: 'Keine Frage erraten? Dann gibt es im Gespräch umso mehr zu entdecken.',
+            other: '{n} von {total} Fragen richtig beantwortet. Den Rest erzähle ich Ihnen gern persönlich.'
+        },
         askTitle: 'Was möchten Sie mich fragen?',
         askHint: 'Frage antippen – sie steht dann schon in Ihrer Nachricht.',
         explored: '{done} von {total} Kapiteln erkundet',
@@ -255,26 +261,50 @@ export default {
         cvShort: 'Lebenslauf',
         group: { actions: 'Aktionen', chapters: 'Kapitel', content: 'Inhalte' },
         empty: 'Nichts gefunden für „{q}“ – versuchen Sie z. B. „Java“ oder „PSI“.',
-        cv: 'Lebenslauf kompakt öffnen', cvSub: 'Alle Fakten auf einer Seite', cvQ: 'lebenslauf cv kompakt resume',
-        pdf: 'Als PDF speichern', pdfSub: 'Farbiger Lebenslauf als PDF-Datei', pdfQ: 'pdf drucken print download speichern',
-        journey: 'Kapitelübersicht', journeySub: 'Alle Stationen & Sterne', journeyQ: 'karte map übersicht kapitel fortschritt',
-        backstage: 'Hinter den Kulissen', backstageSub: 'Easter Egg für alle Sterne', backstageQ: 'easter egg sterne geheimnis kulissen',
-        next: 'Zum nächsten Ziel: {title}', nextSub: 'Automatisch hinlaufen', nextQ: 'weiter nächstes ziel',
-        soundOn: 'Ton einschalten', soundOff: 'Ton ausschalten', soundSub: 'Soundeffekte', soundQ: 'ton sound audio leise mute',
-        contact: 'Jetzt kontaktieren', contactSub: 'Nachricht direkt an mich senden', contactQ: 'kontakt mail email anfrage formular nachricht',
+        cv: 'Lebenslauf kompakt öffnen',
+        cvSub: 'Alle Fakten auf einer Seite',
+        cvQ: 'lebenslauf cv kompakt resume',
+        pdf: 'Als PDF speichern',
+        pdfSub: 'Farbiger Lebenslauf als PDF-Datei',
+        pdfQ: 'pdf drucken print download speichern',
+        journey: 'Kapitelübersicht',
+        journeySub: 'Alle Stationen & Sterne',
+        journeyQ: 'karte map übersicht kapitel fortschritt',
+        backstage: 'Hinter den Kulissen',
+        backstageSub: 'Easter Egg für alle Sterne',
+        backstageQ: 'easter egg sterne geheimnis kulissen',
+        next: 'Zum nächsten Ziel: {title}',
+        nextSub: 'Automatisch hinlaufen',
+        nextQ: 'weiter nächstes ziel',
+        soundOn: 'Ton einschalten',
+        soundOff: 'Ton ausschalten',
+        soundSub: 'Soundeffekte',
+        soundQ: 'ton sound audio leise mute',
+        contact: 'Jetzt kontaktieren',
+        contactSub: 'Nachricht direkt an mich senden',
+        contactQ: 'kontakt mail email anfrage formular nachricht',
         email: 'E-Mail schreiben',
-        lang: 'Sprache: English', langSub: 'Switch to English', langQ: 'sprache language englisch english deutsch',
-        theme: 'Farbmodus wechseln', themeSub: 'Hell ↔ Dunkel', themeQ: 'dark mode dunkel hell farbe theme nacht',
+        lang: 'Sprache: English',
+        langSub: 'Switch to English',
+        langQ: 'sprache language englisch english deutsch',
+        theme: 'Farbmodus wechseln',
+        themeSub: 'Hell ↔ Dunkel',
+        themeQ: 'dark mode dunkel hell farbe theme nacht',
         github: 'GitHub öffnen',
         skill: 'Kenntnis · {place}',
         jobQ: 'beruf job arbeit',
         educationQ: 'studium schule ausbildung',
-        language: 'Sprache · {level}', languageQ: 'sprache',
-        project: '{tech} · Projekt', projectQ: 'projekt',
+        language: 'Sprache · {level}',
+        languageQ: 'sprache',
+        project: '{tech} · Projekt',
+        projectQ: 'projekt',
         aiSkill: 'KI-Kompetenz',
-        volunteer: 'Ehrenamt · {date}', volunteerQ: 'ehrenamt engagement',
-        hobby: 'Hobby', hobbyQ: 'hobby freizeit sport',
-        country: 'Bereistes Land', countryQ: 'land reise'
+        volunteer: 'Ehrenamt · {date}',
+        volunteerQ: 'ehrenamt engagement',
+        hobby: 'Hobby',
+        hobbyQ: 'hobby freizeit sport',
+        country: 'Bereistes Land',
+        countryQ: 'land reise'
     },
 
     cv: {
@@ -328,7 +358,8 @@ export default {
         greeting: 'Hallo Herr Sabouni,',
         honeypot: 'Bitte leer lassen',
         privacy: 'Datenschutzhinweise',
-        consent: 'Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage über den Dienst FormSubmit (formsubmit.co) per E-Mail an {name} übermittelt werden. Die Daten werden nur für diese Anfrage verwendet.',
+        consent:
+            'Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage über den Dienst FormSubmit (formsubmit.co) per E-Mail an {name} übermittelt werden. Die Daten werden nur für diese Anfrage verwendet.',
         required: '* Pflichtfelder',
         send: 'Nachricht senden',
         sending: 'Wird gesendet …',
@@ -363,8 +394,13 @@ export default {
         combo: 'COMBO ×{m}',
         comboLost: 'Combo verloren',
         controls: {
-            hold: 'Gedrückt halten', click: 'Klicken', tap: 'Tippen', swipe: 'Wischen',
-            space: 'Leertaste', arrows: '← →', mouse: 'Maus bewegen'
+            hold: 'Gedrückt halten',
+            click: 'Klicken',
+            tap: 'Tippen',
+            swipe: 'Wischen',
+            space: 'Leertaste',
+            arrows: '← →',
+            mouse: 'Maus bewegen'
         },
         arrival: {
             name: 'Stempel-Jet',
@@ -372,7 +408,10 @@ export default {
             why: 'Die Länder auf den Stempeln habe ich wirklich bereist.',
             home: 'Deutschland',
             close: 'Knapp!',
-            result: { zero: 'Der Pass ist noch leer – meiner nicht: Gleich sehen Sie, wo ich wirklich war.', other: '{n} Stempel im Pass – gleich sehen Sie, wo ich wirklich überall war.' },
+            result: {
+                zero: 'Der Pass ist noch leer – meiner nicht: Gleich sehen Sie, wo ich wirklich war.',
+                other: '{n} Stempel im Pass – gleich sehen Sie, wo ich wirklich überall war.'
+            },
             world: 'Welt',
             passport: 'Reisepass!',
             turbulence: 'Turbulenz!',
@@ -393,8 +432,17 @@ export default {
             name: 'Prompt-Fabrik',
             goal: 'Führen Sie den KI-Agenten sicher zur Auslieferung: Tippen Sie auf dem Fließband den Schritt an, dessen Platz gerade leuchtet. Ungeprüftes meiden!',
             why: 'So arbeite ich in eigenen Projekten: erst planen, dann entwickeln, immer prüfen.',
-            result: { zero: 'Plan, Review, Tests – erst dann wird ausgeliefert.', other: '{n}× sicher ausgeliefert – mit Plan, Review und Tests.' },
-            steps: { requirement: 'Anforderung', plan: 'Plan prüfen', code: 'Entwicklung', review: 'Human in the Loop', tests: 'Tests & QS' },
+            result: {
+                zero: 'Plan, Review, Tests – erst dann wird ausgeliefert.',
+                other: '{n}× sicher ausgeliefert – mit Plan, Review und Tests.'
+            },
+            steps: {
+                requirement: 'Anforderung',
+                plan: 'Plan prüfen',
+                code: 'Entwicklung',
+                review: 'Human in the Loop',
+                tests: 'Tests & QS'
+            },
             traps: { unchecked: 'Ungeprüft übernehmen', unclear: 'Unklare Anforderung' },
             trapMsg: { unchecked: 'Nie ungeprüft!', unclear: 'Zu unklar!' },
             firstNeed: 'Erst {step}!',
@@ -407,7 +455,10 @@ export default {
             name: 'Skill-Regen',
             goal: 'Bewegen Sie den Korb und fangen Sie meine Technologien. Den Bugs ausweichen – Gold zählt fünffach!',
             why: 'Alles, was hier fällt, steht so auch in meinem Lebenslauf.',
-            result: { one: '1 Technologie gefangen.', other: '{n} verschiedene Technologien gefangen. Welche ich wie gut beherrsche, steht gleich darunter.' },
+            result: {
+                one: '1 Technologie gefangen.',
+                other: '{n} verschiedene Technologien gefangen. Welche ich wie gut beherrsche, steht gleich darunter.'
+            },
             bug: 'Bug!',
             close: 'Knapp!',
             hint: 'Korb mit Maus oder Finger bewegen'
@@ -430,7 +481,10 @@ export default {
             goal: 'Das Board folgt Ihrer Maus oder Ihrem Finger: einfach nach links oder rechts bewegen, Felsen ausweichen, Sterne und Herzen einsammeln!',
             why: 'Jedes Herz steht für eines meiner Ehrenämter.',
             close: 'Knapp!',
-            result: { one: '1 Fundstück eingesammelt – Ausdauer zahlt sich aus.', other: '{n} Fundstücke eingesammelt – Ausdauer zahlt sich aus.' },
+            result: {
+                one: '1 Fundstück eingesammelt – Ausdauer zahlt sich aus.',
+                other: '{n} Fundstücke eingesammelt – Ausdauer zahlt sich aus.'
+            },
             duck: 'Quietsch!',
             air: 'Air!',
             splash: 'Platsch!',

@@ -32,7 +32,7 @@ function paintGrass(c: Context, palette: WorldPalette, random: Random): void {
 function paintHill(c: Context, palette: WorldPalette): void {
     const { x, y, radiusX, radiusY } = HILL;
     const gradient = c.createRadialGradient(x, y + 40, 20, x, y, radiusX);
-    const [top, middle, edge] = palette.hill;
+    const { top, middle, edge } = palette.hill;
     gradient.addColorStop(0, top);
     gradient.addColorStop(0.7, middle);
     gradient.addColorStop(1, edge);

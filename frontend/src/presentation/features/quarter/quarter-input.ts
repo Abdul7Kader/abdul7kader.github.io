@@ -6,10 +6,14 @@ const DRAG_START_PX = 6;
 export const ZOOM_STEP = 1.3;
 const WHEEL_ZOOM_STEP = 1.1;
 const DIRECTIONS: Record<string, Point> = {
-    ArrowLeft: { x: -1, y: 0 }, a: { x: -1, y: 0 },
-    ArrowRight: { x: 1, y: 0 }, d: { x: 1, y: 0 },
-    ArrowUp: { x: 0, y: -1 }, w: { x: 0, y: -1 },
-    ArrowDown: { x: 0, y: 1 }, s: { x: 0, y: 1 }
+    ArrowLeft: { x: -1, y: 0 },
+    a: { x: -1, y: 0 },
+    ArrowRight: { x: 1, y: 0 },
+    d: { x: 1, y: 0 },
+    ArrowUp: { x: 0, y: -1 },
+    w: { x: 0, y: -1 },
+    ArrowDown: { x: 0, y: 1 },
+    s: { x: 0, y: 1 }
 };
 
 const keyName = ({ key }: KeyboardEvent): string => (key.length === 1 ? key.toLowerCase() : key);
@@ -28,7 +32,10 @@ export function connectInput(canvas: HTMLCanvasElement, view: QuarterView, onSel
     };
     const updateSteering = () => {
         const pressed = [...keys].map((key) => DIRECTIONS[key] ?? { x: 0, y: 0 });
-        view.steering = { x: Math.sign(pressed.reduce((sum, { x }) => sum + x, 0)), y: Math.sign(pressed.reduce((sum, { y }) => sum + y, 0)) };
+        view.steering = {
+            x: Math.sign(pressed.reduce((sum, { x }) => sum + x, 0)),
+            y: Math.sign(pressed.reduce((sum, { y }) => sum + y, 0))
+        };
         view.wake();
     };
 
@@ -85,9 +92,13 @@ export function connectInput(canvas: HTMLCanvasElement, view: QuarterView, onSel
     canvas.addEventListener('pointerup', release);
     canvas.addEventListener('pointercancel', release);
     canvas.addEventListener('pointerleave', () => view.hover(-1));
-    canvas.addEventListener('wheel', (event) => {
-        if (!event.ctrlKey && !event.metaKey) return;
-        event.preventDefault();
-        view.zoomBy(event.deltaY < 0 ? WHEEL_ZOOM_STEP : 1 / WHEEL_ZOOM_STEP);
-    }, { passive: false });
+    canvas.addEventListener(
+        'wheel',
+        (event) => {
+            if (!event.ctrlKey && !event.metaKey) return;
+            event.preventDefault();
+            view.zoomBy(event.deltaY < 0 ? WHEEL_ZOOM_STEP : 1 / WHEEL_ZOOM_STEP);
+        },
+        { passive: false }
+    );
 }

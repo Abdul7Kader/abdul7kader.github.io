@@ -22,7 +22,9 @@ export function ActivityCalendar({ days, label }: { days: readonly ActivityDay[]
     const weeks = useMemo(() => toWeeks(days), [days]);
     const levelOf = useMemo(() => createLevelScale(days), [days]);
     const scroller = useRef<HTMLDivElement>(null);
-    useEffect(() => { if (scroller.current) scroller.current.scrollLeft = scroller.current.scrollWidth; }, []);   // neueste Wochen zuerst zeigen
+    useEffect(() => {
+        if (scroller.current) scroller.current.scrollLeft = scroller.current.scrollWidth;
+    }, []); // neueste Wochen zuerst zeigen
     return (
         <>
             <div class="gh-cal-wrap" ref={scroller}>
@@ -36,15 +38,29 @@ export function ActivityCalendar({ days, label }: { days: readonly ActivityDay[]
                     <div class="gh-grid" role="img" aria-label={label}>
                         {weeks.map((week, index) => (
                             <div class="gh-w" key={index}>
-                                {week.map((day, weekday) => (day
-                                    ? <i key={weekday} class={`l${levelOf(day[1])}`} title={t('github.dayTitle', { n: day[1], date: formatShortDate(day[0], i18n) })} />
-                                    : <i key={weekday} class="e" />))}
+                                {week.map((day, weekday) =>
+                                    day ? (
+                                        <i
+                                            key={weekday}
+                                            class={`l${levelOf(day[1])}`}
+                                            title={t('github.dayTitle', { n: day[1], date: formatShortDate(day[0], i18n) })}
+                                        />
+                                    ) : (
+                                        <i key={weekday} class="e" />
+                                    )
+                                )}
                             </div>
                         ))}
                     </div>
                 </div>
             </div>
-            <div class="gh-legend"><span>{t('github.less')}</span>{ACTIVITY_LEVELS.map((level) => <i key={level} class={`l${level}`} />)}<span>{t('github.more')}</span></div>
+            <div class="gh-legend">
+                <span>{t('github.less')}</span>
+                {ACTIVITY_LEVELS.map((level) => (
+                    <i key={level} class={`l${level}`} />
+                ))}
+                <span>{t('github.more')}</span>
+            </div>
         </>
     );
 }

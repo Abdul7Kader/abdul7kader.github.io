@@ -22,7 +22,9 @@ function updateSky(state: WorldState, dt: number): void {
     }
     if (state.birds.length < BIRDS.maxFlocks && happens(BIRDS.perSecond, dt)) {
         state.birds.push({
-            x: -BIRDS.edge, y: randomBetween(200, WORLD.height - 200), speed: randomBetween(BIRDS.minSpeed, BIRDS.maxSpeed),
+            x: -BIRDS.edge,
+            y: randomBetween(200, WORLD.height - 200),
+            speed: randomBetween(BIRDS.minSpeed, BIRDS.maxSpeed),
             count: BIRDS.minCount + Math.floor(Math.random() * BIRDS.extra)
         });
     }

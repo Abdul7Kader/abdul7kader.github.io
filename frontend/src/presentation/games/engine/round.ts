@@ -25,6 +25,13 @@ const STAR_SOUNDS: readonly SoundEffect[] = ['star0', 'star1', 'star2'];
 const CONFETTI = ['#ffd166', '#ff8a3d', '#2ec4b6', '#fff', '#ff5f6d'];
 const HINT_SECONDS = 2.4;
 
+interface HintStyle {
+    size?: number;
+    color?: string;
+    align?: CanvasTextAlign;
+    outline?: number;
+}
+
 /** Was eine Partie von außen braucht */
 export interface RoundEnvironment {
     t: Translator;
@@ -134,7 +141,13 @@ export class Round {
     }
 
     /** Kurze Anleitung, die in den ersten Sekunden verblasst */
-    drawHint(c: Context, text: string, x: number, y: number, { size = 17, color = '#fff', align = 'center' as CanvasTextAlign, outline = 5 } = {}): void {
+    drawHint(
+        c: Context,
+        text: string,
+        x: number,
+        y: number,
+        { size = 17, color = '#fff', align = 'center', outline = 5 }: HintStyle = {}
+    ): void {
         if (!this.isPlaying || this.elapsed >= HINT_SECONDS) return;
         c.globalAlpha = 1 - this.elapsed / HINT_SECONDS;
         drawText(c, text, x, y, size, color, { align, outline });
@@ -153,7 +166,8 @@ export class Round {
         this.isRush = false;
         const isGreat = this.board.stars >= 2;
         this.play(isGreat ? 'fanfare' : 'good');
-        if (isGreat) this.effects.burst(this.field.centerX, this.field.centerY, 70, CONFETTI, 420, { shape: 'confetti', life: 1.4, gravity: 380 });
+        if (isGreat)
+            this.effects.burst(this.field.centerX, this.field.centerY, 70, CONFETTI, 420, { shape: 'confetti', life: 1.4, gravity: 380 });
     }
 
     /** Schreitet voran und liefert die Zeit, die für das Spiel vergangen ist (0 = angehalten, weniger = Zeitlupe). */

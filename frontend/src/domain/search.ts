@@ -1,6 +1,11 @@
 // Suche der Befehlspalette: findet auch ohne Akzente und Umlautpunkte („Uber“ findet „Über“).
 
-export interface Searchable { title: string; subtitle: string; keywords: string; boost?: number }
+export interface Searchable {
+    title: string;
+    subtitle: string;
+    keywords: string;
+    boost?: number;
+}
 
 const SCORE = { titleStart: 3, titleContains: 2, anywhere: 1 };
 const COMBINING_MARKS = /\p{M}/gu;

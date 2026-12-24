@@ -1,19 +1,24 @@
 import { createStore, type ReadableStore } from './store.ts';
 import type { SettingsStorage, SoundEffect, SoundPlayer } from './ports.ts';
 
-export interface SoundState { sound: boolean; music: boolean }
+export interface SoundState {
+    sound: boolean;
+    music: boolean;
+}
 
 export interface SoundService extends ReadableStore<SoundState> {
-    play(effect: SoundEffect): void;
-    unlock(): void;
-    toggleSound(): void;
-    toggleMusic(): void;
+    play: (effect: SoundEffect) => void;
+    unlock: () => void;
+    toggleSound: () => void;
+    toggleMusic: () => void;
 }
 
 /** Effekte sind anfangs an (leise), Musik ist aus. */
 export function createSoundService(player: SoundPlayer, storage: SettingsStorage): SoundService {
     const store = createStore<SoundState>({ sound: storage.load('sound') ?? true, music: storage.load('music') ?? false });
-    const play = (effect: SoundEffect) => { if (store.get().sound) player.play(effect); };
+    const play = (effect: SoundEffect) => {
+        if (store.get().sound) player.play(effect);
+    };
     return {
         get: store.get,
         subscribe: store.subscribe,

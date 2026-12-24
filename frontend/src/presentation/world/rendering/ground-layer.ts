@@ -49,7 +49,7 @@ export class GroundLayer {
     private tile(column: number, row: number, scale: number): Tile {
         const key = `${column},${row},${scale}`;
         const tile = this.tiles.get(key) ?? this.cut(column * TILE, row * TILE, scale);
-        this.tiles.delete(key);   // ans Ende setzen: zuletzt benutzt
+        this.tiles.delete(key); // ans Ende setzen: zuletzt benutzt
         this.tiles.set(key, tile);
         const [oldest] = this.tiles.keys();
         if (this.tiles.size > PERFORMANCE.maxGroundTiles && oldest !== undefined) this.tiles.delete(oldest);
@@ -64,7 +64,17 @@ export class GroundLayer {
         const { canvas, context } = createLayer(Math.round((left + width) * scale) - x, Math.round((top + height) * scale) - y);
         const { resolution } = this;
         context.imageSmoothingQuality = 'high';
-        context.drawImage(this.image, left * resolution, top * resolution, width * resolution, height * resolution, 0, 0, canvas.width, canvas.height);
+        context.drawImage(
+            this.image,
+            left * resolution,
+            top * resolution,
+            width * resolution,
+            height * resolution,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
         return { canvas, x, y };
     }
 }

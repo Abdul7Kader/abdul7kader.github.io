@@ -1,13 +1,21 @@
 import { createStore, type ReadableStore } from './store.ts';
 
-export interface Notification { icon: 'star' | 'trophy' | 'check'; kicker: string; title: string; golden?: boolean; durationMs: number }
-export interface VisibleNotification extends Notification { key: number }
+export interface Notification {
+    icon: 'star' | 'trophy' | 'check';
+    kicker: string;
+    title: string;
+    golden?: boolean;
+    durationMs: number;
+}
+export interface VisibleNotification extends Notification {
+    key: number;
+}
 
 const MAX_VISIBLE = 3;
 
 export interface NotificationService extends ReadableStore<readonly VisibleNotification[]> {
-    show(notification: Notification): void;
-    dismiss(key: number): void;
+    show: (notification: Notification) => void;
+    dismiss: (key: number) => void;
 }
 
 export function createNotificationService(): NotificationService {

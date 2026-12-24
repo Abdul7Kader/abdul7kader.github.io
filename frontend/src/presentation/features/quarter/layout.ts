@@ -22,7 +22,8 @@ export const TOWN = {
 };
 
 /** Mittellinien der Straßen: eine vor, zwischen und hinter jeder Spalte und Reihe */
-const roadCenters = (count: number, size: number) => Array.from({ length: count + 1 }, (_, index) => GRASS + ROAD / 2 + index * (size + ROAD));
+const roadCenters = (count: number, size: number) =>
+    Array.from({ length: count + 1 }, (_, index) => GRASS + ROAD / 2 + index * (size + ROAD));
 export const ROAD_X: readonly number[] = roadCenters(COLUMNS, PLOT.width);
 export const ROAD_Y: readonly number[] = roadCenters(ROWS, PLOT.height);
 export const ROAD_BOUNDS = { left: Math.min(...ROAD_X), right: Math.max(...ROAD_X), top: Math.min(...ROAD_Y), bottom: Math.max(...ROAD_Y) };

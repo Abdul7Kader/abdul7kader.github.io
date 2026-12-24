@@ -28,7 +28,9 @@ export function drawSky(c: Context, { width, height }: Field, camera: number): v
     sky.addColorStop(0, `hsl(${215 + dusk * 25},${70 - dusk * 20}%,${72 - dusk * 45}%)`);
     sky.addColorStop(1, `hsl(${30 + dusk * 200},${80 - dusk * 40}%,${88 - dusk * 40}%)`);
     fillRect(c, sky, 0, 0, width, height);
-    if (dusk > 0.2) for (let i = 0; i < 40; i++) fillRect(c, `rgba(255,255,255,${(dusk - 0.2) * 0.9})`, (i * 97) % width, (i * 53) % (height * 0.6), 2, 2);
+    if (dusk > 0.2)
+        for (let i = 0; i < 40; i++)
+            fillRect(c, `rgba(255,255,255,${(dusk - 0.2) * 0.9})`, (i * 97) % width, (i * 53) % (height * 0.6), 2, 2);
     const ground = height - 40;
     for (let i = 0; i < 12; i++) {
         const tower = 40 + ((i * 37) % 70);
@@ -43,7 +45,14 @@ export function drawBlock(c: Context, block: Block, y: number, field: Field, kin
     const right = x + width;
     const saturation = kind ? SATURATION.block : SATURATION.base;
     fillPolygon(c, `hsl(${hue},${saturation}%,74%)`, [x, y], [right, y], [right + DEPTH, y - DEPTH], [x + DEPTH, y - DEPTH]);
-    fillPolygon(c, `hsl(${hue},${saturation - 8}%,40%)`, [right, y], [right + DEPTH, y - DEPTH], [right + DEPTH, y - DEPTH + BLOCK_HEIGHT], [right, y + BLOCK_HEIGHT]);
+    fillPolygon(
+        c,
+        `hsl(${hue},${saturation - 8}%,40%)`,
+        [right, y],
+        [right + DEPTH, y - DEPTH],
+        [right + DEPTH, y - DEPTH + BLOCK_HEIGHT],
+        [right, y + BLOCK_HEIGHT]
+    );
     fillRect(c, `hsl(${hue},${saturation}%,55%)`, x, y, width, BLOCK_HEIGHT);
     if (block.label && width > LABEL.minBlockWidth) drawLabel(c, block, y, field, kind ? kindName(kind).toUpperCase() : '');
 }
@@ -58,7 +67,10 @@ function drawLabel(c: Context, { x, width, hue, label }: Block, y: number, field
     const centerX = x + width / 2;
     if (size < LABEL.minSize) {
         const isLeft = centerX < field.centerX;
-        drawText(c, label, isLeft ? x + width + DEPTH + 8 : x - 8, y + 11, LABEL.maxSize * field.labelScale, '#fff', { align: isLeft ? 'left' : 'right', outline: 4 });
+        drawText(c, label, isLeft ? x + width + DEPTH + 8 : x - 8, y + 11, LABEL.maxSize * field.labelScale, '#fff', {
+            align: isLeft ? 'left' : 'right',
+            outline: 4
+        });
         return;
     }
     const labelWidth = (fullWidth * size) / LABEL.maxSize;

@@ -20,12 +20,20 @@ export function IntroCard({ chapter, onStart }: IntroCardProps) {
             <h3>{t(`games.${chapter}.name`)}</h3>
             <p>{t(`games.${chapter}.goal`)}</p>
             <div class="arc-keys">
-                {controls.map((control) => <span class="arc-key" key={control}><b>{CONTROL_ICONS[control]}</b>{t(`games.controls.${control}`)}</span>)}
+                {controls.map((control) => (
+                    <span class="arc-key" key={control}>
+                        <b>{CONTROL_ICONS[control]}</b>
+                        {t(`games.controls.${control}`)}
+                    </span>
+                ))}
             </div>
             <p class="arc-why">{t(`games.${chapter}.why`)}</p>
-            <button type="button" class="arc-go" onClick={onStart}><span>▶</span> {t('games.play')}</button>
+            <button type="button" class="arc-go" onClick={onStart}>
+                <span>▶</span> {t('games.play')}
+            </button>
             <small class="arc-meta">
-                {seconds === null ? t('games.noLimit') : t('games.seconds', { n: seconds })} · {best ? `${t('games.best', { n: best })} ${'★'.repeat(stars)}` : t('games.noGameOver')}
+                {seconds === null ? t('games.noLimit') : t('games.seconds', { n: seconds })} ·{' '}
+                {best ? `${t('games.best', { n: best })} ${'★'.repeat(stars)}` : t('games.noGameOver')}
             </small>
         </div>
     );

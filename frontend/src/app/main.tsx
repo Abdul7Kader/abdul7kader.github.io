@@ -39,6 +39,11 @@ syncDocument(services.i18n, services.theme);
 setupShortcuts(app);
 setupPrint(app, elementById('print'));
 followDirectLink(app);
-render(<AppContext.Provider value={app}><AppShell /></AppContext.Provider>, elementById('app'));
+render(
+    <AppContext.Provider value={app}>
+        <AppShell />
+    </AppContext.Provider>,
+    elementById('app')
+);
 preloadWhenIdle();
 window.cvApp = createTestApi(app);

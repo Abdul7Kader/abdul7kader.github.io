@@ -10,7 +10,12 @@ const STANDS = [
 ];
 const FANS = { count: 90, colors: ['#ffffff', '#ffd166', '#1d4ed8', '#111827'], flatness: 0.57 };
 const FIELD = { x: CENTER.x - 84, y: CENTER.y - 44, width: 168, height: 88, stripes: 8 };
-const FLOODLIGHTS = [[34, 30], [286, 30], [34, 168], [286, 168]] as const;
+const FLOODLIGHTS = [
+    [34, 30],
+    [286, 30],
+    [34, 168],
+    [286, 168]
+] as const;
 
 function drawFans(c: Context): void {
     for (let i = 0; i < FANS.count; i++) {

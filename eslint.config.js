@@ -1,32 +1,36 @@
-// ESLint-Regeln für die Seite (Browser, ES-Module), die Tests und Werkzeuge (Node).
+// Regeln für den gesamten Code. Formatierung übernimmt Prettier, die Schichtgrenzen prüft tests/unit/architecture.test.ts.
 import js from '@eslint/js';
 import globals from 'globals';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import tseslint from 'typescript-eslint';
 
-export default [
-    { ignores: ['vendor/**', 'node_modules/**', 'leonai-explains/**', 'shots/**'] },
+export default defineConfig(
+    globalIgnores(['dist/', 'frontend/public/leonai-explains/', 'frontend/public/api/', 'test-results/', 'docs/archiv/']),
     js.configs.recommended,
     {
-        files: ['js/**/*.js'],
-        languageOptions: { ecmaVersion: 2023, sourceType: 'module', globals: { ...globals.browser } },
+        files: ['**/*.{ts,tsx}'],
+        extends: [tseslint.configs.strictTypeChecked, tseslint.configs.stylisticTypeChecked],
+        languageOptions: { parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname } },
         rules: {
-            'no-unused-vars': ['error', { args: 'after-used', argsIgnorePattern: '^_', caughtErrors: 'none' }],
-            'no-empty': ['error', { allowEmptyCatch: true }],
-            eqeqeq: ['error', 'smart'],
-            'no-var': 'error',
-            'prefer-const': ['error', { destructuring: 'all' }],
-            'no-implicit-globals': 'error'
+            eqeqeq: 'error',
+            // Funktionen in Schnittstellen als Eigenschaft: So lassen sie sich gefahrlos weiterreichen.
+            '@typescript-eslint/method-signature-style': 'error',
+            'no-console': 'error',
+            '@typescript-eslint/consistent-type-imports': 'error',
+            // Zahlen in Texten sind harmlos.
+            '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
+            // Kurze Pfeilfunktionen wie `() => close()` bleiben lesbar.
+            '@typescript-eslint/no-confusing-void-expression': ['error', { ignoreArrowShorthand: true }],
+            // Asynchrone Ereignis-Handler in JSX sind üblich.
+            '@typescript-eslint/no-misused-promises': ['error', { checksVoidReturn: { attributes: false } }],
+            '@typescript-eslint/no-non-null-assertion': 'error'
         }
     },
     {
-        // Inhalte und Admin als klassische Skripte (auch ohne Modul-Unterstützung lesbar)
-        files: ['data/**/*.js', 'admin.js'],
-        languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser } },
-        rules: { 'no-unused-vars': ['error', { caughtErrors: 'none' }] }
+        // Kommandozeile und Werkzeuge melden sich über die Konsole.
+        files: ['backend/src/cli/**', 'tools/**', 'tests/performance/**'],
+        rules: { 'no-console': 'off' }
     },
-    {
-        files: ['tests/**/*.mjs', 'tools/**/*.mjs', 'eslint.config.js'],
-        // Tests führen Code auch im Browser aus (page.evaluate) – daher beide Umgebungen
-        languageOptions: { ecmaVersion: 2023, sourceType: 'module', globals: { ...globals.node, ...globals.browser } },
-        rules: { 'no-unused-vars': ['error', { caughtErrors: 'none' }] }
-    }
-];
+    { files: ['frontend/**/*.js'], languageOptions: { globals: globals.browser } },
+    { files: ['tools/**/*.js'], languageOptions: { globals: globals.node } }
+);

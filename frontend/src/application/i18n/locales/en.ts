@@ -4,7 +4,8 @@ import type { Dictionary } from '../text-keys.ts';
 const english: Dictionary = {
     meta: {
         title: 'Abdul Kader Sabouni – Interactive CV',
-        description: 'Software developer and computer science student from Dortmund. Six questions, six mini-games, one CV to walk through – or everything on one page in 30 seconds.'
+        description:
+            'Software developer and computer science student from Dortmund. Six questions, six mini-games, one CV to walk through – or everything on one page in 30 seconds.'
     },
     common: { close: 'Close' },
     theme: { light: 'Light', dark: 'Dark' },
@@ -69,7 +70,8 @@ const english: Dictionary = {
 
     robot: {
         dance: 'All the stars! Time to celebrate 🕺',
-        welcome: 'Hi, I’m Bit 🤖 – {name}’s assistant. Every building holds a question about him. How many can you guess? Just follow the orange arrow!',
+        welcome:
+            'Hi, I’m Bit 🤖 – {name}’s assistant. Every building holds a question about him. How many can you guess? Just follow the orange arrow!',
         welcomeBack: 'Welcome back! You already know {n} chapters. Let’s keep going! 🤖',
         playerHello: 'Come along – this is where my journey begins! 👋',
         locked: '🔒 The last chapter opens once you have visited all {total} buildings – {n} still open.',
@@ -212,7 +214,8 @@ const english: Dictionary = {
         intro: 'Respect – you really found every single star! As a reward, a look behind the scenes of this site:',
         engine: '{games} mini-games, {stars} skill stars and {chapters} chapters – in TypeScript, without any ready-made game engine.',
         drawn: 'Every building, every tree, even Bit – all drawn with code. There is not a single image file in the world.',
-        architecture: 'Under the hood, data, backend and frontend are kept apart, each in clear layers. The code is public – feel free to take a look.',
+        architecture:
+            'Under the hood, data, backend and frontend are kept apart, each in clear layers. The code is public – feel free to take a look.',
         tests: 'Automated tests check every change in Chromium, Firefox and WebKit – light, dark, German and English.',
         rest: 'Only what moves gets redrawn. When Abdul stands still, the world takes a short break – just like he does after a long commit.',
         outro: 'By the way, Bit only dances for people who are as thorough as you.'
@@ -226,7 +229,10 @@ const english: Dictionary = {
         firmHint: 'It appears on the sticker on my T-shirt.',
         contactName: 'Contact {name}',
         allExplored: 'Now you know my journey.',
-        guessed: { zero: 'No question guessed? Then there is all the more to discover when we talk.', other: '{n} of {total} questions answered correctly. I’d love to tell you the rest in person.' },
+        guessed: {
+            zero: 'No question guessed? Then there is all the more to discover when we talk.',
+            other: '{n} of {total} questions answered correctly. I’d love to tell you the rest in person.'
+        },
         askTitle: 'What would you like to ask me?',
         askHint: 'Tap a question – it will already be in your message.',
         explored: '{done} of {total} chapters explored',
@@ -255,26 +261,50 @@ const english: Dictionary = {
         cvShort: 'CV',
         group: { actions: 'Actions', chapters: 'Chapters', content: 'Content' },
         empty: 'Nothing found for “{q}” – try e.g. “Java” or “PSI”.',
-        cv: 'Open compact CV', cvSub: 'All facts on one page', cvQ: 'cv resume lebenslauf compact',
-        pdf: 'Save as PDF', pdfSub: 'Colour CV as a PDF file', pdfQ: 'pdf print download save',
-        journey: 'Chapter overview', journeySub: 'All stations & stars', journeyQ: 'map overview chapters progress',
-        backstage: 'Behind the scenes', backstageSub: 'Easter egg for all stars', backstageQ: 'easter egg stars secret behind scenes',
-        next: 'To the next goal: {title}', nextSub: 'Walk there automatically', nextQ: 'next goal continue',
-        soundOn: 'Turn sound on', soundOff: 'Turn sound off', soundSub: 'Sound effects', soundQ: 'sound audio mute quiet',
-        contact: 'Get in touch', contactSub: 'Send me a message directly', contactQ: 'contact mail email message form enquiry',
+        cv: 'Open compact CV',
+        cvSub: 'All facts on one page',
+        cvQ: 'cv resume lebenslauf compact',
+        pdf: 'Save as PDF',
+        pdfSub: 'Colour CV as a PDF file',
+        pdfQ: 'pdf print download save',
+        journey: 'Chapter overview',
+        journeySub: 'All stations & stars',
+        journeyQ: 'map overview chapters progress',
+        backstage: 'Behind the scenes',
+        backstageSub: 'Easter egg for all stars',
+        backstageQ: 'easter egg stars secret behind scenes',
+        next: 'To the next goal: {title}',
+        nextSub: 'Walk there automatically',
+        nextQ: 'next goal continue',
+        soundOn: 'Turn sound on',
+        soundOff: 'Turn sound off',
+        soundSub: 'Sound effects',
+        soundQ: 'sound audio mute quiet',
+        contact: 'Get in touch',
+        contactSub: 'Send me a message directly',
+        contactQ: 'contact mail email message form enquiry',
         email: 'Write an email',
-        lang: 'Sprache: Deutsch', langSub: 'Auf Deutsch umschalten', langQ: 'language sprache german deutsch english',
-        theme: 'Change colour mode', themeSub: 'Light ↔ Dark', themeQ: 'dark mode light colour theme night',
+        lang: 'Sprache: Deutsch',
+        langSub: 'Auf Deutsch umschalten',
+        langQ: 'language sprache german deutsch english',
+        theme: 'Change colour mode',
+        themeSub: 'Light ↔ Dark',
+        themeQ: 'dark mode light colour theme night',
         github: 'Open GitHub',
         skill: 'Skill · {place}',
         jobQ: 'job work career',
         educationQ: 'university school education study',
-        language: 'Language · {level}', languageQ: 'language',
-        project: '{tech} · Project', projectQ: 'project',
+        language: 'Language · {level}',
+        languageQ: 'language',
+        project: '{tech} · Project',
+        projectQ: 'project',
         aiSkill: 'AI skill',
-        volunteer: 'Volunteering · {date}', volunteerQ: 'volunteering volunteer',
-        hobby: 'Hobby', hobbyQ: 'hobby free time sport',
-        country: 'Country visited', countryQ: 'country travel'
+        volunteer: 'Volunteering · {date}',
+        volunteerQ: 'volunteering volunteer',
+        hobby: 'Hobby',
+        hobbyQ: 'hobby free time sport',
+        country: 'Country visited',
+        countryQ: 'country travel'
     },
 
     cv: {
@@ -328,7 +358,8 @@ const english: Dictionary = {
         greeting: 'Hello Mr Sabouni,',
         honeypot: 'Please leave empty',
         privacy: 'Privacy notice',
-        consent: 'I agree that my details are sent by email to {name} via the FormSubmit service (formsubmit.co) to handle this enquiry. The data is only used for this enquiry.',
+        consent:
+            'I agree that my details are sent by email to {name} via the FormSubmit service (formsubmit.co) to handle this enquiry. The data is only used for this enquiry.',
         required: '* required fields',
         send: 'Send message',
         sending: 'Sending …',
@@ -363,8 +394,13 @@ const english: Dictionary = {
         combo: 'COMBO ×{m}',
         comboLost: 'Combo lost',
         controls: {
-            hold: 'Hold', click: 'Click', tap: 'Tap', swipe: 'Swipe',
-            space: 'Space bar', arrows: '← →', mouse: 'Move mouse'
+            hold: 'Hold',
+            click: 'Click',
+            tap: 'Tap',
+            swipe: 'Swipe',
+            space: 'Space bar',
+            arrows: '← →',
+            mouse: 'Move mouse'
         },
         arrival: {
             name: 'Stamp Jet',
@@ -372,7 +408,10 @@ const english: Dictionary = {
             why: 'I have really been to the countries on the stamps.',
             home: 'Germany',
             close: 'Close!',
-            result: { zero: 'The passport is still empty – mine isn’t: in a moment you’ll see where I’ve really been.', other: '{n} stamps in the passport – in a moment you’ll see where I’ve really been.' },
+            result: {
+                zero: 'The passport is still empty – mine isn’t: in a moment you’ll see where I’ve really been.',
+                other: '{n} stamps in the passport – in a moment you’ll see where I’ve really been.'
+            },
             world: 'World',
             passport: 'Passport!',
             turbulence: 'Turbulence!',
@@ -394,7 +433,13 @@ const english: Dictionary = {
             goal: 'Guide the AI agent safely to delivery: on the conveyor belt, tap the step whose slot is lit. Avoid anything unchecked!',
             why: 'This is how I work on my own projects: plan first, then develop, always check.',
             result: { zero: 'Plan, review, tests – only then is it shipped.', other: 'Shipped safely {n}× – with plan, review and tests.' },
-            steps: { requirement: 'Requirement', plan: 'Review plan', code: 'Development', review: 'Human in the Loop', tests: 'Tests & QA' },
+            steps: {
+                requirement: 'Requirement',
+                plan: 'Review plan',
+                code: 'Development',
+                review: 'Human in the Loop',
+                tests: 'Tests & QA'
+            },
             traps: { unchecked: 'Accept unchecked', unclear: 'Unclear requirement' },
             trapMsg: { unchecked: 'Never unchecked!', unclear: 'Too vague!' },
             firstNeed: '{step} first!',
@@ -407,7 +452,10 @@ const english: Dictionary = {
             name: 'Skill Rain',
             goal: 'Move the basket and catch my technologies. Dodge the bugs – gold counts five times!',
             why: 'Everything that falls here is also in my CV.',
-            result: { one: '1 technology caught.', other: '{n} different technologies caught. How well I know each one comes right after this.' },
+            result: {
+                one: '1 technology caught.',
+                other: '{n} different technologies caught. How well I know each one comes right after this.'
+            },
             bug: 'Bug!',
             close: 'Close!',
             hint: 'Move the basket with mouse or finger'

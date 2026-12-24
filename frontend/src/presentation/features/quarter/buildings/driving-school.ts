@@ -2,7 +2,13 @@
 import { fillEllipse, fillRect, fillRoundedRect, roundedRect, setStroke, type Context } from '../../../canvas/shapes.ts';
 import { drawCar, drawFacade, drawRoofSign, GLASS, type QuarterBuilding } from './building.ts';
 
-const CONES = [[186, 34], [292, 34], [239, 118], [186, 200], [292, 200]] as const;
+const CONES = [
+    [186, 34],
+    [292, 34],
+    [239, 118],
+    [186, 200],
+    [292, 200]
+] as const;
 const CAR_COLOR = '#f8fafc';
 const LAP = { x: 239, y: 118, radiusX: 43, radiusY: 72, speed: 0.6 };
 
@@ -37,7 +43,14 @@ export const drivingSchool: QuarterBuilding = {
     animate(c, time) {
         const angle = time * LAP.speed;
         const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
-        drawCar(c, LAP.x + cos * LAP.radiusX, LAP.y + sin * LAP.radiusY, Math.atan2(LAP.radiusY * cos, -LAP.radiusX * sin), CAR_COLOR, true);
+        drawCar(
+            c,
+            LAP.x + cos * LAP.radiusX,
+            LAP.y + sin * LAP.radiusY,
+            Math.atan2(LAP.radiusY * cos, -LAP.radiusX * sin),
+            CAR_COLOR,
+            true
+        );
     },
     prepare(c) {
         drawCones(c);

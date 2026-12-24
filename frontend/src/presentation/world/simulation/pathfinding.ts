@@ -68,7 +68,8 @@ export function createPathfinder(isBlocked: CollisionTest): Pathfinder {
             const cell = cellAt(current);
             for (const { dx, dy } of NEIGHBOURS) {
                 const next = { column: cell.column + dx, row: cell.row + dy };
-                const cutsCorner = dx !== 0 && dy !== 0 && !(isFree({ ...cell, column: next.column }) && isFree({ ...cell, row: next.row }));
+                const cutsCorner =
+                    dx !== 0 && dy !== 0 && !(isFree({ ...cell, column: next.column }) && isFree({ ...cell, row: next.row }));
                 if (!isFree(next) || cutsCorner) continue;
                 const index = indexOf(next);
                 const nextCost = (cost[current] ?? 0) + Math.hypot(dx, dy);
@@ -102,11 +103,11 @@ export function createPathfinder(isBlocked: CollisionTest): Pathfinder {
         let position = from;
         let index = 0;
         while (index < points.length) {
-            let reachable = points.length - 1;
-            while (reachable > index && !isLineFree(position, points[reachable] as Point)) reachable--;
-            position = points[reachable] as Point;
+            const rest = points.slice(index);
+            const farthest = rest.findLastIndex((point, offset) => offset === 0 || isLineFree(position, point));
+            position = rest[farthest] ?? position;
             path.push(position);
-            index = reachable + 1;
+            index += farthest + 1;
         }
         return path;
     }

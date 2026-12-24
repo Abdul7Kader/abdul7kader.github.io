@@ -21,27 +21,31 @@ class MapZoom {
         this.wideOnMobile = wideOnMobile;
     }
 
-    get zoomLevel(): number { return this.level; }
+    get zoomLevel(): number {
+        return this.level;
+    }
 
     /** Ganze Karte; Europa bleibt dabei auf Deutschland zentriert. */
     reset(): void {
         this.level = 1;
-        this.apply(this.model.sphere ? this.mapCenter : this.model.home ?? this.mapCenter);
+        this.apply(this.model.sphere ? this.mapCenter : (this.model.home ?? this.mapCenter));
     }
 
     zoomTo(level: number): void {
-        const focus = this.level === 1 ? this.model.home ?? this.mapCenter : this.visibleCenter;
+        const focus = this.level === 1 ? (this.model.home ?? this.mapCenter) : this.visibleCenter;
         this.level = clamp(level, 1, ZOOM.max);
         this.apply(focus);
     }
 
-    private get mapCenter(): Point { return { x: this.model.width / 2, y: this.model.height / 2 }; }
+    private get mapCenter(): Point {
+        return { x: this.model.width / 2, y: this.model.height / 2 };
+    }
 
     private get visibleCenter(): Point {
         const { scroller, svg, model } = this;
         return {
-            x: (scroller.scrollLeft + scroller.clientWidth / 2) / svg.clientWidth * model.width,
-            y: (scroller.scrollTop + scroller.clientHeight / 2) / svg.clientHeight * model.height
+            x: ((scroller.scrollLeft + scroller.clientWidth / 2) / svg.clientWidth) * model.width,
+            y: ((scroller.scrollTop + scroller.clientHeight / 2) / svg.clientHeight) * model.height
         };
     }
 
@@ -50,8 +54,8 @@ class MapZoom {
         const minWidth = this.wideOnMobile && window.innerWidth < MOBILE.breakpoint ? MOBILE.minWidth : 0;
         svg.style.width = `${Math.round(Math.max(scroller.clientWidth, minWidth) * this.level)}px`;
         requestAnimationFrame(() => {
-            scroller.scrollLeft = focus.x / model.width * svg.clientWidth - scroller.clientWidth / 2;
-            scroller.scrollTop = focus.y / model.height * svg.clientHeight - scroller.clientHeight / 2;
+            scroller.scrollLeft = (focus.x / model.width) * svg.clientWidth - scroller.clientWidth / 2;
+            scroller.scrollTop = (focus.y / model.height) * svg.clientHeight - scroller.clientHeight / 2;
         });
     }
 }
@@ -64,21 +68,38 @@ function listenForGestures(scroller: HTMLElement, zoom: MapZoom, signal: AbortSi
         const [a, b] = [...touches.values()];
         return a && b ? distance(a.clientX, a.clientY, b.clientX, b.clientY) : 0;
     };
-    const release = (event: PointerEvent) => { touches.delete(event.pointerId); pinch = null; };
+    const release = (event: PointerEvent) => {
+        touches.delete(event.pointerId);
+        pinch = null;
+    };
 
-    scroller.addEventListener('wheel', (event) => {
-        if (!event.ctrlKey && !event.metaKey) return;
-        event.preventDefault();
-        zoom.zoomTo(zoom.zoomLevel * (event.deltaY < 0 ? ZOOM.wheelStep : 1 / ZOOM.wheelStep));
-    }, { passive: false, signal });
-    scroller.addEventListener('pointerdown', (event) => { if (event.pointerType === 'touch') touches.set(event.pointerId, event); }, { signal });
-    scroller.addEventListener('pointermove', (event) => {
-        if (!touches.has(event.pointerId)) return;
-        touches.set(event.pointerId, event);
-        if (touches.size !== 2) return;
-        pinch ??= { distance: spread(), level: zoom.zoomLevel };
-        zoom.zoomTo(pinch.level * spread() / pinch.distance);
-    }, { signal });
+    scroller.addEventListener(
+        'wheel',
+        (event) => {
+            if (!event.ctrlKey && !event.metaKey) return;
+            event.preventDefault();
+            zoom.zoomTo(zoom.zoomLevel * (event.deltaY < 0 ? ZOOM.wheelStep : 1 / ZOOM.wheelStep));
+        },
+        { passive: false, signal }
+    );
+    scroller.addEventListener(
+        'pointerdown',
+        (event) => {
+            if (event.pointerType === 'touch') touches.set(event.pointerId, event);
+        },
+        { signal }
+    );
+    scroller.addEventListener(
+        'pointermove',
+        (event) => {
+            if (!touches.has(event.pointerId)) return;
+            touches.set(event.pointerId, event);
+            if (touches.size !== 2) return;
+            pinch ??= { distance: spread(), level: zoom.zoomLevel };
+            zoom.zoomTo((pinch.level * spread()) / pinch.distance);
+        },
+        { signal }
+    );
     scroller.addEventListener('pointerup', release, { signal });
     scroller.addEventListener('pointercancel', release, { signal });
 }
@@ -102,13 +123,20 @@ export function useMapZoom(model: MapModel | null, hasTouch: boolean) {
             mapZoom.reset();
         });
         resize.observe(frame);
-        return () => { listeners.abort(); resize.disconnect(); };
+        return () => {
+            listeners.abort();
+            resize.disconnect();
+        };
     }, [model]);
 
-    return useMemo(() => ({
-        scroller, svg,
-        reset: () => zoom.current?.reset(),
-        zoomIn: () => zoom.current?.zoomTo(zoom.current.zoomLevel * ZOOM.step),
-        zoomOut: () => zoom.current?.zoomTo(zoom.current.zoomLevel / ZOOM.step)
-    }), []);
+    return useMemo(
+        () => ({
+            scroller,
+            svg,
+            reset: () => zoom.current?.reset(),
+            zoomIn: () => zoom.current?.zoomTo(zoom.current.zoomLevel * ZOOM.step),
+            zoomOut: () => zoom.current?.zoomTo(zoom.current.zoomLevel / ZOOM.step)
+        }),
+        []
+    );
 }

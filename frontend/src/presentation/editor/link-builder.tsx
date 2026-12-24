@@ -13,10 +13,21 @@ export function LinkBuilder({ siteUrl }: { siteUrl: string }) {
             <h2>Persönlicher Link für eine Bewerbung</h2>
             <label>
                 Firma – erscheint in der Begrüßung und im Finale
-                <input type="text" value={company} placeholder="z. B. Musterfirma GmbH" onInput={(event) => setCompany(event.currentTarget.value)} />
+                <input
+                    type="text"
+                    value={company}
+                    placeholder="z. B. Musterfirma GmbH"
+                    onInput={(event) => setCompany(event.currentTarget.value)}
+                />
             </label>
-            <label class="check"><input type="checkbox" checked={isEnglish} onChange={(event) => setEnglish(event.currentTarget.checked)} /> Seite auf Englisch öffnen</label>
-            <output>{siteUrl}{query && `?${query}`}</output>
+            <label class="check">
+                <input type="checkbox" checked={isEnglish} onChange={(event) => setEnglish(event.currentTarget.checked)} /> Seite auf
+                Englisch öffnen
+            </label>
+            <output>
+                {siteUrl}
+                {query && `?${query}`}
+            </output>
         </section>
     );
 }

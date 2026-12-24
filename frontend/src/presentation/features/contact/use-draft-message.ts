@@ -19,7 +19,10 @@ export function useDraftMessage(question = '') {
     }, [topic]);
 
     return {
-        message, setMessage, topic, textarea,
+        message,
+        setMessage,
+        topic,
+        textarea,
         chooseTopic(label: string, text: string) {
             setTopic(label);
             if (!isUntouched) return;

@@ -12,7 +12,8 @@
         }
     };
     /** Reihenfolge: Adresszeile, eigene Wahl, Einstellung des Geräts */
-    const choose = (key, allowed, fallback) => [parameters.get(key), savedValue(key), fallback].find((value) => allowed.includes(value)) ?? allowed[0];
+    const choose = (key, allowed, fallback) =>
+        [parameters.get(key), savedValue(key), fallback].find((value) => allowed.includes(value)) ?? allowed[0];
 
     const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     const { documentElement } = document;

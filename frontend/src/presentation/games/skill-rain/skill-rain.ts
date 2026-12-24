@@ -50,7 +50,15 @@ class SkillRain implements MiniGame {
         this.skills = shuffled(skills);
         this.goldSkills = shuffled(aiSkills);
         this.targetX = field.centerX;
-        this.basket = { x: field.centerX, y: field.height - BASKET.fromBottom, width: BASKET.width, wobble: 0, squash: 0, lean: 0, contents: [] };
+        this.basket = {
+            x: field.centerX,
+            y: field.height - BASKET.fromBottom,
+            width: BASKET.width,
+            wobble: 0,
+            squash: 0,
+            lean: 0,
+            contents: []
+        };
     }
 
     /** Verschiedene Technologien, nicht Treffer */
@@ -119,9 +127,14 @@ class SkillRain implements MiniGame {
         const width = textWidth * field.labelScale;
         const margin = width / 2 + 14;
         this.items.push({
-            skill, width, x: randomBetween(margin, field.width - margin), y: -30, isGone: false,
+            skill,
+            width,
+            x: randomBetween(margin, field.width - margin),
+            y: -30,
+            isGone: false,
             speed: (randomBetween(FALL.min, FALL.max) + elapsed * FALL.gain) * Math.sqrt(field.tallness) * pace,
-            rotation: randomBetween(-0.12, 0.12), phase: Math.random() * TAU
+            rotation: randomBetween(-0.12, 0.12),
+            phase: Math.random() * TAU
         });
     }
 
@@ -133,7 +146,10 @@ class SkillRain implements MiniGame {
     }
 
     private moveBasket(dt: number): void {
-        const { basket, round: { field } } = this;
+        const {
+            basket,
+            round: { field }
+        } = this;
         const before = basket.x;
         const reach = basket.width / 2 + BASKET.edge;
         this.targetX = clamp(this.targetX, reach, field.width - reach);

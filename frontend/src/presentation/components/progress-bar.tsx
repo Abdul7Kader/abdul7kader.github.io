@@ -9,5 +9,9 @@ export function ProgressBar({ percent, class: className, barClass = 'bar' }: { p
         const timer = setTimeout(() => setWidth(percent), GROW_DELAY_MS);
         return () => clearTimeout(timer);
     }, [percent]);
-    return <div class={barClass}><i class={className} style={{ width: `${width}%`, '--full': `${percent}%` }} /></div>;
+    return (
+        <div class={barClass}>
+            <i class={className} style={{ width: `${width}%`, '--full': `${percent}%` }} />
+        </div>
+    );
 }

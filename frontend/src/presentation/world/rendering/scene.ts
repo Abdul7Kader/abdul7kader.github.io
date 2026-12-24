@@ -9,7 +9,7 @@ import type { Station } from '../state.ts';
 export interface SceneItem {
     depth: number;
     box: Box;
-    draw(c: Context): void;
+    draw: (c: Context) => void;
 }
 
 /** Was der Renderer außer dem Weltzustand wissen muss: Spielstand, Sprache, Gerät */
@@ -19,8 +19,8 @@ export interface SceneInfo extends SignContent {
     palette: WorldPalette;
     nextStation: Station | null;
     nearbyStation: Station | null;
-    isVisited(chapter: ChapterId): boolean;
-    isLocked(chapter: ChapterId): boolean;
+    isVisited: (chapter: ChapterId) => boolean;
+    isLocked: (chapter: ChapterId) => boolean;
     hasTouch: boolean;
     /** Keine Bewegung gewünscht (Systemeinstellung) */
     still: boolean;

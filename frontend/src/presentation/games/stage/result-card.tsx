@@ -16,6 +16,8 @@ export interface Outcome {
     count: number;
     previousBest: number;
     missingToNextStar: number;
+    /** 0 = nicht der Rede wert */
+    bestCombo: number;
 }
 
 /** Zählt die Punkte in kurzer Zeit hoch. */
@@ -47,13 +49,15 @@ interface ResultCardProps {
 export function ResultCard({ chapter, outcome, onAgain, onNext }: ResultCardProps) {
     const { sound } = useApp().services;
     const { t } = useI18n();
-    const { score, stars, count, previousBest, missingToNextStar } = outcome;
+    const { score, stars, count, previousBest, missingToNextStar, bestCombo } = outcome;
     const isRecord = previousBest > 0 && score > previousBest;
     const shownScore = useCountUp(score);
     const praise = t.list('games.praise')[stars];
 
     useEffect(() => {
-        const timers = STAR_SOUNDS.slice(0, stars).map((effect, index) => setTimeout(() => sound.play(effect), STAR_DELAY_MS.first + index * STAR_DELAY_MS.step));
+        const timers = STAR_SOUNDS.slice(0, stars).map((effect, index) =>
+            setTimeout(() => sound.play(effect), STAR_DELAY_MS.first + index * STAR_DELAY_MS.step)
+        );
         return () => timers.forEach(clearTimeout);
     }, []);
 
@@ -63,20 +67,35 @@ export function ResultCard({ chapter, outcome, onAgain, onNext }: ResultCardProp
         return previousBest > score ? t('games.bestShort', { n: previousBest }) : '';
     };
 
+    const notes = [comparison(), bestCombo ? t('games.bestCombo', { n: bestCombo }) : ''].filter(Boolean).join(' · ');
+
     return (
         <div class="arc-card result">
             <div class="arc-stars">
                 {Array.from({ length: MAX_STARS_PER_GAME }, (_, index) => (
-                    <i key={index} class={index < stars ? 'on' : ''} style={{ '--d': `${(STAR_DELAY_MS.first + index * STAR_DELAY_MS.step) / 1000}s` }}>★</i>
+                    <i
+                        key={index}
+                        class={index < stars ? 'on' : ''}
+                        style={{ '--d': `${(STAR_DELAY_MS.first + index * STAR_DELAY_MS.step) / 1000}s` }}
+                    >
+                        ★
+                    </i>
                 ))}
             </div>
             <h3>{praise}</h3>
-            <div class="arc-score"><b>{shownScore}</b><span>{t('games.points')}</span></div>
-            <div class={`arc-best ${isRecord ? 'new' : ''}`}>{comparison()}</div>
+            <div class="arc-score">
+                <b>{shownScore}</b>
+                <span>{t('games.points')}</span>
+            </div>
+            <div class={`arc-best ${isRecord ? 'new' : ''}`}>{notes}</div>
             <p class="arc-msg">{t(`games.${chapter}.result`, { n: count })}</p>
             <div class="arc-btns">
-                <button type="button" class="arc-again" onClick={onAgain}>↻ {t('games.again')}</button>
-                <button type="button" class="arc-next" onClick={onNext}>{t('games.toFacts')}</button>
+                <button type="button" class="arc-again" onClick={onAgain}>
+                    ↻ {t('games.again')}
+                </button>
+                <button type="button" class="arc-next" onClick={onNext}>
+                    {t('games.toFacts')}
+                </button>
             </div>
         </div>
     );

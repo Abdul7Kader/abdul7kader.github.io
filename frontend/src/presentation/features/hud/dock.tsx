@@ -11,7 +11,11 @@ function SkillStars() {
     // Ein neuer Schlüssel startet die kurze Hüpf-Animation von vorn.
     return (
         <div id="tokens" key={length} class={length ? 'bump' : ''} title={t('hud.tokens')}>
-            <span class="tk-ic">⭐</span><b>{length}</b><span>/<span>{world.skillCount}</span></span>
+            <span class="tk-ic">⭐</span>
+            <b>{length}</b>
+            <span>
+                /<span>{world.skillCount}</span>
+            </span>
         </div>
     );
 }
@@ -20,17 +24,22 @@ function Strengths() {
     const { t } = useI18n();
     const { resume } = useResume();
     const { visited } = useProgress();
-    const visitedBefore = useRef(visited).current;   // nur neu Entdecktes dreht sich herein
+    const visitedBefore = useRef(visited).current; // nur neu Entdecktes dreht sich herein
     return (
         <div id="hud-badges" title={t('hud.badges')}>
             {EXPLORABLE_CHAPTERS.map((id) => {
                 const discovered = visited.has(id);
                 const { badge } = resume.stations[id];
-                const { colors: [color], icon } = CHAPTER_APPEARANCE[id];
+                const {
+                    colors: [color],
+                    icon
+                } = CHAPTER_APPEARANCE[id];
                 return (
                     <span
-                        key={id} class={`hb ${discovered ? 'got' : ''} ${discovered && !visitedBefore.has(id) ? 'fresh' : ''}`}
-                        title={discovered ? badge : `${badge} ${t('hud.badgeOpen')}`} style={{ '--bc': color }}
+                        key={id}
+                        class={`hb ${discovered ? 'got' : ''} ${discovered && !visitedBefore.has(id) ? 'fresh' : ''}`}
+                        title={discovered ? badge : `${badge} ${t('hud.badgeOpen')}`}
+                        style={{ '--bc': color }}
                     >
                         <Icon name={icon} />
                     </span>
@@ -42,5 +51,10 @@ function Strengths() {
 
 /** Unten links: gesammelte Skill-Sterne und entdeckte Stärken */
 export function Dock() {
-    return <div id="dock" class="glass"><SkillStars /><Strengths /></div>;
+    return (
+        <div id="dock" class="glass">
+            <SkillStars />
+            <Strengths />
+        </div>
+    );
 }
