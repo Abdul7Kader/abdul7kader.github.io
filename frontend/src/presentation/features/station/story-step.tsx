@@ -3,6 +3,7 @@ import type { ExplorableChapterId } from '#shared/contracts/chapters.ts';
 import { gameRecord } from '#domain/progress/progress.ts';
 import { useApp, useI18n, useProgress, useResume } from '../../app-context.ts';
 import { starText } from '../../components/stars.tsx';
+import { useInitialFocus } from '../../components/use-initial-focus.ts';
 import { GAMES } from '../../games/catalog.ts';
 import { Quiz } from './quiz.tsx';
 import { useTypewriter } from './use-typewriter.ts';
@@ -38,16 +39,13 @@ export function StoryStep({ chapter, onPlay, onSkip }: StoryStepProps) {
     const { t } = useI18n();
     const progress = useProgress();
     const { story, ask } = useResume().resume.stations[chapter];
-    const playButton = useRef<HTMLButtonElement>(null);
     const focusTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
     const answered = Boolean(progress.answers[chapter]);
+    const playButton = useInitialFocus<HTMLButtonElement>(answered || !ask);
     const { icon, seconds } = GAMES[chapter];
     const record = gameRecord(progress, chapter);
 
-    useEffect(() => {
-        if (answered || !ask) playButton.current?.focus({ preventScroll: true });
-        return () => clearTimeout(focusTimer.current);
-    }, []);
+    useEffect(() => () => clearTimeout(focusTimer.current), []);
 
     const offerGame = () => {
         playButton.current?.scrollIntoView({ block: 'nearest', behavior: device.prefersReducedMotion ? 'auto' : 'smooth' });

@@ -73,7 +73,7 @@ auf demselben Rechner direkt nacheinander:
 | Hauptthread: Welt, Figur läuft | 39 % | 41 % |
 | Hauptthread: Dialog offen | 8 % | 2 % |
 | Hauptthread: Weltkarte | 15 % | 1 % |
-| Hauptthread: Minispiel | 36 % | 15 % |
+| Hauptthread: Minispiel | 36 % | 33 % |
 
 Der Unterschied beim Laufen liegt im Bereich der Messschwankung. Dort zeichnet der Browser selbst, der eigene Code macht rund ein
 Viertel davon aus.

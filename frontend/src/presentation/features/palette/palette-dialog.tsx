@@ -1,9 +1,10 @@
 // Suchen und springen (Strg+K oder /): Aktionen, Kapitel und alle Inhalte des Lebenslaufs.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { clamp } from '#domain/math.ts';
 import { search, splitAtMatch } from '#domain/search.ts';
 import { useApp, useI18n } from '../../app-context.ts';
 import { Dialog } from '../../components/dialog.tsx';
-import { clamp } from '#domain/math.ts';
+import { useInitialFocus } from '../../components/use-initial-focus.ts';
 import { usePaletteEntries, type PaletteEntry } from './palette-entries.ts';
 
 const MAX_RESULTS = 14;
@@ -108,13 +109,12 @@ export function PaletteDialog() {
     const allEntries = usePaletteEntries();
     const [query, setQuery] = useState('');
     const [selected, setSelected] = useState(0);
-    const input = useRef<HTMLInputElement>(null);
+    const input = useInitialFocus<HTMLInputElement>();
     const trimmed = query.trim();
     const entries = useMemo(
         () => (trimmed ? search(allEntries, trimmed, MAX_RESULTS) : allEntries.filter((entry) => entry.group !== 'content')),
         [allEntries, trimmed]
     );
-    useEffect(() => input.current?.focus(), []);
 
     const close = () => flow.close('palette');
     const run = (index: number) => {

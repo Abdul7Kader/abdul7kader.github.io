@@ -1,7 +1,7 @@
 // Rahmen aller Dialoge. Während einer offen ist, sind Welt und darunterliegende Dialoge „inert“:
 // Tastatur und Vorleseprogramme bleiben damit von selbst im obersten Dialog.
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import type { DialogId } from '#application/dialogs.ts';
 import { useApp, useI18n, useStore } from '../app-context.ts';
 
@@ -21,7 +21,7 @@ export function Dialog({ id, label, labelledBy, onBackdropClick, children }: Dia
     const isTop = useStore(dialogs).at(-1)?.id === id;
 
     // Hat der Inhalt keinen eigenen Startpunkt gesetzt, bekommt das Fenster selbst den Fokus.
-    useEffect(() => {
+    useLayoutEffect(() => {
         const element = section.current;
         if (element && !element.contains(document.activeElement)) element.focus({ preventScroll: true });
     }, []);

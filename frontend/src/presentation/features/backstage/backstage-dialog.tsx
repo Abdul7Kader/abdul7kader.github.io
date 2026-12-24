@@ -1,8 +1,8 @@
 // Easter Egg „Hinter den Kulissen“: erscheint, sobald alle Skill-Sterne gesammelt sind.
-import { useEffect, useRef } from 'preact/hooks';
 import { CHAPTER_COUNT } from '#domain/progress/progress.ts';
 import { useApp, useI18n } from '../../app-context.ts';
 import { CloseButton, Dialog, DialogHead } from '../../components/dialog.tsx';
+import { useInitialFocus } from '../../components/use-initial-focus.ts';
 import { GAMES } from '../../games/catalog.ts';
 
 const FACTS = [
@@ -20,8 +20,7 @@ export function BackstageDialog() {
         world
     } = useApp();
     const { t } = useI18n();
-    const backButton = useRef<HTMLButtonElement>(null);
-    useEffect(() => backButton.current?.focus({ preventScroll: true }), []);
+    const backButton = useInitialFocus<HTMLButtonElement>();
     const params = { games: Object.keys(GAMES).length, stars: world.skillCount, chapters: CHAPTER_COUNT };
     const close = () => flow.close('backstage');
     return (

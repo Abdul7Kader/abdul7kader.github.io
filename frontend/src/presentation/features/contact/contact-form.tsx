@@ -1,10 +1,11 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
 import { CONTACT_LIMITS, findContactProblem, type ContactProblem, type ContactRequest } from '#domain/contact.ts';
 import type { TextKey } from '#application/i18n/text-keys.ts';
 import { useApp, useI18n, useResume } from '../../app-context.ts';
 import { ExternalLink } from '../../components/external-link.tsx';
 import { Icon } from '../../components/icon.tsx';
+import { useInitialFocus } from '../../components/use-initial-focus.ts';
 import { useDraftMessage } from './use-draft-message.ts';
 
 const PROBLEM_TEXT: Record<ContactProblem['reason'], TextKey> = {
@@ -63,9 +64,8 @@ export function ContactForm({ question, onSent }: { question?: string; onSent: (
     const [problem, setProblem] = useState<ContactProblem | null>(null);
     const [lastRequest, setLastRequest] = useState<ContactRequest | null>(null);
     const form = useRef<HTMLFormElement>(null);
-    const firstField = useRef<HTMLInputElement>(null);
+    const firstField = useInitialFocus<HTMLInputElement>();
     const draft = useDraftMessage(question);
-    useEffect(() => firstField.current?.focus({ preventScroll: true }), []);
 
     const submit = async (event: SubmitEvent) => {
         event.preventDefault();
@@ -109,14 +109,7 @@ export function ContactForm({ question, onSent }: { question?: string; onSent: (
             </div>
             <div class="cf-grid">
                 <Field label={`${t('contact.name')} *`}>
-                    <input
-                        name="name"
-                        type="text"
-                        required
-                        autoComplete="name"
-                        maxLength={CONTACT_LIMITS.name}
-                        ref={company ? firstField : null}
-                    />
+                    <input name="name" type="text" required autoComplete="name" maxLength={CONTACT_LIMITS.name} ref={firstField} />
                 </Field>
                 <Field label={`${t('contact.email')} *`}>
                     <input name="email" type="email" required autoComplete="email" maxLength={CONTACT_LIMITS.email} />
@@ -129,7 +122,6 @@ export function ContactForm({ question, onSent }: { question?: string; onSent: (
                         maxLength={CONTACT_LIMITS.company}
                         placeholder={t('contact.companyPlaceholder')}
                         defaultValue={company}
-                        ref={company ? null : firstField}
                     />
                 </Field>
                 <Field

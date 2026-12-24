@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'preact/hooks';
 import { CHAPTER_COUNT, discoveredCount } from '#domain/progress/progress.ts';
 import { useApp, useI18n, useProgress, useResume } from '../../app-context.ts';
 import { Icon, type IconName } from '../../components/icon.tsx';
 import { TextWithElement } from '../../components/rich-text.tsx';
+import { useInitialFocus } from '../../components/use-initial-focus.ts';
 import { PlayerCard } from './player-card.tsx';
 import { PreferenceButtons } from './preference-buttons.tsx';
 import { useCardTilt } from './use-card-tilt.ts';
@@ -53,9 +53,8 @@ export function StartScreen() {
     const { resume } = useResume();
     const greeting = useGreeting();
     const discovered = discoveredCount(useProgress());
-    const playButton = useRef<HTMLButtonElement>(null);
+    const playButton = useInitialFocus<HTMLButtonElement>();
     const { onPointerMove, onPointerLeave, cardRef } = useCardTilt(services.device);
-    useEffect(() => playButton.current?.focus({ preventScroll: true }), []);
 
     return (
         <section id="start" class="overlay" onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>

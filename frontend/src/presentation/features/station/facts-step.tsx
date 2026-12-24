@@ -1,10 +1,11 @@
 import type { ComponentType } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useState } from 'preact/hooks';
 import type { ExplorableChapterId } from '#shared/contracts/chapters.ts';
 import { nextChapter } from '#domain/progress/progress.ts';
 import { useApp, useI18n, useProgress, useResume } from '../../app-context.ts';
 import { Icon } from '../../components/icon.tsx';
 import { starText } from '../../components/stars.tsx';
+import { useInitialFocus } from '../../components/use-initial-focus.ts';
 import type { GameResult } from '../../games/catalog.ts';
 import { CHAPTER_APPEARANCE } from '../../theme/chapters.ts';
 import { ArrivalFacts } from './facts/arrival-facts.tsx';
@@ -67,11 +68,9 @@ export function FactsStep({ chapter, result, onReplay }: FactsStepProps) {
     const progress = useProgress();
     const { stations } = useResume().resume;
     const [isNew] = useState(() => !progressService.get().visited.has(chapter));
-    const nextButton = useRef<HTMLButtonElement>(null);
-    useEffect(() => {
-        flow.discover(chapter);
-        nextButton.current?.focus({ preventScroll: true });
-    }, []);
+    const nextButton = useInitialFocus<HTMLButtonElement>();
+    // Vor dem Zeichnen, damit das Kapitel auch zählt, wenn jemand das Fenster sofort schließt.
+    useLayoutEffect(() => flow.discover(chapter), []);
 
     const { value } = stations[chapter];
     const next = nextChapter(progress);

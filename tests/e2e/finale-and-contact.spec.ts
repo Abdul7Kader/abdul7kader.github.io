@@ -44,6 +44,25 @@ test('Der Firmenname aus dem Finale steht im Formular; Esc schließt nur den obe
     await expect(site.station).toBeVisible();
 });
 
+test('Wer sofort lostippt, behält den Cursor in seinem Feld', async ({ site }) => {
+    await site.open();
+    const focused = await site.page.evaluate(
+        () =>
+            new Promise<string | null | undefined>((resolve) => {
+                const observer = new MutationObserver(() => {
+                    const email = document.querySelector<HTMLInputElement>('#contact [name=email]');
+                    if (!email) return;
+                    observer.disconnect();
+                    email.focus();
+                    setTimeout(() => resolve(document.activeElement?.getAttribute('name')), 500);
+                });
+                observer.observe(document.body, { childList: true, subtree: true });
+                window.cvApp?.open('contact');
+            })
+    );
+    expect(focused).toBe('email');
+});
+
 test('Unvollständige Angaben werden erklärt', async ({ site }) => {
     await site.open({ hash: '#kontakt' });
     await submit(site);

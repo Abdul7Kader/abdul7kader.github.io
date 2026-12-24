@@ -1,5 +1,5 @@
 // Letztes Kapitel „Ihr Unternehmen“: Foto mit dem Firmennamen auf dem T-Shirt, Gesprächsfragen und Kontakt.
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { EXPLORABLE_CHAPTERS, FINALE } from '#shared/contracts/chapters.ts';
 import {
     answeredCount,
@@ -13,6 +13,7 @@ import {
 import { useApp, useI18n, useProgress, useResume } from '../../app-context.ts';
 import { ExternalLink, phoneLink } from '../../components/external-link.tsx';
 import { Icon } from '../../components/icon.tsx';
+import { useInitialFocus } from '../../components/use-initial-focus.ts';
 import { CHAPTER_APPEARANCE } from '../../theme/chapters.ts';
 import { ShirtPhoto } from './shirt-photo.tsx';
 
@@ -23,10 +24,7 @@ function CompanyField({ onSubmit }: { onSubmit: () => void }) {
     const { progress } = useApp().services;
     const { t } = useI18n();
     const [company, setCompany] = useState(() => progress.get().company);
-    const input = useRef<HTMLInputElement>(null);
-    useEffect(() => {
-        if (!company) input.current?.focus({ preventScroll: true });
-    }, []);
+    const input = useInitialFocus<HTMLInputElement>(!company);
     const change = (value: string) => {
         setCompany(value);
         progress.setCompany(value);

@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'preact/hooks';
 import type { ExplorableChapterId } from '#shared/contracts/chapters.ts';
 import type { Question } from '#shared/contracts/resume.ts';
 import { useApp, useI18n, useProgress, useResume } from '../../app-context.ts';
 import { Icon } from '../../components/icon.tsx';
+import { useInitialFocus } from '../../components/use-initial-focus.ts';
 
 const QUESTION_ID = 'quiz-question';
 const LETTERS = 'ABCD';
@@ -23,13 +23,10 @@ export function Quiz({ chapter, ask, onAnswered }: QuizProps) {
     const { t } = useI18n();
     const { countries } = useResume().profile;
     const answer = useProgress().answers[chapter];
-    const heading = useRef<HTMLHeadingElement>(null);
     const fill = (text: string) => text.replaceAll(COUNTRIES_PLACEHOLDER, String(countries.length));
 
     // Fokus auf die Frage, nicht auf Antwort A – sonst wirkt sie wie vorausgewählt.
-    useEffect(() => {
-        if (!answer) heading.current?.focus({ preventScroll: true });
-    }, []);
+    const heading = useInitialFocus<HTMLHeadingElement>(!answer);
 
     const choose = (choice: number) => {
         const right = choice === ask.right;
