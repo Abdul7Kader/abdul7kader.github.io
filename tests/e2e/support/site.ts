@@ -7,6 +7,8 @@ import { sampleActivity } from './sample-activity.ts';
 
 /** Meldungen der Browser zu Ausfällen, die ein Test absichtlich herbeiführt. Jeder Browser formuliert sie anders. */
 const SIMULATED_FAILURE = /Failed to load resource|formsubmit\.co/;
+/** etwas länger, als die Ergebniskarte nach dem Ende auf sich warten lässt */
+const RESULT_TIMEOUT_MS = 1500;
 
 type Theme = 'light' | 'dark';
 type Method = keyof TestApi;
@@ -79,6 +81,13 @@ export class Site {
         await this.station.locator('.game-card .btn').click();
         await this.station.locator('.arc-go').click();
         await expect(this.station.locator('.arc-ov')).toBeHidden();
+    }
+    /** Beendet das Spiel, sobald der Countdown vorbei ist – wie lange er dauert, hängt vom Rechner ab. */
+    async finishGame(): Promise<void> {
+        await expect(async () => {
+            await this.call('finishGame');
+            await expect(this.station.locator('.arc-card.result')).toBeVisible({ timeout: RESULT_TIMEOUT_MS });
+        }).toPass();
     }
 
     dialog(id: string): Locator {

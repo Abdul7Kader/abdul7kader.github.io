@@ -65,10 +65,7 @@ for (const theme of ['light', 'dark'] as const) {
             await expectReadable(site, 'Startkarte');
             await site.station.locator('.arc-go').click();
             await expect(site.station.locator('.arc-ov')).toBeHidden();
-            await expect(async () => {
-                await site.call('finishGame');
-                await expect(site.station.locator('.arc-card.result')).toBeVisible({ timeout: 300 });
-            }).toPass();
+            await site.finishGame();
             await expectReadable(site, 'Ergebniskarte');
         });
     });

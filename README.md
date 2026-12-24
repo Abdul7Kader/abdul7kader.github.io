@@ -38,6 +38,7 @@ Nützliche Adressen: `?lang=en`, `?theme=dark`, `?firma=Musterfirma`, `#lebensla
 | `npm run check` | Typen, Regeln, Formatierung, Unit- und Architekturtests, Daten |
 | `npm run test:e2e` | Browser-Tests gegen `dist/` (einmalig: `npx playwright install chromium`) |
 | `npm run measure` | Ladegewicht und Rechenlast messen |
+| `npm run frame-rate` | Bilder pro Sekunde in jedem Minispiel |
 | `npm run screenshots` | Bilder aller Ansichten nach `shots/` |
 | `npm run texts` | `docs/texte.md` neu schreiben und Doppelungen melden |
 | `npm run preview-image` | Vorschaubild für geteilte Links erzeugen |

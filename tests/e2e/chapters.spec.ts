@@ -28,8 +28,7 @@ for (const chapter of EXPLORABLE_CHAPTERS) {
         await expect
             .poll(() => site.station.locator('canvas.arc-cnv').evaluate((canvas: HTMLCanvasElement) => canvas.width))
             .toBeGreaterThan(300);
-        await site.page.waitForTimeout(1500); // nach dem Countdown läuft das Spiel
-        await site.call('finishGame');
+        await site.finishGame();
         await site.station.locator('.arc-next').click();
 
         await expect(site.station.locator('.achv')).toBeVisible();
