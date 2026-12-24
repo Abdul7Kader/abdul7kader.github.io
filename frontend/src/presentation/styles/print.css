@@ -1,12 +1,13 @@
 /* Druck
-   Strg+P druckt nur den kompakten Lebenslauf, immer hell. */
+   Strg+P druckt nur den kompakten Lebenslauf (features/cv/print-cv.tsx), immer hell. */
 
-/* ---------------------------------------------------------------- Druck / PDF */
+#print { display: none; }
+
 @media print {
     @page { size: A4; margin: 12mm; }
     body { background: #fff; overflow: visible; height: auto; }
-    body > *:not(#cv) { display: none !important; }
-    #cv { display: block !important; position: static; padding: 0; background: #fff; backdrop-filter: none; overflow: visible; animation: none; }
+    body > *:not(#print) { display: none !important; }
+    #print { display: block; }
     .cv-sheet { max-width: none; animation: none; margin: 0; }
     .cv-page { box-shadow: none; border-radius: 0; padding: 0; }
     .no-print { display: none !important; }
@@ -14,7 +15,7 @@
     .cv-tl > li, .cv-projects li, .cv-strengths div, .cv-lang, .cv-dl dd { break-inside: avoid; }
     .cv-strengths { grid-template-columns: repeat(4, 1fr); }
     .cv-grid h2, .cv-grid h4 { break-after: avoid; }
-    .bar i { transition: none; }
+    .bar i { width: var(--full) !important; transition: none; }   /* Balken sofort in voller Länge */
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .cv-contact .only-print { display: inline-flex; }
 }

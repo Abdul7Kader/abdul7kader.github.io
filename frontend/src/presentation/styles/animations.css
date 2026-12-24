@@ -29,5 +29,5 @@
     animation: pingT 1.8s ease-out infinite; will-change: transform, opacity;
 }
 @keyframes pingT { from { transform: scale(1); opacity: 0.55; } 70%, to { transform: scale(2.6); opacity: 0; } }
-body.is-covered #hud *, body.is-covered #hud *::before, body.is-covered #hud *::after,
-body.is-covered #dock *, body.is-covered #minimap, body.is-covered #bubbles *, body.is-covered #toasts * { animation-play-state: paused; }
+.is-covered #hud *, .is-covered #hud *::before, .is-covered #hud *::after,
+.is-covered #dock *, .is-covered #minimap, .is-covered #bubbles * { animation-play-state: paused; }

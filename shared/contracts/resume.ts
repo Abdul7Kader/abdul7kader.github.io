@@ -2,6 +2,7 @@
 // Das Frontend nutzt nur die Typen – die Prüfung läuft im Backend und kostet im Browser nichts.
 import { z } from 'zod';
 import { EXPLORABLE_CHAPTERS, FINALE } from './chapters.ts';
+import { CONTENT_ICONS } from './icons.ts';
 
 export const BUILDING_TYPES = ['shop', 'studio', 'refinery', 'stadium', 'restaurant', 'drivingschool'] as const;
 /** Sprachniveau nach dem Gemeinsamen Europäischen Referenzrahmen */
@@ -16,6 +17,8 @@ const optionalText = z.string();
 const month = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'erwartet JJJJ oder JJJJ-MM');
 /** Zeitraum; end = null heißt: läuft noch */
 const periodSchema = z.strictObject({ start: month, end: month.nullable() });
+
+const icon = z.enum(CONTENT_ICONS);
 
 const questionSchema = z
     .strictObject({ question: text, options: z.array(text).min(2).max(4), right: z.int().nonnegative(), reveal: text })
@@ -38,17 +41,17 @@ export const resumeSchema = z.strictObject({
     availability: text,
     summary: text,
     contact: z.strictObject({ email: optionalText, phone: optionalText, linkedin: optionalText, github: optionalText, form: optionalText }),
-    strengths: z.array(z.strictObject({ icon: text, title: text, text })),
+    strengths: z.array(z.strictObject({ icon, title: text, text })),
     aiSkills: z.array(z.strictObject({ name: text, text })),
     facts: z.array(text),
     stations: z.strictObject({
         ...(Object.fromEntries(EXPLORABLE_CHAPTERS.map((id) => [id, chapterSchema])) as Record<(typeof EXPLORABLE_CHAPTERS)[number], typeof chapterSchema>),
         [FINALE]: finaleSchema
     }),
-    hobbies: z.array(text),
-    volunteer: z.array(z.strictObject({ date: text, title: text, role: text, icon: text, text })),
+    hobbies: z.array(z.strictObject({ name: text, icon })),
+    volunteer: z.array(z.strictObject({ date: text, title: text, role: text, icon, text })),
     extras: z.array(z.strictObject({ name: text, text })),
-    education: z.array(z.strictObject({ period: periodSchema, title: text, detail: text, bullets: z.array(text).optional(), languageCourse: z.boolean().optional() })),
+    education: z.array(z.strictObject({ period: periodSchema, title: text, institution: text, graduation: text.optional(), bullets: z.array(text).optional(), languageCourse: z.boolean().optional() })),
     travels: z.strictObject({
         /** Heimatländer, einzeln und als Beschriftung */
         home: z.array(text), homeLabel: text,
@@ -58,7 +61,7 @@ export const resumeSchema = z.strictObject({
     skills: z.array(z.strictObject({ name: text, items: z.array(text), strongest: z.array(text), note: optionalText })),
     languages: z.array(z.strictObject({ name: text, level: text, cefr: z.enum(LANGUAGE_LEVELS) })),
     experience: z.array(z.strictObject({
-        period: periodSchema, role: text, company: text, bullets: z.array(text).optional(),
+        period: periodSchema, role: text, company: text, location: text, bullets: z.array(text).optional(),
         /** Hinweis unter der Stelle, z. B. „100 % ohne KI-Werkzeuge“ */
         badge: text.optional(), note: text.optional(),
         /** eigenes Unternehmen · zählt als Softwareentwicklung (für „seit X Jahren Entwickler“) */
@@ -68,7 +71,7 @@ export const resumeSchema = z.strictObject({
         title: text, tag: text, tech: optionalText, detail: text, stage: text.optional(), link: optionalText,
         progress: z.number().min(0).max(MAX_PROGRESS_PERCENT), building: z.enum(BUILDING_TYPES)
     })),
-    links: z.array(z.strictObject({ title: text, note: text, url: optionalText, icon: text })),
+    links: z.array(z.strictObject({ title: text, note: text, url: optionalText, icon })),
     traits: z.array(text),
     profileImage: text,
     finaleImage: text

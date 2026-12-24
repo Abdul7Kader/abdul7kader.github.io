@@ -12,5 +12,5 @@
 .pdf-mode .cv-tl > li { grid-template-columns: 112px 1fr; gap: 10px; }
 .pdf-mode .cv-dl { grid-template-columns: 130px 1fr; }
 .pdf-mode .cv-strengths { grid-template-columns: repeat(4, 1fr); }
-.pdf-mode .bar i { transition: none; }
+.pdf-mode .bar i { width: var(--full) !important; transition: none; }
 .pdf-mode .cv-contact a, .pdf-mode .cv-contact span { display: inline-flex; align-items: center; gap: 4px; }
