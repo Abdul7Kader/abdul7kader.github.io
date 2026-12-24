@@ -11,7 +11,7 @@ const MEASURE_MS = 4000;
 const SCREEN = { viewport: { width: 1600, height: 900 }, deviceScaleFactor: 2 };
 const COMPRESSED_FILES = /\.(jpg|png|woff2)$/;
 /** Höchstwerte; darüber endet das Skript mit einem Fehler. */
-const LIMITS = { requests: 45, kilobytes: 330 };
+const LIMITS = { requests: 25, kilobytes: 280 };
 
 interface Scenario {
     name: string;

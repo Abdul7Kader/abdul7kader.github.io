@@ -54,22 +54,22 @@ Legende: ✅ umgesetzt · ⏳ wartet auf Abdul · ☐ offen
   - Den Knopf „Jetzt kontaktieren“ gibt es im HUD neben der Suche, in der Suche (Strg+K) und im Lebenslauf.
   - ⏳ **Einmalig nötig:** Nach der ersten echten Anfrage schickt FormSubmit eine Aktivierungs-Mail an Abdul. Bitte bestätigen, erst danach werden Anfragen zugestellt.
   - Optional: Den Alias, den FormSubmit danach anzeigt, im Admin unter „Kontaktformular“ eintragen. Dann steht die Adresse gar nicht mehr im Code.
-- ✅ **#15 Farbiges PDF.** „Als PDF speichern“ erzeugt die Datei selbst, farbig und im A4-Format. Die Umbrüche liegen zwischen den Einträgen, der Text ist auswählbar und die Links sind klickbar. Die Bibliotheken liegen lokal in `vendor/`.
+- ✅ **#15 Farbiges PDF.** „Als PDF speichern“ erzeugt die Datei selbst, farbig und im A4-Format. Die Umbrüche liegen zwischen den Einträgen, der Text ist auswählbar und die Links sind klickbar. Die Bibliotheken liefert die Seite selbst aus.
 
-## Runde 3 (Nacht 1: 11.11.2026 · Nacht 2: 12.11.2026 · Plan: `docs/REFACTORING-PLAN.md` · Bericht: `docs/REFACTORING-BERICHT.md`)
+## Runde 3 (Nacht 1: 11.11.2026 · Nacht 2: 12.11.2026 · Plan: `docs/archiv/REFACTORING-PLAN.md` · Bericht: `docs/archiv/REFACTORING-BERICHT.md`)
 
 Branch `abdul7kader/refactoring`. Kein Merge auf `main` ohne Freigabe.
 
 - ✅ **Neustrukturierung:** ES-Module in klaren Ordnern (`config/`, `core/`, `world/`, `games/`, `ui/`, `app/`, `i18n/`), benannte Konstanten statt Zahlen, eine Aufgabe pro Datei. CSS nach Bereichen in `css/`.
 - ✅ **Code-Review:** ESLint sauber, gemeinsame Zeichenhilfen, aufgeräumte Listener, Fokus bleibt in Dialogen, sichtbare Fokusrahmen, `!important` nur noch, wo nötig.
 - ✅ **Performance:** Hauptthread vorher → jetzt: Welt steht 100 → 13–15 %, Welt läuft 100 → 29–35 %, Dialog 53 → 1 %, Minispiel 63 → 27–30 %. Alle Zielwerte erreicht (Messung ohne Grafikkarte, siehe Bericht).
-- ✅ **Englisch überall:** Oberfläche, Minispiele, Welt-Schilder, Lebenslauf, PDF, Formular, Weltkarte, Admin, Unterseiten. Umschalter DE/EN, `?lang=en`. ⏳ Abdul prüft die Übersetzung in `data/resume.en.js`.
+- ✅ **Englisch überall:** Oberfläche, Minispiele, Welt-Schilder, Lebenslauf, PDF, Formular, Weltkarte, Admin, Unterseiten. Umschalter DE/EN, `?lang=en`. ⏳ Abdul prüft die Übersetzung in `database/resume/en.json`.
 - ✅ **Dark Mode:** System/Hell/Dunkel ohne Aufblitzen. Oberfläche, Spielwelt bei Nacht (leuchtende Laternen), Projekt-Viertel mit Sternenhimmel, Weltkarte, GitHub, Admin, Unterseiten. PDF und Druck bleiben hell. Kontrast in beiden Modi nach WCAG AA geprüft.
 - ✅ **Lücken aus Runde 2:** GitHub-Leuchtwand (#3, #16; seit Runde 4 auf dem Tech-Lab-Dach), Weltkarte mit Weltansicht und Pinch-/Strg-Zoom (#7), Projekt-Viertel zoom- und verschiebbar (#11), Datenschutz-Seite (#14), Linkseite `/links/` mit Admin (#18), Abzeichen als Icons (#17), Textliste ohne Doppelungen (#10).
 - ✅ **Qualität:** Tests für Smoke (DE/EN, Hell/Dunkel), Sprachen, Kontrast, Screenshots, Leistung; CI auf GitHub mit Chromium, Firefox und WebKit; README.
 - ✅ **Nachtrag 12.11. morgens:** Projekt-Viertel begehbar – Abdul läuft zum angetippten Gebäude und zeigt das Projekt, Pfeiltasten und Enter gehen auch (#11). Minispiele nachts mit Sternen, Mond und dunklerer Landschaft.
 
-## Runde 4 (13.11.2026 · Plan: `docs/PLAN-RUNDE-4.md` · Bericht: oben in `docs/REFACTORING-BERICHT.md`)
+## Runde 4 (13.11.2026 · Plan: `docs/archiv/PLAN-RUNDE-4.md` · Bericht: oben in `docs/archiv/REFACTORING-BERICHT.md`)
 
 - ✅ **Fehler:** Kontaktformular schließt nach dem Senden (keine falsche Fehlermeldung mehr), Farbmodus nur Hell/Dunkel, Knöpfe und Firmenfeld in beiden Modi lesbar, Spielfenster nutzt den ganzen Bildschirm.
 - ✅ **Inhalte:** keine Flaggen, Sprachkurse zusammengelegt, Deutsch C2 (GER), Business-Viertel ohne „KI-generierter Code“, Telekom und PSI ohne Doppelungen, Tech-Lab nur Werkzeuge + GitHub (Leuchtwand auf dem Dach, Werkstatt entfällt), Projekt-Baustelle ohne GitHub, Rustfall ohne Filmbezug, Finale-Knopf „Abdul Kader kontaktieren“, Doppelungen bereinigt.
@@ -97,3 +97,12 @@ Branch `abdul7kader/refactoring`. Kein Merge auf `main` ohne Freigabe.
 - ⏳ Englische Texte in `data/resume.en.js` gegenlesen
 - ⏳ Datenschutz-Seite prüfen (ggf. Impressum ergänzen, falls rechtlich nötig)
 - ⏳ Vorschau prüfen und freigeben, danach Merge auf `main` und die Issues schließen
+
+## Runde 6: Umbau in Schichten (Plan: `docs/CODE-REVIEW-UND-PLAN.md` · Ergebnis: `docs/ARCHITEKTUR.md`)
+
+- ✅ Database, Backend, Frontend und gemeinsamer Vertrag getrennt; Schichten per Test abgesichert.
+- ✅ TypeScript, Preact und Vite statt Skripten und HTML-Zeichenketten.
+- ✅ Weniger Last im Browser: Teile laden erst bei Bedarf, Schriften kommen von der eigenen Seite.
+- ✅ Admin ohne Schein-Passwort: prüft Eingaben und erzeugt JSON zum Einchecken.
+- ⏳ Vor dem Merge: *Settings → Pages → Source* auf „GitHub Actions“ stellen.
+- ⏳ `datenschutz.html` gegenlesen (Schriften und GitHub-Abschnitt sind geändert).

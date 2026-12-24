@@ -92,4 +92,4 @@ Ein Architektur-Test prüft diese Regeln bei jeder Änderung.
 7. **Browser schonen:** Code-Splitting, eigene Schriftdateien, nur die gewählte Sprache laden.
 8. **Absichern:** Tests, Bildvergleich alt/neu, Messung alt/neu, CI, Veröffentlichung, Anleitung.
 
-Jeder Schritt wird auf dem Branch einzeln eingecheckt.
+Ergebnis und Messwerte: [ARCHITEKTUR.md](ARCHITEKTUR.md).

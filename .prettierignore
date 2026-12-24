@@ -9,3 +9,4 @@ database/activity/
 # eigenständige Seite, wird unverändert ausgeliefert
 frontend/public/leonai-explains/
 docs/archiv/
+*.md

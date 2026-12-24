@@ -1,0 +1,58 @@
+# Veröffentlicht die Seite: GitHub-Zahlen holen, API erzeugen, Seite bauen, auf GitHub Pages ablegen.
+# Läuft bei jeder Änderung auf main und einmal täglich, damit die Zahlen aktuell bleiben – ohne einen Commit pro Tag.
+#
+# Einmalig nötig: Settings → Pages → Build and deployment → Source: „GitHub Actions“.
+# Freiwillig: Secret ACTIVITY_TOKEN, dann zählen auch private Commits mit (nur als Zahl, siehe README).
+name: Veröffentlichen
+
+on:
+    push:
+        branches: [main]
+    schedule:
+        - cron: '17 4 * * *'
+    workflow_dispatch:
+
+concurrency:
+    group: pages
+    cancel-in-progress: false
+
+permissions:
+    contents: read
+
+jobs:
+    check:
+        if: github.event_name == 'push'
+        uses: ./.github/workflows/check.yml
+
+    deploy:
+        needs: check
+        # Der tägliche Lauf überspringt die Prüfung: Der Code hat sich seit dem letzten Mal nicht geändert.
+        if: ${{ !cancelled() && (needs.check.result == 'success' || needs.check.result == 'skipped') }}
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            pages: write
+            id-token: write
+        environment:
+            name: github-pages
+            url: ${{ steps.pages.outputs.page_url }}
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+            - run: npm ci
+            - name: GitHub-Zahlen holen
+              # Nach einer Änderung geht die Seite auch ohne frische Zahlen online (dann mit dem Stand aus database/).
+              # Beim täglichen Lauf sind sie der einzige Zweck: Scheitert er, bleibt die bisherige Seite stehen.
+              continue-on-error: ${{ github.event_name == 'push' }}
+              env:
+                  GH_TOKEN: ${{ secrets.ACTIVITY_TOKEN || secrets.GITHUB_TOKEN }}
+              run: npm run activity:sync -- "${{ github.repository_owner }}"
+            - run: npm run build
+            - uses: actions/upload-pages-artifact@v3
+              with:
+                  path: dist
+            - id: pages
+              uses: actions/deploy-pages@v4

@@ -1,95 +1,75 @@
 # Interaktiver Lebenslauf – Abdul Kader Sabouni
 
-Ein Lebenslauf als kleine, begehbare Spielwelt mit sechs Rätselfragen und sechs Minispielen, einem begehbaren Projekt-Viertel von oben
-und einem Easter Egg für alle Skill-Sterne – oder kompakt als eine Seite mit PDF-Export.
-Statische Seite für GitHub Pages: kein Build-Schritt, keine Abhängigkeiten im Browser.
-Die Seite gibt es auf Deutsch und Englisch, hell und dunkel.
+Ein Lebenslauf als kleine, begehbare Spielwelt: sechs Kapitel mit Rätselfrage und Minispiel, ein Projekt-Viertel von oben
+und ein Finale. Wer es eilig hat, bekommt alles auf einer Seite, auch als PDF. Deutsch und Englisch, hell und dunkel.
 
-- **Seite:** `index.html` · **Linkseite:** `links/` · **Datenschutz:** `datenschutz.html` · **Pflege:** `admin.html`
-
-## Inhalte pflegen
-
-Alle Lebenslauf-Inhalte stehen in zwei Dateien:
-
-| Datei | Inhalt |
-|---|---|
-| `data/resume.de.js` | Deutsche Fassung (Grundlage) |
-| `data/resume.en.js` | Englische Fassung. Was hier fehlt, wird aus der deutschen übernommen (Objekte feldweise, Listen ganz). |
-
-Am bequemsten geht das über `admin.html`. Dort oben die Sprache wählen, Felder ändern, „generieren“ klicken und
-den Code in die angezeigte Datei kopieren. Im Admin gibt es außerdem einen Generator für personalisierte
-Bewerbungslinks (`?firma=Musterfirma`, optional `&lang=en`).
-
-Oberflächentexte (Knöpfe, Hinweise, Minispiele) stehen in `js/i18n/de.js` und `js/i18n/en.js`, beide mit denselben
-Schlüsseln. Fehlt ein Schlüssel, zeigt die Seite den deutschen Text und warnt in der Konsole.
-
-Je Station gibt es in den Lebenslauf-Daten eine Rätselfrage (`ask`), den Nutzen fürs Team (`value`) und einen Ausblick
-(`teaser`), im Finale Gesprächsfragen (`questions`). Aufbau und Gründe: `docs/PSYCHOLOGIE.md`.
+**Technik:** TypeScript, Preact, Canvas ohne Spiele-Engine, Vite, Zod, Vitest, Playwright. Läuft auf GitHub Pages.
 
 ## Aufbau
 
 ```
-index.html            Seite (lädt css/*.css, data/resume.*.js und js/main.js als ES-Modul)
-css/                  Stile nach Bereichen; tokens.css = Farben/Abstände, dark.css = Dunkelmodus
-data/                 Lebenslauf-Inhalte (Deutsch/Englisch)
-assets/img/           Fotos
-assets/data/          Kartendaten (Europa, Welt) – werden erst beim Öffnen geladen
-js/main.js            Einstieg: verbindet Welt, Spielstand und Oberfläche
-js/core/              Hilfen: DOM, Mathe, Speicher, Ereignisse, i18n, Farbmodus, Audio, Icons
-js/config/            Stellschrauben: Weltaufbau, Zeiten, Leistung, Farben (Tag/Nacht)
-js/world/             Spielwelt: Aufbau, Wegfindung, Eingabe, Renderer, Sprites (Gebäude, Menschen, Natur)
-js/games/             Minispiel-Engine und die sechs Spiele
-js/ui/                Dialoge, HUD, Lebenslauf, PDF, Kontakt, Weltkarte, GitHub, Projekt-Viertel
-js/app/               Spielstand und Inhalte der aktuellen Sprache
-js/i18n/              Oberflächentexte
-links/                Linkseite
-vendor/               jsPDF und html2canvas (lokal, nur für „Als PDF speichern“)
-tests/                Smoke-, Sprach-, Kontrast-, Screenshot- und Leistungstests
-tools/                Entwicklungswerkzeuge (Server, Kartendaten, Textliste, Vorschaubild, ungenutztes CSS)
-docs/                 Plan, Bericht, Textliste, Konzept (PSYCHOLOGIE.md: warum die Seite so aufgebaut ist)
+database/    Daten als JSON: Lebenslauf, Karten, GitHub-Zahlen
+backend/     prüft die Daten, holt GitHub-Zahlen, erzeugt die API
+shared/      Vertrag zwischen Backend und Frontend: Schemas, Typen, Adressen
+frontend/    die Webseite; bekommt Daten nur über die API
+tests/       Unit-, Architektur- und Browser-Tests, Messung
+tools/       Textliste, Kartendaten
+docs/        Architektur, Konzept, Textliste
 ```
 
-## Entwickeln
+Backend und Frontend sind in dieselben Schichten geteilt (`domain`, `application`, `infrastructure`, dazu `presentation` im
+Frontend). Wer was kennen darf und warum: [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md).
 
-Voraussetzung: Node.js 20 oder neuer. Für die Tests zusätzlich Playwright (`npm install --no-save playwright`
-und `npx playwright install chromium`).
+## Starten
+
+Voraussetzung: Node.js 22.18 oder neuer.
 
 ```bash
-npm install          # nur Entwicklungswerkzeuge (ESLint)
-npm run serve        # http://127.0.0.1:8080 (ES-Module brauchen einen Server, file:// geht nicht)
-npm run lint         # ESLint
-npm test             # Smoke-Test (DE hell, EN dunkel), Sprachen, Kontrast, Kontakt, GitHub-Skript
-npm run perf         # Rechenlast messen (Hauptthread, CPU)
-npm run texte        # docs/texte.md neu erzeugen und Doppelungen melden
+npm install
+npm run dev          # http://localhost:5173
 ```
 
-Nützliche Adressen beim Testen: `?lang=en`, `?theme=dark`, `?firma=Musterfirma`, `#lebenslauf`, `#kontakt`.
+Nützliche Adressen: `?lang=en`, `?theme=dark`, `?firma=Musterfirma`, `#lebenslauf`, `#kontakt`, `/admin.html`, `/links/`.
 
-Die GitHub Action `ci.yml` prüft jede Änderung: Linter, Smoke-Test in Chromium, Firefox und WebKit, Sprachen,
-Kontrast, Kontaktformular, GitHub-Skript und ob `docs/texte.md` aktuell ist. `github-activity.yml` aktualisiert
-täglich `github-activity.json` für die Beitrags-Kacheln, die Leuchtwand auf dem Tech-Lab und „Commits im Überblick“.
+| Befehl | Zweck |
+|---|---|
+| `npm run build` | fertige Seite nach `dist/` |
+| `npm run preview` | die fertige Seite ansehen (http://localhost:4173) |
+| `npm run check` | Typen, Regeln, Formatierung, Unit- und Architekturtests, Daten |
+| `npm run test:e2e` | Browser-Tests gegen `dist/` (einmalig: `npx playwright install chromium`) |
+| `npm run measure` | Ladegewicht und Rechenlast messen |
+| `npm run screenshots` | Bilder aller Ansichten nach `shots/` |
+| `npm run texts` | `docs/texte.md` neu schreiben und Doppelungen melden |
+| `npm run format` | alles einheitlich formatieren |
 
-## GitHub-Zahlen mit privaten Projekten (einmalig einrichten)
+## Inhalte pflegen
 
-Ohne weitere Einstellung zeigt die Seite nur öffentliche Zahlen. Damit Commits aus privaten Repositories mitzählen:
+| Was | Wo |
+|---|---|
+| Lebenslauf, deutsch (Grundlage) | `database/resume/de.json` |
+| Lebenslauf, englisch (nur, was abweicht) | `database/resume/en.json` |
+| Texte der Oberfläche | `frontend/src/application/i18n/locales/` |
 
-1. **Profil:** GitHub → Profilbild → *Settings* → *Public profile* → *Contributions & activity* →
-   „Include private contributions on my profile“ einschalten.
-2. **Token anlegen:** *Settings* → *Developer settings* → *Personal access tokens* → *Fine-grained tokens* →
-   *Generate new token*. Name z. B. `cv-activity`, Ablauf nach Wunsch (danach neu anlegen),
-   *Repository access:* „All repositories“, *Permissions → Repository permissions:* „Contents: Read-only“ und
-   „Metadata: Read-only“. Keine Schreibrechte.
-3. **Als Secret speichern:** in diesem Repository *Settings* → *Secrets and variables* → *Actions* →
-   *New repository secret*, Name `ACTIVITY_TOKEN`, Wert = das Token.
-4. **Testen:** *Actions* → „GitHub-Aktivität aktualisieren“ → *Run workflow*. Im Log steht danach
-   „Commits gesamt … (davon privat …)“.
+Bequemer geht es über `/admin.html`: Felder ändern, das erzeugte JSON in die angezeigte Datei kopieren, einchecken. Die Seite
+speichert selbst nichts und braucht deshalb kein Passwort. Sie prüft die Eingaben mit demselben Schema wie das Backend und
+erzeugt auch persönliche Bewerbungslinks (`?firma=…`).
 
-Gespeichert werden nur Zahlen (Commits gesamt, letzte 3/6/12 Monate, davon privat, Anzahl der Projekte) –
-keine Namen privater Repositories und keine Commit-Texte daraus. Die Liste „Letzte Commits“ zeigt weiterhin nur
-öffentliche Repositories.
+Fehlt ein Pflichtfeld oder passen die Sprachen nicht zusammen, bricht `npm run build` ab und nennt die Stelle.
 
-## Leistung
+## Veröffentlichen
 
-Die Welt zeichnet nur, was sich ändert: Unbewegliches liegt vorgerendert in Sprites und einer statischen Ebene.
-Die Bildrate richtet sich nach der Lage (60 Bilder/s beim Laufen, 15 im Stand, 0 hinter Dialogen), beim Fahren
-der Kamera wird mit geringerer Pixeldichte gezeichnet. Messwerte stehen in `docs/REFACTORING-BERICHT.md`.
+`.github/workflows/check.yml` prüft jede Änderung in Chromium, Firefox und WebKit. `deploy.yml` veröffentlicht nach jeder
+Änderung auf `main` und einmal täglich mit frischen GitHub-Zahlen.
+
+**Einmalig einstellen:** *Settings → Pages → Build and deployment → Source:* „GitHub Actions“.
+
+## GitHub-Zahlen mit privaten Projekten
+
+Ohne weitere Einstellung zählen nur öffentliche Beiträge. Damit auch private mitzählen (nur als Zahl, nie mit Namen oder
+Commit-Texten):
+
+1. **Profil:** *Settings → Public profile → Contributions & activity →* „Include private contributions on my profile“.
+2. **Token:** *Settings → Developer settings → Fine-grained tokens → Generate new token*. Zugriff auf „All repositories“,
+   Rechte „Contents: Read-only“ und „Metadata: Read-only“, keine Schreibrechte.
+3. **Secret:** in diesem Repository *Settings → Secrets and variables → Actions → New repository secret*, Name `ACTIVITY_TOKEN`.
+4. **Testen:** *Actions → Veröffentlichen → Run workflow*. Im Schritt „GitHub-Zahlen holen“ steht danach „davon privat …“.

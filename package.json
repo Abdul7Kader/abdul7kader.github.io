@@ -16,17 +16,22 @@
         "#presentation/*": "./frontend/src/presentation/*"
     },
     "scripts": {
-        "api:build": "node backend/src/cli/publish-api.ts",
-        "api:check": "node backend/src/cli/publish-api.ts --check",
-        "activity:sync": "node backend/src/cli/sync-activity.ts",
         "dev": "npm run api:build && vite",
         "build": "npm run api:build && vite build",
         "preview": "vite preview",
+        "api:build": "node backend/src/cli/publish-api.ts",
+        "api:check": "node backend/src/cli/publish-api.ts --check",
+        "activity:sync": "node backend/src/cli/sync-activity.ts",
         "typecheck": "tsc --noEmit",
         "lint": "eslint .",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
         "test": "vitest run",
-        "test:e2e": "node tests/e2e/run-all.ts",
-        "check": "npm run typecheck && npm run lint && npm run test && npm run api:check"
+        "test:e2e": "playwright test",
+        "check": "npm run typecheck && npm run lint && npm run format:check && npm run test && npm run api:check",
+        "measure": "node tests/performance/measure.ts",
+        "screenshots": "playwright test -c playwright.screenshots.config.ts",
+        "texts": "node tools/list-texts.ts"
     },
     "dependencies": {
         "@fontsource-variable/bricolage-grotesque": "^5.3.2",

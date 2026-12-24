@@ -17,10 +17,11 @@ export function Minimap({ paused }: { paused: boolean }) {
     const canvas = useRef<HTMLCanvasElement>(null);
 
     useEffect(() => {
-        if (paused || !canvas.current) return;
+        if (!canvas.current) return;
         const paint = createMinimapPainter(canvas.current, world);
         const draw = () => paint({ visited: progress.get().visited, next: nextChapter(progress.get()) });
         draw();
+        if (paused) return;
         const timer = setInterval(draw, REDRAW_MS);
         return () => clearInterval(timer);
     }, [paused]);

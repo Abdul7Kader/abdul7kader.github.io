@@ -17,7 +17,7 @@ Jede Entscheidung hat einen Grund aus der Forschung. Wo die Belege schwach sind,
 - **Alles Wichtige geht ohne Spiel.** Studien zu spielerischen Bewerbungsseiten widersprechen sich. Deshalb ist jedes
   Spiel überspringbar, und der Lebenslauf in 30 Sekunden ist immer einen Klick entfernt.
 - **Keine Tricks.** Keine erfundenen Empfehlungen, kein Zeitdruck außerhalb der Spiele, keine künstliche Knappheit.
-- **Nur Fakten aus den Lebenslauf-Daten.** Fragen und Auflösungen stehen in `data/resume.de.js` und `data/resume.en.js`
+- **Nur Fakten aus den Lebenslauf-Daten.** Fragen und Auflösungen stehen in `database/resume/de.json` und `en.json`
   bei jeder Station: `ask` (Frage, Antworten, Nummer der richtigen ab 0, Auflösung), `value` (Nutzen), `teaser` (Ausblick).
   `{countries}` wird durch die berechnete Zahl der Länder ersetzt. Die Gesprächsfragen stehen unter `finale.questions`.
 - **Pflege:** Ändert sich ein Fakt (zum Beispiel ein weiteres Projekt mit Kunden), auch die passende Frage prüfen.
