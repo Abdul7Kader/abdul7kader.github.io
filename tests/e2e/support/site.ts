@@ -5,6 +5,9 @@ import type { Language } from '#shared/languages.ts';
 import type { TestApi } from '#presentation/app-shell/test-api.ts';
 import { sampleActivity } from './sample-activity.ts';
 
+/** Meldungen der Browser zu Ausfällen, die ein Test absichtlich herbeiführt. Jeder Browser formuliert sie anders. */
+const SIMULATED_FAILURE = /Failed to load resource|formsubmit\.co/;
+
 type Theme = 'light' | 'dark';
 type Method = keyof TestApi;
 
@@ -24,8 +27,7 @@ export class Site {
         this.page = page;
         page.on('pageerror', ({ message }) => this.errors.push(message));
         page.on('console', (message) => {
-            const isExpected = message.text().includes('Failed to load resource');
-            if (message.type() === 'error' && !isExpected) this.errors.push(message.text());
+            if (message.type() === 'error' && !SIMULATED_FAILURE.test(message.text())) this.errors.push(message.text());
         });
     }
 
