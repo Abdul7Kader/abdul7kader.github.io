@@ -1,0 +1,20 @@
+@import './fonts.css';
+@import './page.css';
+
+main { max-width: 520px; margin: 0 auto; padding: calc(36px + env(safe-area-inset-top, 0px)) 18px 48px; text-align: center; }
+h1 { font-family: 'Bricolage Grotesque', var(--font); font-size: 1.8rem; line-height: 1.5; letter-spacing: -0.02em; }
+ul { list-style: none; display: grid; gap: 12px; }
+.photo { width: 112px; height: 112px; border-radius: 30px; object-fit: cover; margin: 0 auto 14px; display: block; box-shadow: 0 12px 30px rgba(12, 20, 40, 0.2); }
+.role { color: var(--muted); margin: 4px 0 26px; }
+.link {
+    display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; background: var(--paper); border: 1px solid var(--line);
+    color: var(--ink); font-weight: 400; line-height: 1.5; text-decoration: none; text-align: left; transition: transform 0.15s;
+}
+a.link:hover { transform: translateY(-2px); }
+.link-icon { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 13px; background: var(--bg); color: var(--accent); }
+.link-icon svg { width: 22px; height: 22px; }
+.link strong { display: block; font-size: 1.02rem; }
+.link small { color: var(--muted); font-size: 0.86rem; }
+.link-action { margin-left: auto; color: var(--muted); font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+.link.soon { opacity: 0.7; }
+footer { margin-top: 30px; font-size: 0.85rem; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }

@@ -1,0 +1,22 @@
+/* Reihenfolge = Vorrang: Was später kommt, gewinnt. */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import './hud.css';
+@import './controls.css';
+@import './start.css';
+@import './station.css';
+@import './games.css';
+@import './facts.css';
+@import './finale.css';
+@import './navigation.css';
+@import './cv.css';
+@import './animations.css';
+@import './responsive.css';
+@import './print.css';
+@import './components.css';
+@import './worldmap.css';
+@import './contact.css';
+@import './pdf.css';
+@import './github.css';
+@import './dark.css';

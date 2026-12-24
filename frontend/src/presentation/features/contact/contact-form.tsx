@@ -1,4 +1,4 @@
-import type { ComponentChildren, InputHTMLAttributes, RefObject } from 'preact';
+import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { CONTACT_LIMITS, findContactProblem, type ContactProblem, type ContactRequest } from '#domain/contact.ts';
 import type { TextKey } from '#application/i18n/text-keys.ts';
@@ -12,14 +12,9 @@ const MESSAGE_ROWS = 6;
 /** Für Menschen unsichtbares Feld. Ist es ausgefüllt, war es ein Programm. */
 const HONEYPOT = '_honey';
 
-type TextField = Exclude<keyof ContactRequest, 'message'>;
 type Status = 'editing' | 'sending' | 'failed';
 
-interface FieldProps extends InputHTMLAttributes<HTMLInputElement> { name: TextField; label: ComponentChildren; inputRef?: RefObject<HTMLInputElement> }
-
-function Field({ name, label, inputRef, ...input }: FieldProps) {
-    return <label class="cf-f"><span>{label}</span><input {...input} name={name} ref={inputRef} maxLength={CONTACT_LIMITS[name]} /></label>;
-}
+const Field = ({ label, children }: { label: ComponentChildren; children: ComponentChildren }) => <label class="cf-f"><span>{label}</span>{children}</label>;
 
 function readRequest(form: HTMLFormElement): ContactRequest {
     const data = new FormData(form);
@@ -78,10 +73,21 @@ export function ContactForm({ question, onSent }: { question?: string; onSent: (
                 ))}
             </div>
             <div class="cf-grid">
-                <Field name="name" type="text" required autoComplete="name" label={`${t('contact.name')} *`} inputRef={company ? firstField : undefined} />
-                <Field name="email" type="email" required autoComplete="email" label={`${t('contact.email')} *`} />
-                <Field name="company" type="text" autoComplete="organization" label={t('contact.company')} placeholder={t('contact.companyPlaceholder')} defaultValue={company} inputRef={company ? undefined : firstField} />
-                <Field name="phone" type="tel" autoComplete="tel" label={<>{t('contact.phone')} <small>{t('contact.optional')}</small></>} />
+                <Field label={`${t('contact.name')} *`}>
+                    <input name="name" type="text" required autoComplete="name" maxLength={CONTACT_LIMITS.name} ref={company ? firstField : null} />
+                </Field>
+                <Field label={`${t('contact.email')} *`}>
+                    <input name="email" type="email" required autoComplete="email" maxLength={CONTACT_LIMITS.email} />
+                </Field>
+                <Field label={t('contact.company')}>
+                    <input
+                        name="company" type="text" autoComplete="organization" maxLength={CONTACT_LIMITS.company}
+                        placeholder={t('contact.companyPlaceholder')} defaultValue={company} ref={company ? null : firstField}
+                    />
+                </Field>
+                <Field label={<>{t('contact.phone')} <small>{t('contact.optional')}</small></>}>
+                    <input name="phone" type="tel" autoComplete="tel" maxLength={CONTACT_LIMITS.phone} />
+                </Field>
             </div>
             <label class="cf-f">
                 <span>{t('contact.message')} *</span>

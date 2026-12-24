@@ -1,4 +1,4 @@
-import type { RefObject } from 'preact';
+import type { Ref } from 'preact';
 import { EXPLORABLE_CHAPTERS } from '#shared/contracts/chapters.ts';
 import type { Profile } from '#domain/resume/profile.ts';
 import type { Translator } from '#application/i18n/translator.ts';
@@ -21,7 +21,7 @@ function readStats({ developerExperience, languages, countries }: Profile, t: Tr
 }
 
 /** Sammelkarte neben der Begrüßung. Zierde – alle Angaben stehen auch im Text. */
-export function PlayerCard({ cardRef }: { cardRef: RefObject<HTMLDivElement> }) {
+export function PlayerCard({ cardRef }: { cardRef: Ref<HTMLDivElement> }) {
     const { t } = useI18n();
     const { visited } = useProgress();
     const { resume, profile } = useResume();

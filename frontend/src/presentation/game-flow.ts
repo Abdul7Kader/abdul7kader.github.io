@@ -31,6 +31,10 @@ export interface GameFlow {
     close(dialog: DialogId): void;
     enterNearby(): void;
     foundAllSkills(): boolean;
+    /** Meldet das laufende Minispiel an (null = keines mehr). */
+    registerGame(finish: (() => void) | null): void;
+    /** Beendet das laufende Minispiel vorzeitig (für die Tests). */
+    finishGame(): void;
 }
 
 export function createGameFlow(services: Services): { flow: GameFlow; world: World } {
@@ -39,6 +43,7 @@ export function createGameFlow(services: Services): { flow: GameFlow; world: Wor
     const text = () => i18n.get().t;
     let celebrateAllDiscovered = false;
     let lastLockMessage = -Infinity;
+    let finishRunningGame: (() => void) | null = null;
     let idleTimer: ReturnType<typeof setTimeout> | undefined;
 
     const world = createWorld({
@@ -147,6 +152,8 @@ export function createGameFlow(services: Services): { flow: GameFlow; world: Wor
             sound.play('click');
             world.enterChapter(nearby);
         },
+        registerGame(finish) { finishRunningGame = finish; },
+        finishGame: () => finishRunningGame?.(),
         foundAllSkills: () => world.skillCount > 0 && progress.get().collectedSkills.length >= world.skillCount
     };
 
