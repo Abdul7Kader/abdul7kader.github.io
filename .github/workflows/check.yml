@@ -46,11 +46,6 @@ jobs:
             - name: Bildrate der Minispiele
               if: ${{ !cancelled() }}
               run: npm run frame-rate
-            # auch bei Tests, die erst im zweiten Anlauf bestehen
-            - if: ${{ !cancelled() }}
-              uses: actions/upload-artifact@v4
-              with:
-                  name: testprotokolle-${{ matrix.browser }}
-                  path: test-results
-                  if-no-files-found: ignore
-                  retention-days: 7
+            - name: Seitenzustand fehlgeschlagener Tests, auch wenn der zweite Anlauf bestand
+              if: ${{ !cancelled() }}
+              run: find test-results -name error-context.md -exec cat {} +
